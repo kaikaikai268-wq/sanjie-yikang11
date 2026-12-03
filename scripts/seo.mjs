@@ -5,12 +5,14 @@
 //   pnpm seo index                 # sitemap 狀態 + 逐頁 URL 檢查（收錄與否）
 //   pnpm seo search [--days N]     # GSC：頁面、查詢字詞的曝光／點擊／排名
 //   pnpm seo ga [--days N]         # GA4：流量管道、到達頁、聯絡點擊（contact_click）、原廠連結點擊（official_click）
+//   pnpm seo shop [--days N]       # GA4：shop_click 導流點擊，依商品與來源頁（不是訂單數）
 //   pnpm seo submit                # 提交（或重新提交）sitemap
 //   pnpm seo gsc '<json>'          # 自訂 GSC searchAnalytics.query 本體，原樣輸出 JSON
 //   pnpm seo ga4 '<json>'          # 自訂 GA4 runReport 本體，原樣輸出 JSON
 //
 // 設定（.env 或雲端環境變數）：GSC_SITE、GA_PROPERTY、GOOGLE_SA_EMAIL 或 GOOGLE_SA_KEY_JSON。見 CLAUDE.md「流量資料」。
 import { googleAuth, client, period } from './lib/google.mjs';
+import { summarizeShopClicks } from './lib/shop-report.mjs';
 
 const args = process.argv.slice(2);
 const cmd = args[0] ?? 'all';
@@ -133,4 +135,27 @@ if (want('ga')) {
     dimensions: [{ name: 'customEvent:product_id' }], metrics: [{ name: 'eventCount' }],
     dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'official_click' } } },
   }, ([p], [n]) => `${num(n).padStart(6)}  ${p}`);
+}
+
+// ── 購物導流：shop_click 依商品（導流網址的 utm_content）與來源頁。點擊不是訂單，訂單看樂地滋商店後台。 ──
+if (want('shop')) {
+  need('GA_PROPERTY', PROPERTY);
+  const r = await api(`https://analyticsdata.googleapis.com/v1beta/properties/${PROPERTY}:runReport`, {
+    dateRanges: [{ startDate: `${DAYS}daysAgo`, endDate: 'yesterday' }], limit: 1000,
+    dimensions: [{ name: 'linkUrl' }, { name: 'pagePath' }], metrics: [{ name: 'eventCount' }],
+    dimensionFilter: { filter: { fieldName: 'eventName', stringFilter: { value: 'shop_click' } } },
+  });
+  console.log('\n===== GA4 購物導流 shop_click =====');
+  if (r.error) { console.log(`  ${r.error.code} ${r.error.message}`); }
+  else {
+    const report = summarizeShopClicks((r.rows ?? []).map((row) => ({ linkUrl: row.dimensionValues[0].value, pagePath: row.dimensionValues[1].value, count: row.metricValues[0].value })));
+    if (!report.total) console.log('  沒有資料（12/3 之後才開始送 link_url；更早的點擊無法分商品）');
+    else {
+      console.log(`  合計 ${num(report.total)} 次點擊`);
+      console.log('  — 依商品／入口');
+      for (const [item, n] of report.byItem) console.log(`  ${num(n).padStart(6)}  ${item}`);
+      console.log('  — 依來源頁');
+      for (const [page, n] of report.byPage) console.log(`  ${num(n).padStart(6)}  ${page}`);
+    }
+  }
 }

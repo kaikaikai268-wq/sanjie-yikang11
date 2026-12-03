@@ -162,7 +162,7 @@ const headerCategories = [...categoryOrder.filter((name) => articleCategories.in
         if (a.dataset.gaOfficial) gtag('event', 'official_click', { product_id: a.dataset.gaOfficial, link_url: a.href });
         if (a.hasAttribute('data-ga-shop')) {
           const article = document.querySelector<HTMLElement>('[data-reading-article]');
-          gtag('event', 'shop_click', { product_id: a.dataset.gaShop || undefined, article_slug: article?.dataset.articleSlug, link_domain: new URL(a.href).hostname, placement: a.dataset.shopPlacement || 'content' });
+          gtag('event', 'shop_click', { product_id: a.dataset.gaShop || undefined, article_slug: article?.dataset.articleSlug, link_domain: new URL(a.href).hostname, link_url: a.href, placement: a.dataset.shopPlacement || 'content' });
         }
       });
       // 點選行動版選單連結後收起

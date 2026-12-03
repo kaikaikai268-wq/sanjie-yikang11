@@ -1,6 +1,6 @@
 # 三傑益康內容網站
 
-健康生活與營養內容站。首頁、文章、專題與搜尋承接閱讀。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構，購物網站另案暫緩。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
+健康生活與營養內容站。首頁、文章、專題與搜尋承接閱讀。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構。選購由樂地滋 Lodes 官方商店承接，本站只有選購說明頁 `/shop/` 與導流連結，見 `docs/shop.md`。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
 原始雛形（單檔 HTML，圖片 base64 內嵌）保留在 `docs/prototype/`，只當參考，不再修改。
 
 Astro 7 純靜態輸出。部署在 GitHub Pages，正式網域 `https://3jwellness.com`，見「環境與上線」。無後端、無 UI 框架，互動是頁面內 `<script>`。
@@ -23,6 +23,7 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 | `pnpm verify` | 收手前檢查（見上） |
 | `pnpm catalog` | 商品目錄現況：數量、分類、品牌、圖片是否齊全 |
 | `pnpm seo [index\|search\|ga\|submit] [--days N]` | GSC 收錄與搜尋成效、GA4 流量與轉換事件、提交 sitemap |
+| `pnpm seo shop [--days N]` | 購物導流點擊 `shop_click`，依商品與來源頁（不是訂單數，見 `docs/shop.md`） |
 | `pnpm seo gsc '<json>'`／`pnpm seo ga4 '<json>'` | 自訂 GSC searchAnalytics／GA4 runReport 查詢，原樣輸出 JSON（臨時分析用） |
 | `pnpm sync:tokens` | 從上游設計系統同步 `src/styles/tokens.css`（只在本機有上游 repo 時可用） |
 
@@ -41,6 +42,7 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 | 全站文案與正式聯絡方式 | `src/data/site.ts`；未經業主確認的示範資料不補回 |
 | 核准的品牌與人物圖片 | `src/assets/published-site/`；舊 `site/`、`products/` 是停用的示範素材，不匯入建置 |
 | 版面 | `src/layouts/Base.astro`（header／footer／GA／SEO meta）、`src/pages/*.astro`、`src/components/` |
+| 選購頁、商店網址與商品對應 | `src/data/shop.ts`、`src/pages/shop.astro`（見 `docs/shop.md`） |
 | 樣式與品牌色 | `src/styles/site.css`（`tokens.css` 是上游副本，不要直接改） |
 
 頁面：`/`（內容首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/products/`（商品資料）、`/products/<id>/`、`/about/`、`/partners/`（品牌合作）、`/resources/`（場地活動）、`/contact/`、編輯／關係／隱私說明與 `/404`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
