@@ -59,7 +59,9 @@ try {
     assert.ok(home.includes('aria-label="編輯選讀"') && home.includes(`action="${base}/search/"`), '內容首頁有文章選讀與可提交的搜尋入口');
     const headerNav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(home)?.[0] ?? '';
     assert.ok(headerNav.includes(`${base}/articles/`) && headerNav.includes(`${base}/topics/`) && !headerNav.includes(`${base}/products/`), '主導覽以內容為核心');
-    assert.ok(home.includes('data-shop-placement="header"'), '有設定購物網址才顯示導購入口');
+    assert.ok(headerNav.includes(`href="${base}/shop/"`) && home.includes('data-shop-placement="footer"'), '主選單導向站內選購說明，頁尾直連購物站');
+    const shopPage = await readFile(path.join(dist, 'shop/index.html'), 'utf8');
+    assert.ok(shopPage.includes('shop.example') && shopPage.includes('data-shop-placement="shop-bundle"'), '選購頁的結帳連結使用設定的購物網址');
     assert.ok(!existsSync(path.join(dist, 'products/probiotic/index.html')), '示範商品不再產生可公開的詳情頁');
     const retired = await readFile(path.join(dist, 'products/index.html'), 'utf8');
     assert.ok(retired.includes('noindex') && retired.includes(`${base}/articles/`), '舊商品入口保留閱讀引導，不再展示示範商品');
