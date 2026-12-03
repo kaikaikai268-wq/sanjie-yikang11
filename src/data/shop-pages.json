@@ -1,0 +1,2660 @@
+{
+  "bundle-c1": {
+    "source": "https://lodes.com.tw/products/GjrkV27b2iTfSAE7S6VHBCiT",
+    "cover": {
+      "src": "/media/shop/bundle-c1/cover.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "好關犀與鈣肽高益生菌各 30 包一盒，贈陽明生醫維生素 D3 噴劑。"
+    },
+    "blocks": [
+      {
+        "tone": "intro",
+        "label": "好關犀 × 鈣肽高組合",
+        "items": [
+          {
+            "t": "eyebrow",
+            "text": "好關犀 × 鈣肽高組合"
+          },
+          {
+            "t": "h2",
+            "text": "多走一段路，也把日常保養備好"
+          },
+          {
+            "t": "p",
+            "text": "平日通勤多走一段，週末到步道散步。好關犀搭配鈣肽高，讓有行動保養與鈣質補充需求的人，把兩款粉包一起備好。"
+          },
+          {
+            "t": "p",
+            "text": "好關犀＋一家人鈣肽高益生菌・贈陽明生醫維生素 D3"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/01-d.webp",
+              "width": 1440,
+              "height": 960
+            },
+            "alt": "樹影下的街道和石階"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "行動保養與鈣質補充，各有分工"
+          },
+          {
+            "t": "cards",
+            "items": [
+              {
+                "title": "好關犀｜日常行動保養配方",
+                "body": [
+                  "從魚皮膠原二肽、鮭魚鼻軟骨來源原料與玻尿酸鈉等原料出發，鳳梨風味粉包方便跟著用餐安排。"
+                ]
+              },
+              {
+                "title": "一家人鈣肽高益生菌｜日常鈣攝取",
+                "body": [
+                  "若平常乳品或含鈣食物吃得較少，可把粉包中的鈣與飲食攝取一併計算。"
+                ]
+              },
+              {
+                "title": "陽明生醫維生素 D3｜贈品",
+                "body": [
+                  "維生素 D 能增進鈣吸收。手邊已經有含維生素 D 的補充品時，可按各品項每日用量加總。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "好關犀的海洋來源複方",
+        "items": [
+          {
+            "t": "h2",
+            "text": "好關犀的海洋來源複方"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/02-d.webp",
+              "width": 1440,
+              "height": 481
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/02-m.webp",
+              "width": 1080,
+              "height": 1123
+            },
+            "alt": "好關犀的海洋與發酵配方"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/03-d.webp",
+              "width": 1440,
+              "height": 579
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/03-m.webp",
+              "width": 1080,
+              "height": 1142
+            },
+            "alt": "好關犀的鳳梨酵素與植萃配方"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "鈣肽高｜鈣與維生素 D，搭配胜肽與乳酸菌",
+        "items": [
+          {
+            "t": "h2",
+            "text": "鈣肽高｜鈣與維生素 D，搭配胜肽與乳酸菌"
+          },
+          {
+            "t": "p",
+            "text": "比較鈣補充品時，可以先看每包含多少鈣。鈣肽高同時提供維生素 D，另有三種胜肽與三種乳酸菌。"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/04-d.webp",
+              "width": 1440,
+              "height": 776
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/04-m.webp",
+              "width": 1080,
+              "height": 923
+            },
+            "alt": "鈣肽高三種胜肽"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/05-d.webp",
+              "width": 1440,
+              "height": 707
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/05-m.webp",
+              "width": 1080,
+              "height": 1085
+            },
+            "alt": "鈣肽高三種乳酸菌"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/06-d.webp",
+              "width": 1440,
+              "height": 652
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/06-m.webp",
+              "width": 1080,
+              "height": 1577
+            },
+            "alt": "鈣肽高益生菌產品規格及營養標示"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "組合贈品｜維生素 D3 噴劑",
+        "items": [
+          {
+            "t": "h2",
+            "text": "組合贈品｜維生素 D3 噴劑"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/07-d.webp",
+              "width": 1440,
+              "height": 637
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/07-m.webp",
+              "width": 1080,
+              "height": 1053
+            },
+            "alt": "組合贈品維生素 D3 噴劑，每次 400 IU"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "包裝規格與使用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-c1/08-d.webp",
+              "width": 1440,
+              "height": 608
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-c1/08-m.webp",
+              "width": 1080,
+              "height": 1744
+            },
+            "alt": "三款商品的食用方式與注意事項"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "兩款產品提供的維生素 D"
+          },
+          {
+            "t": "p",
+            "text": "按兩款包裝標示計算，鈣肽高成人每日 2 包含維生素 D 160 IU。贈品 D3 噴劑每次 400 IU，合計 560 IU。其他含維生素 D 的產品也要計入。"
+          }
+        ]
+      }
+    ]
+  },
+  "bundle-b2": {
+    "source": "https://lodes.com.tw/products/X7VxUqoDMr3FvHnxYq7NdKKH",
+    "cover": {
+      "src": "/media/shop/bundle-b2/cover.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "一家人益生菌 30 包、極醇魚油 60 粒，贈陽明生醫維生素 D3"
+    },
+    "blocks": [
+      {
+        "tone": "intro",
+        "label": "一家人益生菌 × 高濃度極醇魚油組合",
+        "items": [
+          {
+            "t": "eyebrow",
+            "text": "一家人益生菌 × 高濃度極醇魚油組合"
+          },
+          {
+            "t": "h2",
+            "text": "外食多、魚吃得少，兩項補充一起準備"
+          },
+          {
+            "t": "p",
+            "text": "平日多半在外用餐，並不常點魚。這組把益生菌粉包和魚油放在一起，適合本來就想補充菌株與益生質，也希望把 Omega-3 一起安排進自己的用餐習慣。"
+          },
+          {
+            "t": "p",
+            "text": "一家人益生菌＋高濃度極醇魚油・贈陽明生醫維生素 D3"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/01-d.webp",
+              "width": 1440,
+              "height": 960
+            },
+            "alt": "木桌上的家常飯菜與水杯"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "益生菌粉包與魚油，各有補充重點"
+          },
+          {
+            "t": "cards",
+            "items": [
+              {
+                "title": "一家人益生菌｜彈性的食用時間",
+                "body": [
+                  "便當吃完或到家吃晚餐前，可依外盒標示在餐前或餐後安排，外出只帶粉包即可。"
+                ]
+              },
+              {
+                "title": "高濃度極醇魚油｜可直接對照 EPA 與 DHA",
+                "body": [
+                  "配方標示 EPA 48% 與 DHA 32%。手邊已有魚油時，可把 EPA 與 DHA 的每日用量換成相同基準比較。"
+                ]
+              },
+              {
+                "title": "陽明生醫維生素 D3｜贈品",
+                "body": [
+                  "口腔噴劑是另一種補充形式。手邊有綜合維生素或含 D 的鈣粉時，可把各產品的每日維生素 D 加總核對。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "益生菌配方與魚油脂肪酸",
+        "items": [
+          {
+            "t": "h2",
+            "text": "益生菌配方與魚油脂肪酸"
+          },
+          {
+            "t": "p",
+            "text": "一家人益生菌粉包搭配多種菌株與益生質。極醇魚油提供 Omega-3，EPA、DHA 的含量分開標示。"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/02-d.webp",
+              "width": 1440,
+              "height": 622
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b2/02-m.webp",
+              "width": 1080,
+              "height": 1701
+            },
+            "alt": "七種菌與兩種益生質"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/03-d.webp",
+              "width": 1440,
+              "height": 601
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b2/03-m.webp",
+              "width": 1080,
+              "height": 929
+            },
+            "alt": "極醇魚油 EPA 48% 與 DHA 32%"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "組合贈品｜維生素 D3 噴劑",
+        "items": [
+          {
+            "t": "h2",
+            "text": "組合贈品｜維生素 D3 噴劑"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/04-d.webp",
+              "width": 1440,
+              "height": 647
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b2/04-m.webp",
+              "width": 1080,
+              "height": 899
+            },
+            "alt": "組合贈品維生素 D3 噴劑"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "包裝規格與使用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/05-d.webp",
+              "width": 1440,
+              "height": 490
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b2/05-m.webp",
+              "width": 1080,
+              "height": 1018
+            },
+            "alt": "食用與保存"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "第三方檢驗",
+        "items": [
+          {
+            "t": "h3",
+            "text": "第三方檢驗"
+          },
+          {
+            "t": "p",
+            "text": "極醇魚油"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b2/06-d.webp",
+              "width": 473,
+              "height": 350
+            },
+            "alt": "極醇魚油安諾重金屬檢驗結果"
+          }
+        ]
+      }
+    ]
+  },
+  "bundle-b4": {
+    "source": "https://lodes.com.tw/products/Vcn8C3SegDUwyyKBWNVkwMW8",
+    "cover": {
+      "src": "/media/shop/bundle-b4/cover.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "暢快有酵 × 明日益生菌－夜間好眠 Night 組合｜贈益口樂超益菌牙膏"
+    },
+    "blocks": [
+      {
+        "tone": "intro",
+        "label": "暢快有酵 × 明日益生菌－夜間好眠 Night",
+        "items": [
+          {
+            "t": "eyebrow",
+            "text": "暢快有酵 × 明日益生菌－夜間好眠 Night"
+          },
+          {
+            "t": "h2",
+            "text": "酵素與夜間益生菌，兩款膠囊一起備齊"
+          },
+          {
+            "t": "p",
+            "text": "白天常在外用餐，家裡也固定備有益生菌。這組提供暢快有酵的酵素配方，以及明日益生菌－夜間好眠 Night 複方，兩款可依各自外盒標示安排。"
+          },
+          {
+            "t": "p",
+            "text": "暢快有酵＋明日益生菌－夜間好眠 Night・贈益口樂超益菌牙膏"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b4/01-d.webp",
+              "width": 1440,
+              "height": 810
+            },
+            "alt": "窗邊盥洗台和牙刷"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "日常酵素與夜間複方，各有配方重點"
+          },
+          {
+            "t": "cards",
+            "items": [
+              {
+                "title": "暢快有酵｜複方酵素膠囊",
+                "body": [
+                  "八種酵素搭配發酵原料等成分，按外盒食用量，一瓶約可食用兩個月。"
+                ]
+              },
+              {
+                "title": "明日益生菌－夜間好眠 Night｜益生菌複方",
+                "body": [
+                  "HSL-1 益生菌搭配 GABA、L-茶胺酸與色胺酸。每盒 30 顆，搭配原有補充品時可先對照成分。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "白天外食｜暢快有酵的膠囊配方",
+        "items": [
+          {
+            "t": "h2",
+            "text": "白天外食｜暢快有酵的膠囊配方"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b4/02-d.webp",
+              "width": 1440,
+              "height": 671
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b4/02-m.webp",
+              "width": 1080,
+              "height": 1439
+            },
+            "alt": "暢快有酵的植萃、酵素和纖維"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "明日益生菌－夜間好眠 Night 的菌種與複方",
+        "items": [
+          {
+            "t": "h2",
+            "text": "明日益生菌－夜間好眠 Night 的菌種與複方"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b4/03-d.webp",
+              "width": 1440,
+              "height": 554
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b4/03-m.webp",
+              "width": 1080,
+              "height": 1152
+            },
+            "alt": "明日益生菌－夜間好眠 Night 的菌種與複方"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "包裝規格與使用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b4/04-d.webp",
+              "width": 1440,
+              "height": 434
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b4/04-m.webp",
+              "width": 1080,
+              "height": 1202
+            },
+            "alt": "組合規格與用法"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "SGS 檢驗",
+        "items": [
+          {
+            "t": "h3",
+            "text": "SGS 檢驗"
+          },
+          {
+            "t": "p",
+            "text": "明日益生菌－夜間好眠 Night"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b4/05-d.webp",
+              "width": 1440,
+              "height": 1095
+            },
+            "alt": "明日益生菌－夜間好眠 Night SGS 重金屬檢驗結果"
+          }
+        ]
+      }
+    ]
+  },
+  "bundle-b3": {
+    "source": "https://lodes.com.tw/products/oLycYQvn214cc5faoWUqSLTc",
+    "cover": {
+      "src": "/media/shop/bundle-b3/cover.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "視倍修 × 極醇魚油組合｜贈益口樂超益菌牙膏"
+    },
+    "blocks": [
+      {
+        "tone": "intro",
+        "label": "視倍修 × 高濃度極醇魚油組合",
+        "items": [
+          {
+            "t": "eyebrow",
+            "text": "視倍修 × 高濃度極醇魚油組合"
+          },
+          {
+            "t": "h2",
+            "text": "天天用螢幕，也想把 Omega-3 補充排進日常"
+          },
+          {
+            "t": "p",
+            "text": "工作常在螢幕前，休息時喜歡閱讀，也正打算選一款魚油。這組讓兩件事一次備齊。視倍修提供金盞花來源葉黃素，高濃度極醇魚油則提供 EPA 與 DHA。"
+          },
+          {
+            "t": "p",
+            "text": "視倍修＋高濃度極醇魚油・贈益口樂超益菌牙膏"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/01-d.webp",
+              "width": 1440,
+              "height": 960
+            },
+            "alt": "暖色桌燈下的筆電、眼鏡和書本"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "葉黃素粉包與魚油，從每份主成分選"
+          },
+          {
+            "t": "cards",
+            "items": [
+              {
+                "title": "視倍修｜看每包的葉黃素含量",
+                "body": [
+                  "每包提供 15 毫克游離型葉黃素，搭配玉米黃素，方便跟其他葉黃素粉包按每份對照。"
+                ]
+              },
+              {
+                "title": "高濃度極醇魚油｜留意 EPA 與 DHA 含量",
+                "body": [
+                  "習慣隨餐補充魚油的人，可把魚油瓶放在固定用餐處。忙碌外出時，視倍修仍可按當天份量帶出門。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "視倍修｜金盞花萃取與葉黃素含量",
+        "items": [
+          {
+            "t": "h2",
+            "text": "視倍修｜金盞花萃取與葉黃素含量"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/02-d.webp",
+              "width": 1440,
+              "height": 721
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b3/02-m.webp",
+              "width": 1080,
+              "height": 1428
+            },
+            "alt": "視倍修每包葉黃素 15 mg"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/03-d.webp",
+              "width": 1440,
+              "height": 505
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b3/03-m.webp",
+              "width": 1080,
+              "height": 1031
+            },
+            "alt": "視倍修的透明質酸鈉、綠蜂膠及植萃"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "極醇魚油｜分開看 EPA、DHA",
+        "items": [
+          {
+            "t": "h2",
+            "text": "極醇魚油｜分開看 EPA、DHA"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/04-d.webp",
+              "width": 1440,
+              "height": 721
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b3/04-m.webp",
+              "width": 1080,
+              "height": 1428
+            },
+            "alt": "極醇魚油與 EPA、DHA"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "包裝規格與使用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/05-d.webp",
+              "width": 1440,
+              "height": 433
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-b3/05-m.webp",
+              "width": 1080,
+              "height": 1175
+            },
+            "alt": "組合規格與用法"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "第三方檢驗",
+        "items": [
+          {
+            "t": "h3",
+            "text": "第三方檢驗"
+          },
+          {
+            "t": "p",
+            "text": "極醇魚油"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-b3/06-d.webp",
+              "width": 473,
+              "height": 350
+            },
+            "alt": "極醇魚油安諾重金屬檢驗結果"
+          }
+        ]
+      }
+    ]
+  },
+  "bundle-a1": {
+    "source": "https://lodes.com.tw/products/63SQvoaNXnXEvTQKwk3xA9Ed",
+    "cover": {
+      "src": "/media/shop/bundle-a1/cover.webp",
+      "width": 1000,
+      "height": 1000,
+      "alt": "一家人益生菌 × 暢快有酵組合｜贈明日益生菌－夜間好眠 Night"
+    },
+    "blocks": [
+      {
+        "tone": "intro",
+        "label": "一家人益生菌 × 暢快有酵組合",
+        "items": [
+          {
+            "t": "eyebrow",
+            "text": "一家人益生菌 × 暢快有酵組合"
+          },
+          {
+            "t": "h2",
+            "text": "平日常外食，益生菌和酵素一起備"
+          },
+          {
+            "t": "p",
+            "text": "便當袋裡放一包益生菌，酵素瓶放在固定用餐的位置。兩款一個是含益生質的菌粉，一個是每日一顆的複方酵素，適合本來就有這兩項補充習慣的人。"
+          },
+          {
+            "t": "p",
+            "text": "一家人益生菌＋暢快有酵・贈明日益生菌－夜間好眠 Night"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/01-d.webp",
+              "width": 1440,
+              "height": 960
+            },
+            "alt": "木桌上的家常飯菜與水杯"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "粉包帶出門，酵素膠囊放在用得到的地方"
+          },
+          {
+            "t": "cards",
+            "items": [
+              {
+                "title": "一家人益生菌｜粉包可直接食用",
+                "body": [
+                  "菌株搭配益生質，餐期常變動時，可依外盒標示在餐前或餐後補充。"
+                ]
+              },
+              {
+                "title": "暢快有酵｜一日一顆的複方酵素",
+                "body": [
+                  "一瓶 60 顆，依標示可安排約兩個月。與 30 包粉包的使用天數不同，回購時可按各自剩餘份量安排。"
+                ]
+              },
+              {
+                "title": "明日益生菌－夜間好眠 Night｜獨立贈品",
+                "body": [
+                  "HSL-1 益生菌搭配 GABA 等成分。家裡已有益生菌時，可依各自外盒對照配方與食用量。"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "益生菌粉包與酵素膠囊",
+        "items": [
+          {
+            "t": "h2",
+            "text": "益生菌粉包與酵素膠囊"
+          },
+          {
+            "t": "p",
+            "text": "一家人益生菌提供多種配方菌及益生質。暢快有酵的重點則是綜合酵素、草本植萃、蔬果發酵粉與膳食纖維。"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/02-d.webp",
+              "width": 1440,
+              "height": 356
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-a1/02-m.webp",
+              "width": 1080,
+              "height": 1112
+            },
+            "alt": "一家人益生菌七種菌與兩種益生質"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/03-d.webp",
+              "width": 1440,
+              "height": 671
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-a1/03-m.webp",
+              "width": 1080,
+              "height": 1439
+            },
+            "alt": "暢快有酵四類配方"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "組合贈品｜明日益生菌－夜間好眠 Night",
+        "items": [
+          {
+            "t": "h2",
+            "text": "組合贈品｜明日益生菌－夜間好眠 Night"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/04-d.webp",
+              "width": 1440,
+              "height": 721
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-a1/04-m.webp",
+              "width": 1080,
+              "height": 1656
+            },
+            "alt": "明日益生菌－夜間好眠 Night 30 粒組合贈品"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "包裝規格與使用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/05-d.webp",
+              "width": 1440,
+              "height": 434
+            },
+            "mobile": {
+              "src": "/media/shop/bundle-a1/05-m.webp",
+              "width": 1080,
+              "height": 1268
+            },
+            "alt": "組合規格與用法"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "SGS 檢驗",
+        "items": [
+          {
+            "t": "h3",
+            "text": "SGS 檢驗"
+          },
+          {
+            "t": "p",
+            "text": "明日益生菌－夜間好眠 Night"
+          },
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/bundle-a1/06-d.webp",
+              "width": 1440,
+              "height": 1095
+            },
+            "alt": "明日益生菌－夜間好眠 Night SGS 重金屬檢驗結果"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-probiotic-30": {
+    "source": "https://lodes.com.tw/products/gfB5yL8fwpugdSGeNhTVhKAe",
+    "cover": {
+      "src": "/media/shop/yangming-probiotic-30/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "一家人益生菌，每包 50 億菌，含陽明生醫 YMB520 納豆菌與六種配方菌，搭配菊糖及異麥芽寡糖。獨立粉包，每盒 30 包。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "外食日的益生菌補充",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/01-d.webp",
+              "width": 1440,
+              "height": 475
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/01-m.webp",
+              "width": 1170,
+              "height": 1290
+            },
+            "alt": "一家人益生菌｜外食日的益生菌補充"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "一包裡的益生菌與益生質",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/02-d.webp",
+              "width": 1440,
+              "height": 470
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/02-m.webp",
+              "width": 1170,
+              "height": 1362
+            },
+            "alt": "一家人益生菌｜一包裡的益生菌與益生質"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "YMB520 納豆菌",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/03-d.webp",
+              "width": 1440,
+              "height": 371
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/03-m.webp",
+              "width": 1170,
+              "height": 1137
+            },
+            "alt": "一家人益生菌｜YMB520 納豆菌"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "乳桿菌與雙歧桿菌",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/04-d.webp",
+              "width": 1440,
+              "height": 328
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/04-m.webp",
+              "width": 1170,
+              "height": 819
+            },
+            "alt": "一家人益生菌｜乳桿菌與雙歧桿菌"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "菊糖與異麥芽寡糖",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/05-d.webp",
+              "width": 1440,
+              "height": 376
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/05-m.webp",
+              "width": 1170,
+              "height": 708
+            },
+            "alt": "一家人益生菌｜菊糖與異麥芽寡糖"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "維生素 A、C、E 與鋅",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/06-d.webp",
+              "width": 1440,
+              "height": 427
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/06-m.webp",
+              "width": 1170,
+              "height": 945
+            },
+            "alt": "一家人益生菌｜維生素 A、C、E 與鋅"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "益生菌粉包的選購重點",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/07-d.webp",
+              "width": 1440,
+              "height": 345
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/07-m.webp",
+              "width": 1170,
+              "height": 1113
+            },
+            "alt": "一家人益生菌｜益生菌粉包的選購重點"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "成人每日 1–2 包",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/08-d.webp",
+              "width": 1440,
+              "height": 474
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/08-m.webp",
+              "width": 1170,
+              "height": 1530
+            },
+            "alt": "一家人益生菌｜成人每日 1–2 包"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "獨立粉包，常溫保存",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/09-d.webp",
+              "width": 1440,
+              "height": 406
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/09-m.webp",
+              "width": 1170,
+              "height": 1236
+            },
+            "alt": "一家人益生菌｜獨立粉包，常溫保存"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "世界品質評鑑金獎",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/10-d.webp",
+              "width": 1440,
+              "height": 464
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/10-m.webp",
+              "width": 1170,
+              "height": 924
+            },
+            "alt": "一家人益生菌｜世界品質評鑑金獎"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "營養標示與商品規格",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/11-d.webp",
+              "width": 1440,
+              "height": 724
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/11-m.webp",
+              "width": 1170,
+              "height": 1734
+            },
+            "alt": "一家人益生菌｜營養標示與商品規格"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "食用注意事項",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-probiotic-30/12-d.webp",
+              "width": 1440,
+              "height": 345
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-probiotic-30/12-m.webp",
+              "width": 1170,
+              "height": 1104
+            },
+            "alt": "一家人益生菌｜食用注意事項"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "優格粉〔砂糖、脫脂奶粉、麥芽糊精、全脂奶粉、葡萄糖、檸檬酸、酵母精粉、香料、脂肪酸甘油酯（植物性）〕、葡萄糖、乳糖、異麥芽寡糖、麥芽糊精、玉米澱粉、卡姆果萃取物（卡姆果萃取物、麥芽糊精）、酵母鋅、全脂奶粉、菊糖、副乾酪乳桿菌、β-胡蘿蔔素〔阿拉伯膠、葵花油、麥芽糊精、蔗糖、水、β-胡蘿蔔素、L-抗壞血酸棕櫚酸酯（抗氧化劑）、維生素 E（抗氧化劑）〕、銀耳萃取物（銀耳萃取物、麥芽糊精）、乳雙歧桿菌、嗜酸乳桿菌、鼠李糖乳桿菌、洛德乳桿菌、檸檬酸、長雙歧桿菌、陽明專利菌 YMB520（納豆菌）、維生素 E（乙酸 dl-α-生育醇酯、乾燥葡萄糖漿、辛烯基丁二酸鈉澱粉、二氧化矽）。"
+          },
+          {
+            "t": "h3",
+            "text": "食用與注意事項"
+          },
+          {
+            "t": "p",
+            "text": "成人每日 1–2 包，餐前或餐後可直接入口，或搭配溫開水食用。滿 7 個月至未滿 1 歲每日半包，滿 1 歲兒童每日 1 包。含牛奶及其製品，奶素。特殊體質者請先諮詢醫師或專業醫療人員。請置於兒童無法取得之處。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-calcium-probiotic-30": {
+    "source": "https://lodes.com.tw/products/VWRfWptaiquVAksAw6883Hbp",
+    "cover": {
+      "src": "/media/shop/yangming-calcium-probiotic-30/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "一家人鈣肽高益生菌，每包提供 262 毫克鈣與 80 IU 維生素 D，並搭配三種胜肽與三種乳酸菌。獨立粉包，每盒 30 包。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "成人每日鈣攝取落差",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/01-d.webp",
+              "width": 1440,
+              "height": 470
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/01-m.webp",
+              "width": 1170,
+              "height": 1095
+            },
+            "alt": "成人每日鈣攝取落差。國健署 2017–2020 年調查，19 至 64 歲國人每日鈣攝取量 505–566 mg，成人每日鈣參考攝取量 1,000 mg。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "外食的一天",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/02-d.webp",
+              "width": 1440,
+              "height": 542
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/02-m.webp",
+              "width": 1170,
+              "height": 1293
+            },
+            "alt": "外食的一天。早餐常是咖啡配麵包，午餐買便當。平常少吃乳品或豆製品，三餐的鈣質來源也會少一些。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "三餐裡的鈣來源",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/03-d.webp",
+              "width": 1440,
+              "height": 711
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/03-m.webp",
+              "width": 1170,
+              "height": 951
+            },
+            "alt": "三餐裡的鈣來源。早餐可以搭配鮮乳，便當可以選板豆腐，午晚餐可搭配小魚乾。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "鈣肽高的四個配方重點",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/04-d.webp",
+              "width": 1440,
+              "height": 477
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/04-m.webp",
+              "width": 1170,
+              "height": 1233
+            },
+            "alt": "鈣肽高的四個配方重點。檸檬酸鈣、維生素 D、三種胜肽及三種乳酸菌。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "檸檬酸鈣搭配維生素 D",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/05-d.webp",
+              "width": 1440,
+              "height": 243
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/05-m.webp",
+              "width": 1170,
+              "height": 636
+            },
+            "alt": "檸檬酸鈣搭配維生素 D。採用檸檬酸鈣，維生素 D 能增進鈣吸收。每包含鈣 262 mg、維生素 D 80 IU（2 μg）。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "三種胜肽來源",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/06-d.webp",
+              "width": 1440,
+              "height": 738
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/06-m.webp",
+              "width": 1170,
+              "height": 864
+            },
+            "alt": "三種胜肽來源。雞肉萃取物、含蛋黃多肽的水解蛋黃粉、含胜肽的牛初乳粉。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "三種乳酸菌與寡糖",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/07-d.webp",
+              "width": 1440,
+              "height": 349
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/07-m.webp",
+              "width": 1170,
+              "height": 813
+            },
+            "alt": "三種乳酸菌與寡糖。羅伊氏桿菌、鼠李糖乳桿菌、嗜酸乳桿菌，搭配異麥芽寡糖與果寡糖。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "一包與兩包的鈣含量",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/08-d.webp",
+              "width": 1440,
+              "height": 582
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/08-m.webp",
+              "width": 1170,
+              "height": 957
+            },
+            "alt": "一包與兩包的鈣含量。一包鈣 262 mg，成人每日兩包合計 524 mg。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "獨立粉包，方便隨身攜帶",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/09-d.webp",
+              "width": 1440,
+              "height": 561
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/09-m.webp",
+              "width": 1170,
+              "height": 1173
+            },
+            "alt": "獨立粉包，方便隨身攜帶。原廠獨立粉包放在隨身袋旁。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "成人食用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/10-d.webp",
+              "width": 1440,
+              "height": 529
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/10-m.webp",
+              "width": 1170,
+              "height": 1218
+            },
+            "alt": "成人食用方式。可直接食用，也可搭配溫開水。食用時間依外盒標示。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "SGS 第三方檢驗",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/11-d.webp",
+              "width": 1440,
+              "height": 721
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/11-m.webp",
+              "width": 1170,
+              "height": 864
+            },
+            "alt": "SGS 第三方檢驗。西藥成分、重金屬、塑化劑三張檢驗圖。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "Monde Selection 金獎",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/12-d.webp",
+              "width": 1440,
+              "height": 440
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/12-m.webp",
+              "width": 1170,
+              "height": 1014
+            },
+            "alt": "Monde Selection 金獎。2023 年 Monde Selection 金獎證書。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "商品規格與成分標示",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/13-d.webp",
+              "width": 1440,
+              "height": 803
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/13-m.webp",
+              "width": 1170,
+              "height": 2337
+            },
+            "alt": "商品規格與成分標示。每包 3 公克，每盒 30 包，台灣製造。"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "檸檬酸鈣、異麥芽寡糖、麥芽糊精、乳糖、葡萄糖、鳳梨果汁粉（砂糖、麥芽糊精、鳳梨濃縮汁、檸檬酸、檸檬酸鈉、香料、蘋果酸、β-胡蘿蔔素）、檸檬果汁粉（檸檬濃縮汁、氧化澱粉〔樹薯〕、檸檬酸、香料、β-胡蘿蔔素）、氧化鎂、水解蛋黃粉（含蛋黃多肽）、維生素 C（抗氧化劑）、果寡糖（果寡糖、果糖、葡萄糖、蔗糖）、羅伊氏桿菌、鼠李糖乳桿菌、嗜酸乳桿菌、咪唑二肽（雞肉萃取物、麥芽糊精）、牛初乳粉（含胜肽）（牛初乳、濃縮牛乳蛋白、脫脂奶粉、中鏈三酸甘油脂、葵花卵磷脂、二氧化矽）、葡萄糖酸鋅、葡萄糖酸錳、維生素 D、葡萄糖酸銅。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "過敏原與保存",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/14-d.webp",
+              "width": 1440,
+              "height": 343
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/14-m.webp",
+              "width": 1170,
+              "height": 951
+            },
+            "alt": "過敏原與保存。含蛋、牛奶及大豆，不適合對上述成分過敏者。置於陰涼乾燥處，避免陽光直射。常溫保存 3 年，有效日期見外盒。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "食用注意事項",
+        "items": [
+          {
+            "t": "p",
+            "text": "兒童食用量依外盒標示。孕婦及授乳中婦女食用前請洽醫藥專業人員。若不慎食用過量，應停止食用並諮詢醫師。請置於兒童無法取得之處。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "一盒 30 包，成人約 15 天份",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/15-d.webp",
+              "width": 1440,
+              "height": 452
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-calcium-probiotic-30/15-m.webp",
+              "width": 1170,
+              "height": 1194
+            },
+            "alt": "一盒 30 包，成人約 15 天份。一家人鈣肽高益生菌，一盒 30 包，按成人每日兩包計算約為 15 天份。"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-joint-30": {
+    "source": "https://lodes.com.tw/products/NjBDiGax5UhJdphsuWQ8yEBq",
+    "cover": {
+      "src": "/media/shop/yangming-joint-30/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "好關犀，好關犀鳳梨風味粉包，含魚皮膠原二肽、鮭魚鼻軟骨抽出物、軟骨素、發酵透明質酸鈉與鳳梨酵素，每盒 30 包。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "走路通勤與週末健走",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/01-d.webp",
+              "width": 1440,
+              "height": 581
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/01-m.webp",
+              "width": 1170,
+              "height": 792
+            },
+            "alt": "走路通勤與週末健走。平日走路通勤、週末戶外健走。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "好關犀的三個配方重點",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/02-d.webp",
+              "width": 1440,
+              "height": 491
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/02-m.webp",
+              "width": 1170,
+              "height": 1353
+            },
+            "alt": "好關犀的三個配方重點。鮭魚鼻軟骨抽出物、鳳梨酵素與 γ-穀維素。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "三種海洋來源原料",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/03-d.webp",
+              "width": 1440,
+              "height": 461
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/03-m.webp",
+              "width": 1170,
+              "height": 597
+            },
+            "alt": "三種海洋來源原料。魚皮膠原二肽、鮭魚鼻軟骨抽出物、鯊魚來源硫酸軟骨素。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "魚皮膠原二肽與維生素 C",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/04-d.webp",
+              "width": 1440,
+              "height": 288
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/04-m.webp",
+              "width": 1170,
+              "height": 756
+            },
+            "alt": "魚皮膠原二肽與維生素 C。每包含維生素 C 15 毫克。維生素 C 有助於膠原蛋白的形成。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "發酵透明質酸鈉與植萃",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/05-d.webp",
+              "width": 1440,
+              "height": 471
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/05-m.webp",
+              "width": 1170,
+              "height": 1266
+            },
+            "alt": "發酵透明質酸鈉與植萃。發酵透明質酸鈉、鳳梨酵素、薑黃萃取物、貓爪藤萃取物與 γ-穀維素。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "鳳梨風味獨立粉包",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/06-d.webp",
+              "width": 1440,
+              "height": 531
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/06-m.webp",
+              "width": 1170,
+              "height": 918
+            },
+            "alt": "鳳梨風味獨立粉包。獨立分裝，方便隨身攜帶。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "餐後食用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/07-d.webp",
+              "width": 1440,
+              "height": 548
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/07-m.webp",
+              "width": 1170,
+              "height": 1128
+            },
+            "alt": "餐後食用方式。餐後可直接食用，也可搭配溫開水。食用份量依外盒標示。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "第三方檢驗",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/08-d.webp",
+              "width": 1440,
+              "height": 631
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/08-m.webp",
+              "width": 1170,
+              "height": 1131
+            },
+            "alt": "好關犀｜第三方檢驗"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "商品規格與成分標示",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/09-d.webp",
+              "width": 1440,
+              "height": 606
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/09-m.webp",
+              "width": 1170,
+              "height": 1797
+            },
+            "alt": "商品規格與成分標示。台灣製造，每包 2 公克，每盒 30 包。"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "麥芽糊精、鳳梨果汁粉（鳳梨濃縮汁、麥芽糊精、難消化性麥芽糊精、菊苣纖維、果寡醣、海藻糖、檸檬酸、DL-蘋果酸、香料、阿拉伯膠、紅花萃取）、膠原蛋白（魚皮來源）、鳳梨酵素（鳳梨酵素、葡萄糖）、乳糖、煉乳粉〔砂糖、煉乳（砂糖、奶粉、麥芽糖、椰子油、奶油、乳化劑〔脂肪酸甘油酯、乳酸硬脂酸鈉〕、乳糖）、辛烯基丁二酸鈉澱粉、麥芽糊精、柑橘果膠（柑橘果膠、蔗糖）、北海道牛奶香料粉（辛烯基丁二酸鈉澱粉、麥芽糊精、北海道牛奶香料〔香料、中鏈三酸甘油酯、奶油酸〕、脂肪酸甘油酯、維生素 E〔抗氧化劑〕）〕、檸檬粉（檸檬原汁、麥芽糖漿）、貓爪藤萃取物（貓爪藤萃取物、麥芽糊精）、流行鏈球菌發酵物（含透明質酸鈉）、維生素 C、薑黃萃取物、鯊魚硫酸軟骨素、γ-穀維素、鮭魚鼻軟骨抽出物（麥芽糊精、鮭魚鼻軟骨抽出物）。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "過敏原與保存",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/10-d.webp",
+              "width": 1440,
+              "height": 309
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/10-m.webp",
+              "width": 1170,
+              "height": 729
+            },
+            "alt": "過敏原與保存。含魚類、牛奶及其製品。常溫保存，避免高溫與日曬。保存期限 3 年。"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h3",
+            "text": "食用注意事項"
+          },
+          {
+            "t": "p",
+            "text": "孕期、哺乳期間或正在服藥者，食用前請洽醫藥專業人員。請置於兒童無法取得之處。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "好關犀｜30 包",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-joint-30/11-d.webp",
+              "width": 1440,
+              "height": 441
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-joint-30/11-m.webp",
+              "width": 1170,
+              "height": 933
+            },
+            "alt": "好關犀｜30 包。好關犀盒裝與獨立粉包。"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-enzyme-60": {
+    "source": "https://lodes.com.tw/products/31syQCTAR7WK4wbST4hbp4wD",
+    "cover": {
+      "src": "/media/shop/yangming-enzyme-60/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "暢快有酵，暢快有酵植萃草本膠囊，含八種酵素、羊角豆與決明子萃取、蔬果發酵粉及纖維。每盒 60 粒。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "外食與聚餐的酵素補充",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/01-d.webp",
+              "width": 1440,
+              "height": 506
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/01-m.webp",
+              "width": 1170,
+              "height": 1230
+            },
+            "alt": "暢快有酵｜外食與聚餐的酵素補充"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "一粒裡的四類配方",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/02-d.webp",
+              "width": 1440,
+              "height": 430
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/02-m.webp",
+              "width": 1170,
+              "height": 1386
+            },
+            "alt": "暢快有酵｜一粒裡的四類配方"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "一餐裡的酵素分工",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/03-d.webp",
+              "width": 1440,
+              "height": 686
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/03-m.webp",
+              "width": 1170,
+              "height": 1155
+            },
+            "alt": "暢快有酵｜一餐裡的酵素分工"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "八種綜合酵素",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/04-d.webp",
+              "width": 1440,
+              "height": 452
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/04-m.webp",
+              "width": 1170,
+              "height": 1239
+            },
+            "alt": "暢快有酵｜八種綜合酵素"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "羊角豆與決明子",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/05-d.webp",
+              "width": 1440,
+              "height": 529
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/05-m.webp",
+              "width": 1170,
+              "height": 1101
+            },
+            "alt": "暢快有酵｜羊角豆與決明子"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "綜合蔬果發酵粉",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/06-d.webp",
+              "width": 1440,
+              "height": 548
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/06-m.webp",
+              "width": 1170,
+              "height": 1101
+            },
+            "alt": "暢快有酵｜綜合蔬果發酵粉"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "膳食纖維與寡糖",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/07-d.webp",
+              "width": 1440,
+              "height": 247
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/07-m.webp",
+              "width": 1170,
+              "height": 690
+            },
+            "alt": "暢快有酵｜膳食纖維與寡糖"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "消化酵素與益生菌",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/08-d.webp",
+              "width": 1440,
+              "height": 327
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/08-m.webp",
+              "width": 1170,
+              "height": 966
+            },
+            "alt": "暢快有酵｜消化酵素與益生菌"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "成人每日 1 粒",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/09-d.webp",
+              "width": 1440,
+              "height": 451
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/09-m.webp",
+              "width": 1170,
+              "height": 1449
+            },
+            "alt": "暢快有酵｜成人每日 1 粒"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "營養標示與商品規格",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-enzyme-60/10-d.webp",
+              "width": 1440,
+              "height": 688
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-enzyme-60/10-m.webp",
+              "width": 1170,
+              "height": 2187
+            },
+            "alt": "暢快有酵｜營養標示與商品規格"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "羊角豆萃取物、決明子萃取物（決明子萃取物、麥芽糊精）、綜合蔬果發酵粉（鳳梨、番茄、青木瓜、葡萄、梅子、番石榴、檸檬、葡萄柚、甜橙、椪柑、龍眼、桃子、胡瓜、南瓜、絲瓜、冬瓜、苦瓜、紅蘿蔔、地瓜葉、小黃瓜、大白菜、小白菜、高麗菜、蓮霧、桑椹、青椒、皇宮菜、芹菜、西洋芹、青江菜、A 菜、芥藍、巴西利、紅棗、荔枝、紅龍果、金桔、蘋果、百香果、青花椰菜、馬鈴薯、老薑、地瓜、櫛瓜、山藥、香菇、柚子、空心菜、秋葵、李子、棗子、哈密瓜、菠菜、甜椒、茄子、筊白筍、菜豆、敏豆、紅鳳菜、柳丁、牛蒡、莧菜、萵苣、扁蒲、金針菇、黑木耳、糖、麥芽糊精）、難消化性麥芽糊精、異麥芽寡糖粉（異麥芽寡糖、麥芽糊精）、綜合酵素（蛋白質分解酵素 4.5、麥芽糊精、澱粉分解酵素、葡萄糖澱粉酵素 RO、脂肪分解酵素、轉化酵素、鳳梨酵素、蛋白質分解酵素 3.0、纖維素分解酵素 AN）。膠囊成分為明膠、硫酸月桂酯鈉、二氧化鈦、純水、甘油、食用黃色四號、食用藍色一號。"
+          },
+          {
+            "t": "h3",
+            "text": "食用與注意事項"
+          },
+          {
+            "t": "p",
+            "text": "成人每日 1 粒，搭配溫開水食用。孕婦及授乳中婦女食用前請洽醫藥專業人員。避免日曬，請置於兒童無法取得之處。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-vision-30": {
+    "source": "https://lodes.com.tw/products/J7aZjcYt7UFUV7n19SPKWzm3",
+    "cover": {
+      "src": "/media/shop/yangming-vision-30/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "陽明生醫視倍修，游離型葉黃素與玉米黃素，每包葉黃素 15 毫克，30 包入"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "日常用眼與葉黃素補充",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/01-d.webp",
+              "width": 1440,
+              "height": 859
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/01-m.webp",
+              "width": 1170,
+              "height": 2595
+            },
+            "alt": "日常用眼與葉黃素補充。長時間用電腦工作，看文件、做簡報、開視訊會議。通勤時用手機看新聞或訊息，回家看書或用平板閱讀。葉黃素選購重點為每份葉黃素含量、葉黃素型態，以及搭配的成分。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "金盞花的兩種色素",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/02-d.webp",
+              "width": 1440,
+              "height": 601
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/02-m.webp",
+              "width": 1170,
+              "height": 2094
+            },
+            "alt": "每包視倍修含葉黃素 15 毫克。兩項金盞花原料分別標示游離型葉黃素濃度 20% 和玉米黃素濃度 5%。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "日本丘比 Hyabest",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/03-d.webp",
+              "width": 1440,
+              "height": 566
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/03-m.webp",
+              "width": 1170,
+              "height": 1596
+            },
+            "alt": "日本丘比 Hyabest 發酵來源透明質酸鈉。成分表列為流行鏈球菌發酵物，含透明質酸鈉。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "巴西綠蜂膠與植萃",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/04-d.webp",
+              "width": 1440,
+              "height": 735
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/04-m.webp",
+              "width": 1170,
+              "height": 1602
+            },
+            "alt": "巴西綠蜂膠含阿特匹林 C，搭配紅葡萄葉、葡萄籽和黑豆種皮萃取。另含維生素 A、C、E 與鋅酵母。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "世界品質評鑑金獎與 SGS 檢驗",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/05-d.webp",
+              "width": 1440,
+              "height": 821
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/05-m.webp",
+              "width": 1170,
+              "height": 2196
+            },
+            "alt": "2024 年 Monde Selection 金獎原廠證書，以及陽明生醫提供的三張 SGS 檢驗縮圖。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "粉包食用方式與每盒食用天數",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/06-d.webp",
+              "width": 1440,
+              "height": 688
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/06-m.webp",
+              "width": 1170,
+              "height": 1827
+            },
+            "alt": "成人每日 1 到 2 包，餐後食用。獨立粉包方便外出攜帶，一盒約可食用 15 到 30 天。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "完整規格、保存與營養標示",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-vision-30/07-d.webp",
+              "width": 1440,
+              "height": 760
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-vision-30/07-m.webp",
+              "width": 1170,
+              "height": 2619
+            },
+            "alt": "每包 2.5 公克，每盒 30 包，台灣製造，乾燥陰涼處保存。本品含牛奶及大豆。營養成分見圖表。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "成分與食用注意事項",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "乳糖、麥芽糊精、藍莓濃縮粉、優酪粉（砂糖、脫脂奶粉、全脂奶粉、酵母精粉）、葡萄糖、金盞花萃取物（含游離態葉黃素 20%）、金盞花萃取物（含玉米黃素 5%）、維生素 C（抗氧化劑）、葡萄籽萃取物、綠蜂膠萃取物、流行鏈球菌發酵物（含透明質酸鈉）、二氧化矽、維生素 E（抗氧化劑）、鋅酵母（啤酒酵母、硫酸鋅、檸檬酸）、紅葡萄葉萃取物、酵母濃縮、黑豆種皮萃取物、維生素 A〔葡萄糖漿、阿拉伯膠、玉米澱粉、維生素 A 醋酸鹽、維生素 E（抗氧化劑）〕。"
+          },
+          {
+            "t": "h3",
+            "text": "食用與保存"
+          },
+          {
+            "t": "p",
+            "text": "成人每日 1–2 包，6 歲以上兒童每日 1/3 包，餐後食用。置於乾燥陰涼處，避免陽光直射。保存期限 3 年，有效日期見外盒。"
+          },
+          {
+            "t": "p",
+            "text": "過敏原與注意事項含牛奶及大豆及其製品。孕婦及授乳中婦女食用前請洽醫藥專業人員。請置於兒童無法取得之處。"
+          },
+          {
+            "t": "p",
+            "text": "研發製造 陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-d3-20ml": {
+    "source": "https://lodes.com.tw/products/XcGwsXzQzsHU1WV9F6Ntcw3g",
+    "cover": {
+      "src": "/media/shop/yangming-d3-20ml/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "陽明生醫維生素 D3 噴劑，外盒與定量噴瓶，20 mL。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "白天多在室內",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/01-d.webp",
+              "width": 1440,
+              "height": 625
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/01-m.webp",
+              "width": 1170,
+              "height": 1116
+            },
+            "alt": "白天多在室內。搭車通勤、在室內工作，平日接觸戶外陽光的時間可能不多。維生素 D 也可以從日常飲食攝取。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "餐桌上的維生素 D",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/02-d.webp",
+              "width": 1440,
+              "height": 713
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/02-m.webp",
+              "width": 1170,
+              "height": 1056
+            },
+            "alt": "餐桌上的維生素 D。鯖魚、蛋黃與添加維生素 D 的乳品。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "維生素 D 與鈣吸收",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/03-d.webp",
+              "width": 1440,
+              "height": 235
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/03-m.webp",
+              "width": 1170,
+              "height": 600
+            },
+            "alt": "維生素 D 與鈣吸收。維生素 D 能增進鈣吸收，幫助骨骼與牙齒的生長發育。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "定量口腔噴劑",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/04-d.webp",
+              "width": 1440,
+              "height": 361
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/04-m.webp",
+              "width": 1170,
+              "height": 1062
+            },
+            "alt": "定量口腔噴劑。每次按壓提供 400 IU（10 μg）維生素 D。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "D3 原料與液態配方",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/05-d.webp",
+              "width": 1440,
+              "height": 433
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/05-m.webp",
+              "width": 1170,
+              "height": 1233
+            },
+            "alt": "D3 原料與液態配方。採用羊毛脂來源 Quali®-D 維生素 D3，以中鏈三酸甘油酯（MCT）為基底，含混合濃縮生育醇。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "每日食用方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/06-d.webp",
+              "width": 1440,
+              "height": 437
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/06-m.webp",
+              "width": 1170,
+              "height": 1098
+            },
+            "alt": "每日食用方式。噴口朝向口中，按壓一次。每日一次，一日請勿超過一次。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "開封前後的保存方式",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/07-d.webp",
+              "width": 1440,
+              "height": 407
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/07-m.webp",
+              "width": 1170,
+              "height": 1455
+            },
+            "alt": "開封前後的保存方式。常溫未開封可保存 2 年，有效日期見外盒。開封後儘快使用完畢。置於陰涼乾燥處，避免陽光直射。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "SGS 檢驗",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/08-d.webp",
+              "width": 1440,
+              "height": 468
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/08-m.webp",
+              "width": 1170,
+              "height": 771
+            },
+            "alt": "SGS 檢驗。三張 SGS 檢驗報告頁。"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "商品規格與成分標示",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-d3-20ml/09-d.webp",
+              "width": 1440,
+              "height": 725
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-d3-20ml/09-m.webp",
+              "width": 1170,
+              "height": 2334
+            },
+            "alt": "商品規格與成分標示。每瓶 20 mL，每份 0.16 mL，每瓶約 125 次，次數依按壓力道而異。台灣製造。 每份營養標示：熱量 1.3 大卡、蛋白質 0 克、脂肪 0.14 克、飽和脂肪 0.14 克、反式脂肪 0 克、碳水化合物 0 克、糖 0 克、鈉 0 毫克、維生素 D 10 μg（400 IU）。"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "中鏈三酸甘油酯、混合濃縮生育醇（抗氧化劑）、維生素 D〔中鏈三酸甘油酯、維生素 D、維生素 E（抗氧化劑）〕。"
+          },
+          {
+            "t": "h3",
+            "text": "食用注意事項"
+          },
+          {
+            "t": "p",
+            "text": "特殊體質者或正在服用藥物者，食用前請先諮詢醫藥專業人員。食用後如有不適，請立即停用並洽醫師。請置於兒童無法取得之處。"
+          },
+          {
+            "t": "p",
+            "text": "同時食用含維生素 D 的補充品時，請合計各產品標示的份量。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      }
+    ]
+  },
+  "yangming-toothpaste-120g": {
+    "source": "https://lodes.com.tw/products/pvvpWqsqHG9ZnXvhgxhcsuND",
+    "cover": {
+      "src": "/media/shop/yangming-toothpaste-120g/cover.webp",
+      "width": 1170,
+      "height": 1170,
+      "alt": "益口樂超益菌牙膏，薄荷風味日常牙膏，含木糖醇、碳酸鈣、二氧化矽，並添加 YMB520 與另外三種配方菌。每條 120 公克。"
+    },
+    "blocks": [
+      {
+        "tone": "default",
+        "label": "茶與咖啡的潔牙日常",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/01-d.webp",
+              "width": 1440,
+              "height": 491
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/01-m.webp",
+              "width": 1170,
+              "height": 1158
+            },
+            "alt": "益口樂超益菌牙膏｜茶與咖啡的潔牙日常"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "碳酸鈣與二氧化矽",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/02-d.webp",
+              "width": 1440,
+              "height": 510
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/02-m.webp",
+              "width": 1170,
+              "height": 1047
+            },
+            "alt": "益口樂超益菌牙膏｜碳酸鈣與二氧化矽"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "薄荷風味，清新口氣",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/03-d.webp",
+              "width": 1440,
+              "height": 548
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/03-m.webp",
+              "width": 1170,
+              "height": 1047
+            },
+            "alt": "益口樂超益菌牙膏｜薄荷風味，清新口氣"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "YMB520 與三種配方菌",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/04-d.webp",
+              "width": 1440,
+              "height": 380
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/04-m.webp",
+              "width": 1170,
+              "height": 1173
+            },
+            "alt": "益口樂超益菌牙膏｜YMB520 與三種配方菌"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "配方標示",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/05-d.webp",
+              "width": 1440,
+              "height": 281
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/05-m.webp",
+              "width": 1170,
+              "height": 819
+            },
+            "alt": "益口樂超益菌牙膏｜配方標示"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "每天至少刷牙兩次",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/06-d.webp",
+              "width": 1440,
+              "height": 638
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/06-m.webp",
+              "width": 1170,
+              "height": 879
+            },
+            "alt": "益口樂超益菌牙膏｜每天至少刷牙兩次"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "2021 Monde Selection 金獎",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/07-d.webp",
+              "width": 1440,
+              "height": 429
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/07-m.webp",
+              "width": 1170,
+              "height": 966
+            },
+            "alt": "益口樂超益菌牙膏｜2021 Monde Selection 金獎"
+          }
+        ]
+      },
+      {
+        "tone": "default",
+        "label": "商品規格",
+        "items": [
+          {
+            "t": "img",
+            "desktop": {
+              "src": "/media/shop/yangming-toothpaste-120g/08-d.webp",
+              "width": 1440,
+              "height": 463
+            },
+            "mobile": {
+              "src": "/media/shop/yangming-toothpaste-120g/08-m.webp",
+              "width": 1170,
+              "height": 1467
+            },
+            "alt": "益口樂超益菌牙膏｜商品規格"
+          }
+        ]
+      },
+      {
+        "tone": "note",
+        "label": "",
+        "items": [
+          {
+            "t": "h2",
+            "text": "完整成分"
+          },
+          {
+            "t": "p",
+            "text": "Calcium Carbonate、Water、Glycerin、Sorbitol、Silica、Sodium Lauryl Sulfate、Sodium Carboxymethyl Cellulose、Flavor、Sodium Chloride、Menthol、Sodium Saccharin、Sodium Benzoate、Methyl Salicylate、Xylitol、陽明生醫 YMB520（納豆菌，Bacillus subtilis）、乳酸雙歧桿菌（Bifidobacterium lactis）、鼠李糖乳桿菌（Lactobacillus rhamnosus）、洛德乳桿菌（Lactobacillus reuteri）。"
+          },
+          {
+            "t": "h3",
+            "text": "使用方式與注意事項"
+          },
+          {
+            "t": "p",
+            "text": "每天至少刷牙兩次，刷後用清水漱口。六歲以下兒童請由成人陪同，依外盒標示的用量使用，避免吞食。"
+          },
+          {
+            "t": "p",
+            "text": "陽明生醫股份有限公司｜原產地 台灣"
+          }
+        ]
+      }
+    ]
+  },
+  "lodes-fish-oil-60": {
+    "source": "https://lodes.com.tw/products/FishOil",
+    "cover": {
+      "src": "/media/shop/lodes-fish-oil-60/cover.webp",
+      "width": 1440,
+      "height": 960,
+      "alt": "極醇魚油"
+    },
+    "blocks": []
+  },
+  "lodes-night-30": {
+    "source": "https://lodes.com.tw/products/night-sleep-probiotics",
+    "blocks": []
+  }
+}

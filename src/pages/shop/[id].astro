@@ -1,0 +1,88 @@
+---
+// 單一組合或單品的銷售頁：內容照樂地滋商店頁（`pnpm shop:import`），購買按鈕導向商店結帳。
+import Base from '../../layouts/Base.astro';
+import ShopBlocks from '../../components/ShopBlocks.astro';
+import { u } from '../../lib/url';
+import { SHOP_URL } from '../../lib/env';
+import { shoppingLink } from '../../lib/commerce.mjs';
+import { SHOP_SELLER } from '../../data/shop';
+import { SHOP_ENTRIES, type ShopEntry } from '../../lib/shop-pages';
+
+export function getStaticPaths() {
+  return SHOP_ENTRIES.map((entry) => ({ params: { id: entry.item.id }, props: { entry } }));
+}
+const { entry } = Astro.props as { entry: ShopEntry };
+const { item, kind, page } = entry;
+const buyHref = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
+const label = kind === 'bundle' ? '組合' : '單品';
+const summary = [item.brand, ...item.contents].filter(Boolean).join('・');
+const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在三傑益康看商品介紹，到${SHOP_SELLER.name}官方商店結帳。`;
+const blocks = page?.blocks ?? [];
+const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.id).slice(0, 4);
+---
+<Base title={item.name} description={description} ogImage={page?.cover?.src}>
+  <section class="section shop-detail-top"><div class="wrap">
+    <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>選購</a> / {item.name}</nav>
+    <div class="shop-detail-head">
+      {page?.cover && <img class="shop-detail-cover" src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="eager" decoding="async" />}
+      <div class="shop-detail-copy">
+        <p class="tag">{label}{item.brand ? `・${item.brand}` : ''}</p>
+        <h1>{item.name}</h1>
+        <ul class="shop-detail-contents">{item.contents.map((line) => <li>{line}</li>)}</ul>
+        {item.gift && <p class="shop-detail-gift">贈品：{item.gift}</p>}
+        {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail" target="_blank" rel="noopener noreferrer">到{SHOP_SELLER.name}商店購買 ↗</a>}
+        <p class="shop-detail-note">價格、庫存與優惠以商店頁面顯示為準。付款、出貨與發票由{SHOP_SELLER.name}處理。</p>
+      </div>
+    </div>
+  </div></section>
+
+  {blocks.length > 0
+    ? <section class="shop-detail-body" aria-label="商品介紹"><div class="wrap"><ShopBlocks blocks={blocks} /></div></section>
+    : <section class="section"><div class="wrap"><p class="shop-detail-more">完整商品介紹、成分與營養標示，請見<a href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-more" target="_blank" rel="noopener noreferrer">{SHOP_SELLER.name}商店頁面 ↗</a>。</p></div></section>}
+
+  <section class="section section-sage shop-detail-buy"><div class="wrap">
+    <h2>{item.name}</h2>
+    <p>{summary}{item.gift ? `・贈${item.gift}` : ''}</p>
+    {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-bottom" target="_blank" rel="noopener noreferrer">到商店購買 ↗</a>}
+    <ul class="shop-detail-notes">
+      <li>保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳、或有健康疑問時，使用前請先詢問醫師或藥師。</li>
+      <li>成分、份量與用法以包裝標示為準。三傑益康與合作品牌的關係見<a href={u('/disclosure/')}>內容與合作關係</a>。</li>
+    </ul>
+  </div></section>
+
+  {others.length > 0 && (
+    <section class="section"><div class="wrap">
+      <h2 class="shop-others-title">其他{label}</h2>
+      <ul class="shop-others">
+        {others.map(({ item: other, page: otherPage }) => (
+          <li><a href={u(`/shop/${other.id}/`)}>
+            {otherPage?.cover && <img src={u(otherPage.cover.src)} width={otherPage.cover.width} height={otherPage.cover.height} alt="" loading="lazy" decoding="async" />}
+            <span>{other.name}</span>
+          </a></li>
+        ))}
+      </ul>
+      <p><a href={u('/shop/')}>看全部組合與單品</a></p>
+    </div></section>
+  )}
+</Base>
+<style>
+  .shop-detail-top { padding-bottom: 1.5rem; }
+  .shop-detail-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  .shop-detail-cover { width: 100%; height: auto; display: block; background: var(--bg-sage); }
+  .shop-detail-copy h1 { font-size: clamp(var(--text-xl), 4vw, var(--text-2xl)); line-height: 1.35; margin-bottom: 1rem; overflow-wrap: anywhere; }
+  .shop-detail-contents { padding-left: 1.2rem; font-size: var(--text-sm); line-height: 1.8; }
+  .shop-detail-gift { font-size: var(--text-sm); color: var(--gold); font-weight: 700; }
+  .shop-detail-copy .btn { margin-top: 0.75rem; }
+  .shop-detail-note, .shop-detail-more { font-size: var(--text-xs); color: var(--text-secondary); margin-top: 0.75rem; }
+  .shop-detail-body { padding-bottom: 2rem; }
+  .shop-detail-buy h2 { font-size: var(--text-lg); }
+  .shop-detail-buy > .wrap > p { font-size: var(--text-sm); color: var(--text-secondary); }
+  .shop-detail-notes { margin-top: 1.5rem; padding-left: 1.2rem; font-size: var(--text-xs); line-height: 1.8; color: var(--text-secondary); }
+  .shop-others-title { font-size: var(--text-lg); }
+  .shop-others { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 1.25rem; }
+  .shop-others a { display: block; color: inherit; text-decoration: none; }
+  .shop-others img { width: 100%; height: auto; display: block; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
+  .shop-others span { display: block; margin-top: 0.5rem; font-size: var(--text-sm); font-weight: 700; }
+  .shop-others a:hover span { color: var(--brand); text-decoration: underline; }
+  @media (max-width: 767px) { .shop-detail-head { grid-template-columns: minmax(0, 1fr); } }
+</style>

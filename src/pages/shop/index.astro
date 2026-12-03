@@ -1,0 +1,98 @@
+---
+import Base from '../../layouts/Base.astro';
+import { u } from '../../lib/url';
+import { SHOP_URL } from '../../lib/env';
+import { shoppingLink } from '../../lib/commerce.mjs';
+import { SHOP_SELLER } from '../../data/shop';
+import { SHOP_ENTRIES } from '../../lib/shop-pages';
+
+const zoneHref = shoppingLink(SHOP_URL, 'shop-page');
+const itemHref = (id: string, url?: string) => shoppingLink(url || SHOP_URL, `shop-${id}`);
+const groups = [
+  { kind: 'bundle', id: 'shop-bundles', title: '組合', placement: 'shop-bundle' },
+  { kind: 'single', id: 'shop-singles', title: '單品', placement: 'shop-single' },
+] as const;
+---
+<Base title="選購" description="三傑益康合作商品的組合與單品介紹：在本站看商品圖與規格，前往樂地滋 Lodes 官方商店結帳。">
+  <section class="section"><div class="wrap shop-page">
+    <header class="shop-heading">
+      <p>選購</p>
+      <h1>三傑益康合作商品</h1>
+      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作，挑選日常保養商品。點商品看完整介紹；下單、付款、出貨與發票由{SHOP_SELLER.name}官方商店處理。</p>
+      {zoneHref && <a class="btn btn-primary shop-cta" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">前往三傑益康專區結帳 ↗</a>}
+    </header>
+
+    {groups.map((group) => (
+      <section class="shop-group" aria-labelledby={group.id}>
+        <h2 id={group.id}>{group.title}</h2>
+        <p class="shop-note">價格、庫存與優惠以商店頁面顯示為準。</p>
+        <ul class="shop-grid">
+          {SHOP_ENTRIES.filter((entry) => entry.kind === group.kind).map(({ item, page }) => {
+            const href = itemHref(item.id, item.url);
+            return (
+              <li class="shop-card">
+                <a class="shop-card-link" href={u(`/shop/${item.id}/`)}>
+                  {page?.cover
+                    ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="lazy" decoding="async" />
+                    : <span class="shop-card-placeholder" aria-hidden="true">{item.name}</span>}
+                  <span class="shop-card-name">{item.name}</span>
+                </a>
+                <p class="shop-card-meta">{[item.brand, ...item.contents].filter(Boolean).join('・')}</p>
+                {item.gift && <p class="shop-card-gift">贈品：{item.gift}</p>}
+                <p class="shop-card-actions">
+                  <a href={u(`/shop/${item.id}/`)}>商品介紹</a>
+                  {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement={group.placement} target="_blank" rel="noopener noreferrer">到商店購買 ↗</a>}
+                </p>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    ))}
+
+    <section class="shop-steps" aria-labelledby="shop-steps">
+      <h2 id="shop-steps">怎麼買</h2>
+      <ol>
+        <li><strong>瀏覽</strong>在本站看商品圖、組合內容與規格。</li>
+        <li><strong>結帳</strong>按「到商店購買」，在{SHOP_SELLER.name}商店加入購物車、填寫收件資料並付款。</li>
+        <li><strong>出貨</strong>由{SHOP_SELLER.name}出貨並開立發票；退換貨與客服依該商店規定。</li>
+      </ol>
+    </section>
+
+    <section class="shop-notes" aria-labelledby="shop-notes">
+      <h2 id="shop-notes">選購須知</h2>
+      <ul>
+        <li>本站不經手付款與收件資料。結帳時填寫的資料由{SHOP_SELLER.name}依其隱私權政策處理，離開本站前請留意。</li>
+        <li>商品成分、份量、用法與注意事項，以包裝標示及商店頁面為準。</li>
+        <li>保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳、或有健康疑問時，使用前請先詢問醫師或藥師。</li>
+        <li>三傑益康與樂地滋、陽明生醫的合作關係，說明於<a href={u('/disclosure/')}>內容與合作關係</a>。</li>
+      </ul>
+    </section>
+  </div></section>
+</Base>
+<style>
+  .shop-page { max-width: 72rem; overflow-wrap: anywhere; }
+  .shop-heading { max-width: 49rem; margin-bottom: 2rem; }
+  .shop-heading > p:first-child { color: var(--brand); font-size: var(--text-xs); }
+  .shop-heading h1 { font-size: clamp(var(--text-xl), 4vw, var(--text-2xl)); line-height: 1.5; }
+  .shop-deck { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.8; }
+  .shop-cta { margin-top: 1rem; }
+  .shop-group, .shop-steps, .shop-notes { border-top: 2px solid var(--navy); padding-top: 2rem; margin-top: 2.5rem; }
+  .shop-group h2, .shop-steps h2, .shop-notes h2 { font-size: var(--text-lg); }
+  .shop-note { font-size: var(--text-xs); color: var(--text-secondary); }
+  .shop-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
+  .shop-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .shop-card-link { display: block; width: 100%; color: inherit; text-decoration: none; }
+  .shop-card-link img, .shop-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
+  .shop-card-placeholder { display: grid; place-items: center; padding: 1.5rem; font-family: var(--font-serif); font-size: var(--text-base); color: var(--brand-strong); text-align: center; }
+  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; }
+  .shop-card-link:hover .shop-card-name { color: var(--brand); text-decoration: underline; }
+  .shop-card-meta { font-size: var(--text-xs); color: var(--text-secondary); margin: 0.25rem 0 0; }
+  .shop-card-gift { font-size: var(--text-xs); color: var(--gold); margin: 0.25rem 0 0; }
+  .shop-card-actions { margin-top: auto; padding-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: var(--text-xs); }
+  .shop-card-actions a:not(.btn) { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .shop-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-left: 1.4rem; font-size: var(--text-sm); line-height: 1.8; }
+  .shop-steps strong { display: block; color: var(--brand); }
+  .shop-notes ul { padding-left: 1.2rem; font-size: var(--text-sm); line-height: 1.85; }
+  @media (max-width: 800px) { .shop-steps ol { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }
+</style>

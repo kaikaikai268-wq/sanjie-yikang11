@@ -64,6 +64,10 @@ try {
     assert.ok(shopPage.includes('shop.example') && shopPage.includes('data-shop-placement="shop-bundle"'), '選購頁的結帳連結使用設定的購物網址');
     const deepLinks = [...shopPage.matchAll(/href="(https:\/\/lodes\.com\.tw\/products\/[^"]+)"[^>]*data-ga-shop="([^"]+)"/g)];
     assert.ok(deepLinks.length >= 14 && deepLinks.every(([, href]) => href.includes('share=') && href.includes('utm_source=3jwellness')), '每個組合與單品直連商店商品頁，保留分享碼與來源標記');
+    assert.ok(shopPage.includes(`href="${base}/shop/bundle-c1/"`) && shopPage.includes(`src="${base}/media/shop/bundle-c1/cover.webp"`), '選購頁的商品卡有主圖並連到站內商品頁');
+    const detail = await readFile(path.join(dist, 'shop/bundle-c1/index.html'), 'utf8');
+    assert.ok(detail.includes('data-shop-placement="shop-detail"') && /href="https:\/\/lodes\.com\.tw\/products\/[^"]*share=[^"]*"/.test(detail), '商品頁的購買按鈕直連商店結帳並保留分享碼');
+    assert.ok(detail.includes(`media="(max-width: 767px)" srcset="${base}/media/shop/bundle-c1/`), '商品頁圖片在手機換成商店的手機版圖');
     assert.ok(!existsSync(path.join(dist, 'products/probiotic/index.html')), '示範商品不再產生可公開的詳情頁');
     const retired = await readFile(path.join(dist, 'products/index.html'), 'utf8');
     assert.ok(retired.includes('noindex') && retired.includes(`${base}/articles/`), '舊商品入口保留閱讀引導，不再展示示範商品');

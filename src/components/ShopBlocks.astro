@@ -1,0 +1,70 @@
+---
+// 商品銷售頁內容：照樂地滋商店頁的段落順序排出文字與圖片（資料由 `pnpm shop:import` 產生）。
+// 桌機與手機用不同的圖：手機寬度（767px 以下）換成商店的手機版圖。
+import { u } from '../lib/url';
+import type { ShopBlock } from '../lib/shop-pages';
+
+interface Props { blocks: ShopBlock[] }
+const { blocks } = Astro.props;
+let imageIndex = 0;
+const loading = () => (imageIndex++ < 1 ? 'eager' : 'lazy');
+---
+<div class="shop-blocks">
+  {blocks.map((block) => (
+    <section class={`shop-block shop-block-${block.tone}`} aria-label={block.label || undefined}>
+      {block.items.map((item) => {
+        if (item.t === 'img') return (
+          <picture class="shop-block-image">
+            {item.mobile && <source media="(max-width: 767px)" srcset={u(item.mobile.src)} width={item.mobile.width} height={item.mobile.height} />}
+            <img src={u(item.desktop.src)} width={item.desktop.width} height={item.desktop.height} alt={item.alt} loading={loading()} decoding="async" />
+          </picture>
+        );
+        if (item.t === 'eyebrow') return <p class="shop-block-eyebrow">{item.text}</p>;
+        if (item.t === 'h2') return <h2>{item.text}</h2>;
+        if (item.t === 'h3') return <h3>{item.text}</h3>;
+        if (item.t === 'cards') return (
+          <ul class="shop-block-cards">
+            {item.items.map((card) => <li><h3>{card.title}</h3>{card.body.map((line) => <p>{line}</p>)}</li>)}
+          </ul>
+        );
+        return <p>{item.text}</p>;
+      })}
+    </section>
+  ))}
+</div>
+<style>
+  .shop-blocks { display: grid; gap: 0; overflow-wrap: anywhere; }
+  .shop-block { padding: 0; }
+  .shop-block > h2, .shop-block > h3, .shop-block > p, .shop-block-cards { max-width: 48rem; margin-inline: auto; }
+  .shop-block > h2 { font-size: clamp(var(--text-lg), 3vw, var(--text-xl)); line-height: 1.4; margin-top: 2.5rem; margin-bottom: 0.75rem; }
+  .shop-block > h3 { font-size: var(--text-base); margin-top: 1.5rem; margin-bottom: 0.5rem; }
+  .shop-block > p { font-size: var(--text-sm); line-height: 1.85; color: var(--text-secondary); margin-bottom: 1rem; }
+  .shop-block-image { display: block; }
+  .shop-block-image img { display: block; width: 100%; height: auto; }
+  .shop-block > h2 + .shop-block-image, .shop-block > p + .shop-block-image { margin-top: 1.25rem; }
+
+  .shop-block-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; background: var(--navy); color: var(--on-brand); }
+  .shop-block-intro > :not(.shop-block-image) { grid-column: 1; margin: 0; padding-inline: clamp(1.25rem, 4vw, 3.5rem); color: var(--on-brand); max-width: none; }
+  .shop-block-intro > :first-child { padding-top: clamp(1.5rem, 4vw, 3.5rem); }
+  .shop-block-intro > h2 { font-size: clamp(var(--text-xl), 3.6vw, var(--text-2xl)); line-height: 1.25; margin-block: 0.5rem 1rem; }
+  .shop-block-intro > p { color: var(--on-brand); }
+  .shop-block-intro > p:last-of-type { padding-bottom: clamp(1.5rem, 4vw, 3.5rem); font-weight: 700; }
+  .shop-block-intro .shop-block-image { grid-column: 2; grid-row: 1 / span 6; }
+  .shop-block-intro .shop-block-image img { height: 100%; object-fit: cover; }
+  .shop-block-eyebrow { font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.08em; }
+  .shop-block-intro .shop-block-eyebrow { color: var(--brand-tint); }
+
+  .shop-block-note { background: var(--bg-sage); padding: 1.5rem clamp(1.25rem, 4vw, 3rem); margin-block: 1.5rem; }
+  .shop-block-note > h2, .shop-block-note > h3 { margin-top: 0; }
+  .shop-block-note > p { font-size: var(--text-xs); }
+
+  .shop-block-cards { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; margin-block: 1rem 2rem; }
+  .shop-block-cards li { border-top: 3px solid var(--brand); background: var(--bg-sage); padding: 1rem 1.25rem; }
+  .shop-block-cards h3 { font-size: var(--text-sm); margin-bottom: 0.5rem; }
+  .shop-block-cards p { font-size: var(--text-xs); line-height: 1.75; color: var(--text-secondary); }
+
+  @media (max-width: 767px) {
+    .shop-block-intro { grid-template-columns: minmax(0, 1fr); }
+    .shop-block-intro .shop-block-image { grid-column: 1; grid-row: auto; }
+  }
+</style>

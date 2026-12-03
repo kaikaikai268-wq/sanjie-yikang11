@@ -13,6 +13,7 @@
     "verify": "node scripts/build.mjs --verify",
     "seo": "node --env-file-if-exists=.env scripts/seo.mjs",
     "catalog": "node scripts/catalog.mjs",
+    "shop:import": "node scripts/shop-import.mjs",
     "sync:tokens": "node scripts/sync-tokens.mjs",
     "content": "node scripts/content.mjs",
     "content:check": "node scripts/content.mjs check",

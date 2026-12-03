@@ -20,6 +20,12 @@ export interface ShopItem {
   gift?: string;
   brand?: string;
   url?: string;         // 商店的單一商品頁；未設定時導向三傑益康專區
+  /**
+   * 本站商品頁要從商店匯入多少（`pnpm shop:import`）：
+   * full＝文字與全部圖片（預設）；cover＝只用主圖；none＝不放商店圖。
+   * 商店頁含功效宣稱、還沒改版的商品設成 cover 或 none。
+   */
+  detail?: 'full' | 'cover' | 'none';
 }
 
 export const SHOP_BUNDLES: ShopItem[] = [
@@ -38,6 +44,7 @@ export const SHOP_SINGLES: ShopItem[] = [
   { id: 'yangming-vision-30', name: '視倍修', contents: ['30 包'], brand: '陽明生醫', url: store('J7aZjcYt7UFUV7n19SPKWzm3') },
   { id: 'yangming-d3-20ml', name: '陽明生醫維生素 D3 噴劑', contents: ['20 mL'], brand: '陽明生醫', url: store('XcGwsXzQzsHU1WV9F6Ntcw3g') },
   { id: 'yangming-toothpaste-120g', name: '益口樂超益菌牙膏', contents: ['120 g'], brand: '陽明生醫', url: store('pvvpWqsqHG9ZnXvhgxhcsuND') },
-  { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil') },
-  { id: 'lodes-night-30', name: '明日益生菌－夜間好眠 Night', contents: ['30 粒'], brand: '樂地滋', url: store('night-sleep-probiotics') },
+  // 樂地滋自家的兩頁是舊版圖文（品名「護循環」、圖中「幫助入睡」等），商店改版前本站不轉載。
+  { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil'), detail: 'cover' },
+  { id: 'lodes-night-30', name: '明日益生菌－夜間好眠 Night', contents: ['30 粒'], brand: '樂地滋', url: store('night-sleep-probiotics'), detail: 'none' },
 ];
