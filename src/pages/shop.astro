@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import { u } from '../lib/url';
 import { SHOP_URL } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
-import { SHOP_BUNDLES, SHOP_SELLER } from '../data/shop';
+import { SHOP_BUNDLES, SHOP_SINGLES, SHOP_SELLER } from '../data/shop';
 
 const zoneHref = shoppingLink(SHOP_URL, 'shop-page');
 const itemHref = (id: string, url?: string) => shoppingLink(url || SHOP_URL, `shop-${id}`);
@@ -37,7 +37,22 @@ const itemHref = (id: string, url?: string) => shoppingLink(url || SHOP_URL, `sh
               <h3>{item.name}</h3>
               <ul class="shop-contents">{item.contents.map((line) => <li>{line}</li>)}</ul>
               {item.gift && <p class="shop-gift">贈品：{item.gift}</p>}
-              {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement="shop-bundle" target="_blank" rel="noopener noreferrer">到商店查看 ↗</a>}
+              {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement="shop-bundle" target="_blank" rel="noopener noreferrer">到商店購買 ↗</a>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="shop-singles" aria-labelledby="shop-singles">
+      <h2 id="shop-singles">單品</h2>
+      <ul>
+        {SHOP_SINGLES.map((item) => {
+          const href = itemHref(item.id, item.url);
+          return (
+            <li>
+              <span class="shop-single-name">{item.name}<small>{[item.brand, ...item.contents].filter(Boolean).join('・')}</small></span>
+              {href && <a href={href} data-ga-shop={item.id} data-shop-placement="shop-single" target="_blank" rel="noopener noreferrer">到商店購買 ↗</a>}
             </li>
           );
         })}
@@ -62,8 +77,12 @@ const itemHref = (id: string, url?: string) => shoppingLink(url || SHOP_URL, `sh
   .shop-heading h1 { font-size: clamp(var(--text-xl), 4vw, var(--text-2xl)); line-height: 1.5; }
   .shop-deck { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.8; }
   .shop-cta { margin-top: 1rem; }
-  .shop-steps, .shop-bundles, .shop-notes { border-top: 2px solid var(--navy); padding-top: 2rem; margin-top: 2.5rem; }
-  .shop-steps h2, .shop-bundles h2, .shop-notes h2 { font-size: var(--text-lg); }
+  .shop-steps, .shop-bundles, .shop-singles, .shop-notes { border-top: 2px solid var(--navy); padding-top: 2rem; margin-top: 2.5rem; }
+  .shop-steps h2, .shop-bundles h2, .shop-singles h2, .shop-notes h2 { font-size: var(--text-lg); }
+  .shop-singles ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 2rem; }
+  .shop-singles li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); padding: 0.9rem 0; font-size: var(--text-sm); }
+  .shop-single-name small { display: block; font-size: var(--text-xs); color: var(--text-secondary); }
+  .shop-singles a { flex: none; font-size: var(--text-xs); min-height: 2.75rem; display: inline-flex; align-items: center; }
   .shop-steps ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; padding-left: 1.4rem; font-size: var(--text-sm); line-height: 1.8; }
   .shop-steps strong { display: block; color: var(--brand); }
   .shop-note { font-size: var(--text-xs); color: var(--text-secondary); }
