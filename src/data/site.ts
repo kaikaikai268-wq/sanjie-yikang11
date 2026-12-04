@@ -12,19 +12,19 @@ export const SITE = {
 export interface BrandValue { zh: string; en?: string; icon: 'shield' | 'users' | 'smile'; photo: 'professional' | 'companion' | 'enjoy'; summary: string; detail: string; link: { label: string; href: string } }
 export const BRAND_VALUES: BrandValue[] = [
   {
-    zh: '專業', icon: 'shield', photo: 'professional',
+    zh: '專業', en: 'Judicious', icon: 'shield', photo: 'professional',
     summary: '先把商品看清楚，再決定要不要買。',
     detail: '每款商品都列出品牌、內容物與規格，商品頁附上原廠的成分與營養標示。健康知識文章列出資料來源，方便回查。',
     link: { label: '看商品介紹', href: '/shop/' },
   },
   {
-    zh: '陪伴', icon: 'users', photo: 'companion',
+    zh: '陪伴', en: 'Journey', icon: 'users', photo: 'companion',
     summary: '從日常的問題開始，一起把保養弄明白。',
     detail: '透過健康講座與健康知識，陪你把三餐、標示與補充品的選擇弄清楚；正在服藥、懷孕或有健康疑問時，提醒先問醫師或藥師。',
     link: { label: '看講座活動', href: '/events/' },
   },
   {
-    zh: '享受', icon: 'smile', photo: 'enjoy',
+    zh: '享受', en: 'Joy', icon: 'smile', photo: 'enjoy',
     summary: '讓保養成為日常裡輕鬆的一部分。',
     detail: '粉包、膠囊、噴劑與牙膏，依自己的習慣挑選單品或組合；下單、付款與出貨交給樂地滋官方商店。',
     link: { label: '看組合與單品', href: '/shop/' },
