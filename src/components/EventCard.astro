@@ -1,0 +1,50 @@
+---
+// 講座場次卡：首頁與講座活動頁共用。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
+import { shortDate } from '../lib/events';
+import type { HealthEvent } from '../data/site';
+interface Props { event: HealthEvent; past?: boolean; headingLevel?: 'h2' | 'h3' }
+const { event, past = false, headingLevel = 'h3' } = Astro.props;
+const Heading = headingLevel;
+const [year] = event.date.split('-');
+---
+<li class:list={['event-card', past && 'is-past']} id={`event-${event.id}`} data-event-date={event.date}>
+  <p class="event-date"><span class="event-day">{shortDate(event.date)}</span><span>{year}・週{event.weekday}</span></p>
+  <div class="event-body">
+    <p class="event-status" data-event-status>{past ? '已舉辦' : '即將舉辦'}</p>
+    <Heading class="event-title">{event.title}</Heading>
+    <p class="event-summary">{event.summary}</p>
+    <dl class="event-facts">
+      <div><dt>時間</dt><dd>{event.time}</dd></div>
+      <div><dt>地點</dt><dd>{event.place}</dd></div>
+    </dl>
+    {event.program && <ul class="event-program">{event.program.map((item) => <li>{item}</li>)}</ul>}
+    {!past && <p class="event-signup" data-event-signup>{event.signup}</p>}
+  </div>
+</li>
+<script>
+  // 活動日過後（台北時間），未重新建置前也把標籤改成「已舉辦」並拿掉報名說明。
+  const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
+  document.querySelectorAll<HTMLElement>('[data-event-date]').forEach((card) => {
+    if ((card.dataset.eventDate ?? '') >= today) return;
+    card.classList.add('is-past');
+    const status = card.querySelector('[data-event-status]');
+    if (status) status.textContent = '已舉辦';
+    card.querySelector('[data-event-signup]')?.remove();
+  });
+</script>
+<style>
+  .event-card { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem 2rem; padding-block: 2rem; border-top: 2px solid var(--navy); overflow-wrap: anywhere; }
+  .event-date { margin: 0; color: var(--navy); font-size: var(--text-xs); display: flex; flex-direction: column; gap: 0.25rem; }
+  .event-day { font-family: var(--font-serif); font-size: var(--text-2xl); font-weight: 700; line-height: 1; }
+  .event-status { display: inline-block; margin: 0 0 0.5rem; padding: 0.1rem 0.75rem; background: var(--gold-tint); color: var(--navy); font-size: var(--text-xs); font-weight: 700; }
+  .is-past .event-status { background: var(--bg-sage); color: var(--text-secondary); }
+  .event-title { font-size: var(--text-lg); margin-bottom: 0.5rem; }
+  .event-summary { font-size: var(--text-sm); line-height: 1.8; }
+  .event-facts { margin: 0 0 0.75rem; display: grid; gap: 0.35rem; font-size: var(--text-xs); }
+  .event-facts div { display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 0.75rem; }
+  .event-facts dt { font-weight: 700; color: var(--brand); }
+  .event-facts dd { margin: 0; }
+  .event-program { margin: 0 0 0.75rem; padding-left: 1.25rem; font-size: var(--text-xs); line-height: 1.75; }
+  .event-signup { font-size: var(--text-xs); color: var(--text-secondary); margin: 0; }
+  @media (max-width: 640px) { .event-card { grid-template-columns: minmax(0, 1fr); gap: 0.5rem; } .event-date { flex-direction: row; align-items: baseline; gap: 0.75rem; } }
+</style>

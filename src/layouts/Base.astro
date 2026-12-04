@@ -3,7 +3,7 @@ import { u } from '../lib/url';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import { Image, getImage } from 'astro:assets';
-import { SITE, CONTACT } from '../data/site';
+import { SITE, CONTACT, SOCIAL, COMPANY } from '../data/site';
 import { IS_PRODUCTION, GA_ID, GSC_TOKEN, SHOP_URL } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
 import { absolute, jsonScript, siteGraph } from '../lib/seo';
@@ -97,6 +97,7 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
         <nav class="nav" aria-label="主選單">
           <a href={u('/shop/')} aria-current={current('/shop/')}>產品</a>
           <a href={u('/about/')} aria-current={current('/about/')}>品牌理念</a>
+          <a href={u('/events/')} aria-current={current('/events/')}>講座活動</a>
           <a href={u('/articles/')} aria-current={knowledge ? 'page' : undefined}>健康知識</a>
           {CONTACT.length > 0 && <a href={u('/contact/')} aria-current={current('/contact/')}>聯絡我們</a>}
           <a class="nav-search" href={u('/search/')} aria-current={current('/search/')}><Icon name="search" /><span>搜尋</span></a>
@@ -125,19 +126,24 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
           <nav aria-label="關於三傑益康">
             <h2 class="footer-nav-title">關於三傑益康</h2>
             <a href={u('/about/')}>品牌理念</a>
+            <a href={u('/events/')}>講座活動</a>
             <a href={u('/disclosure/')}>合作關係與購物說明</a>
-            {CONTACT.length > 0 && <a href={u('/contact/')}>聯絡我們</a>}
           </nav>
           <nav aria-label="健康知識">
             <h2 class="footer-nav-title">健康知識</h2>
             <a href={u('/articles/')}>健康文章</a>
             <a href={u('/topics/')}>主題指南</a>
           </nav>
-          {CONTACT.length > 0 && <div class="footer-contact">{CONTACT.map((channel) => <a href={channel.href} data-ga-contact={channel.ga}>{channel.label}</a>)}</div>}
+          {CONTACT.length > 0 && (
+            <nav class="footer-contact" aria-label="聯絡我們">
+              <h2 class="footer-nav-title"><a href={u('/contact/')}>聯絡我們</a></h2>
+              {[...CONTACT, ...SOCIAL].map((channel) => <a href={channel.href} data-ga-contact={channel.ga} {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{channel.ga === 'phone' || channel.ga === 'email' ? channel.value : `${channel.label} ↗`}</a>)}
+            </nav>
+          )}
         </div>
       </div>
       <div class="wrap footer-legal">
-        <p>© {new Date().getFullYear()} {SITE.name}</p>
+        <p>© {new Date().getFullYear()} {COMPANY.name} {COMPANY.en}｜{COMPANY.address}</p>
         <nav aria-label="網站政策"><a href={u('/privacy/')}>隱私權</a></nav>
       </div>
     </footer>

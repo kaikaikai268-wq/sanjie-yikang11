@@ -1,4 +1,4 @@
-/* 品牌首頁：深藍主視覺、3J 理念、商品、健康知識、怎麼買。 */
+/* 品牌首頁：深藍主視覺、商品、3J 理念、講座活動、健康知識、購買入口。 */
 .home-hero { background: var(--navy); color: var(--on-brand); overflow-wrap: anywhere; }
 .home-hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 5rem); }
 .home-eyebrow { color: var(--gold-tint); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
@@ -59,3 +59,6 @@
   .home-hero-inner, .home-value-list, .home-articles { grid-template-columns: minmax(0, 1fr); }
   .home-value-list { gap: 2.5rem; }
 }
+
+.home-events { border-top: 1px solid var(--line); }
+.home-event-list { list-style: none; padding: 0; margin: 0; max-width: 60rem; }

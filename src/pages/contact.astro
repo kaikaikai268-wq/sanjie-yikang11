@@ -1,12 +1,32 @@
 ---
+// 聯絡我們：資料在 src/data/site.ts 的 CONTACT、SOCIAL、COMPANY。統一編號核發前不寫。
+// 電話與 Email 上線（test/dist.test.mjs 的示範資料檢查更新）前先 noindex。
 import Base from '../layouts/Base.astro';
-import { CONTACT } from '../data/site';
+import { CONTACT, SOCIAL, COMPANY } from '../data/site';
 import { u } from '../lib/url';
+const external = (channel: { external?: boolean }) => (channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 ---
-<Base title="聯絡資訊" description="三傑益康正式聯絡管道的公開資訊。" noindex={CONTACT.length === 0}>
-  <section class="section"><div class="wrap contact-page"><h1>聯絡資訊</h1>
-    {CONTACT.length ? <ul>{CONTACT.map((channel) => <li><a href={channel.href} data-ga-contact={channel.ga}>{channel.label}</a></li>)}</ul> : <><p>正式聯絡管道將於確認後公布。</p><p>目前可以先看品牌理念、產品與健康知識。</p></>}
-    <nav aria-label="繼續瀏覽"><a href={u('/about/')}>品牌理念</a><a href={u('/shop/')}>產品</a><a href={u('/articles/')}>健康知識</a></nav>
+<Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE 與 Facebook。`} noindex>
+  <section class="section"><div class="wrap contact-page">
+    <h1>聯絡我們</h1>
+    <p class="contact-lead">商品、講座或合作的問題，歡迎透過官方 LINE 或下列方式和我們聯絡。</p>
+    <dl class="contact-list">
+      {CONTACT.map((channel) => <div><dt>{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value}{channel.external && ' ↗'}</a></dd></div>)}
+      {SOCIAL.map((channel) => <div><dt>{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value} ↗</a></dd></div>)}
+      <div><dt>地址</dt><dd>{COMPANY.address}</dd></div>
+    </dl>
+    <p class="contact-note">訂單、付款、出貨與退換貨由樂地滋官方商店處理，請見<a href={u('/disclosure/')}>合作關係與購物說明</a>。</p>
+    <nav aria-label="繼續瀏覽"><a href={u('/about/')}>品牌理念</a><a href={u('/events/')}>講座活動</a><a href={u('/shop/')}>產品</a></nav>
   </div></section>
 </Base>
-<style>.contact-page { max-width: 49rem; min-height: 45vh; }.contact-page nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; font-size: var(--text-sm); }</style>
+<style>
+  .contact-page { max-width: 49rem; min-height: 45vh; overflow-wrap: anywhere; }
+  .contact-lead { font-size: var(--text-sm); }
+  .contact-list { margin: 2rem 0; border-top: 2px solid var(--navy); }
+  .contact-list div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
+  .contact-list dt { font-weight: 700; color: var(--navy); }
+  .contact-list dd { margin: 0; }
+  .contact-note { font-size: var(--text-xs); color: var(--text-secondary); }
+  .contact-page nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; font-size: var(--text-sm); }
+  @media (max-width: 560px) { .contact-list div { grid-template-columns: minmax(0, 1fr); gap: 0.25rem; } }
+</style>

@@ -1,26 +1,38 @@
 ---
-// 品牌理念頁：3J＝專業、陪伴、享受。品牌故事、團隊、講座等資料由業主補交後再加，不先寫假內容。
+// 品牌理念頁：品牌故事 → 3J（專業、陪伴、享受）→ 團隊與特約健康顧問 → 合作夥伴。
+// 資料都在 src/data/site.ts；英文字（BRAND_VALUES 的 en）業主確認前不顯示。
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { u } from '../lib/url';
-import { SITE, BRAND_VALUES } from '../data/site';
-import { SHOP_SELLER } from '../data/shop';
+import { SITE, BRAND_VALUES, BRAND_STORY, TEAM_INTRO, ADVISOR, PARTNERS } from '../data/site';
+import advisorPhoto from '../assets/published-site/advisor-luo-yang.png';
+import ymbiomedLogo from '../assets/published-site/partner-ymbiomed.jpg';
+import lodesLogo from '../assets/published-site/partner-lodes.jpg';
+const logos = { ymbiomed: ymbiomedLogo, lodes: lodesLogo };
+const english = BRAND_VALUES.every((value) => value.en) ? BRAND_VALUES.map((value) => value.en).join(' · ') : '';
 ---
-<Base title="品牌理念" description={`三傑益康的品牌理念 3J：${BRAND_VALUES.map((value) => `${value.zh}（${value.en}）`).join('、')}。`}>
+<Base title="品牌理念" description={`${SITE.name}的品牌故事與理念 3J：${BRAND_VALUES.map((value) => value.zh).join('、')}。`}>
   <section class="about-hero"><div class="wrap">
     <p class="about-eyebrow">品牌理念</p>
     <h1>3J：{BRAND_VALUES.map((value, index) => <span>{index > 0 && '・'}{value.zh}</span>)}</h1>
-    <p class="about-en">{BRAND_VALUES.map((value) => value.en).join(' · ')}</p>
-    <p class="about-lead">{SITE.name}的 3J，是專業、陪伴、享受這三件事。我們挑選日常保養的商品、整理健康知識，也希望每一次選擇都清楚、安心，而且輕鬆。</p>
+    {english && <p class="about-en">{english}</p>}
+    <p class="about-lead">一群想幫助人的夥伴，在這個時代選擇一起做一件事：幫助人得到健康。</p>
   </div></section>
 
-  <section class="section"><div class="wrap">
+  <section class="section" aria-labelledby="about-story"><div class="wrap about-story">
+    <h2 id="about-story">我們的故事</h2>
+    <div>{BRAND_STORY.map((paragraph) => <p>{paragraph}</p>)}</div>
+  </div></section>
+
+  <section class="section section-sage" aria-labelledby="about-values-title"><div class="wrap">
+    <h2 id="about-values-title" class="about-section-title">3J 是我們做每件事的方式</h2>
     <ol class="about-values">
       {BRAND_VALUES.map((value, index) => (
         <li class="about-value">
           <p class="about-value-mark" aria-hidden="true">J{index + 1}</p>
           <div>
-            <h2>{value.zh}<span>{value.en}</span></h2>
+            <h3>{value.zh}{value.en && <span>{value.en}</span>}</h3>
             <p class="about-value-summary">{value.summary}</p>
             <p>{value.detail}</p>
             <a href={u(value.link.href)}>{value.link.label}<Icon name="arrow" /></a>
@@ -30,12 +42,41 @@ import { SHOP_SELLER } from '../data/shop';
     </ol>
   </div></section>
 
-  <section class="section section-sage"><div class="wrap about-partners">
-    <h2>合作夥伴</h2>
-    <div>
-      <p>{SITE.name}與陽明生醫、{SHOP_SELLER.name}有商業合作關係。網站上的組合與單品，選購由{SHOP_SELLER.name}官方商店承接；付款、出貨、發票與退換貨依該商店規定處理。</p>
-      <p class="about-links"><a href={u('/shop/')}>看組合與單品</a><a href={u('/disclosure/')}>合作關係與購物說明</a></p>
+  <section class="section" aria-labelledby="about-team"><div class="wrap">
+    <div class="about-story">
+      <h2 id="about-team">我們的團隊</h2>
+      <div><p>{TEAM_INTRO}</p></div>
     </div>
+    {ADVISOR.published && <article class="about-advisor" aria-labelledby="about-advisor-name">
+      <Image src={advisorPhoto} alt={`${ADVISOR.role} ${ADVISOR.name}`} widths={[320, 640]} sizes="(max-width: 800px) 60vw, 320px" loading="lazy" />
+      <div>
+        <p class="about-advisor-role">{ADVISOR.role}</p>
+        <h3 id="about-advisor-name">{ADVISOR.name}</h3>
+        <p class="about-advisor-credentials">{ADVISOR.credentials}</p>
+        <p>{ADVISOR.bio}</p>
+        <ul>{ADVISOR.areas.map((area) => <li>{area}</li>)}</ul>
+        <a href={u('/events/')}>看講座活動<Icon name="arrow" /></a>
+      </div>
+    </article>}
+  </div></section>
+
+  <section class="section section-sage" aria-labelledby="about-partners"><div class="wrap">
+    <h2 id="about-partners" class="about-section-title">合作夥伴</h2>
+    <ul class="about-partner-list">
+      {PARTNERS.map((partner) => (
+        <li>
+          <a href={partner.href} target="_blank" rel="noopener noreferrer">
+            <Image src={logos[partner.logo]} alt={`${partner.name} ${partner.en}`} width={200} loading="lazy" />
+          </a>
+          <div>
+            <h3>{partner.name} <span>{partner.en}</span></h3>
+            <p>{partner.summary}</p>
+            <a href={partner.href} target="_blank" rel="noopener noreferrer">前往{partner.name}官網 ↗</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <p class="about-links"><a href={u('/shop/')}>看組合與單品</a><a href={u('/disclosure/')}>合作關係與購物說明</a></p>
   </div></section>
 </Base>
 <style>
@@ -45,18 +86,35 @@ import { SHOP_SELLER } from '../data/shop';
   .about-hero h1 span { white-space: nowrap; }
   .about-en { color: var(--gold-tint); font-size: var(--text-sm); letter-spacing: 0.08em; }
   .about-lead { color: var(--on-brand); font-size: var(--text-sm); line-height: 1.85; max-width: 44rem; margin: 1.5rem 0 0; }
+  .about-section-title { font-size: clamp(var(--text-lg), 3vw, var(--text-xl)); margin-bottom: 2rem; }
+  .about-story { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem 2rem; max-width: 64rem; overflow-wrap: anywhere; }
+  .about-story h2 { font-size: var(--text-xl); }
+  .about-story p { font-size: var(--text-sm); line-height: 1.95; max-width: 44rem; }
   .about-values { list-style: none; padding: 0; margin: 0; max-width: 60rem; }
   .about-value { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: 1.5rem 2rem; padding-block: 2.5rem; border-top: 2px solid var(--navy); overflow-wrap: anywhere; }
   .about-value:first-child { border-top: 0; padding-top: 0; }
   .about-value-mark { font-family: var(--font-serif); font-size: var(--text-2xl); color: var(--gold); line-height: 1; margin: 0; }
-  .about-value h2 { font-size: var(--text-xl); }
-  .about-value h2 span { display: block; font-family: var(--font-sans); font-size: var(--text-xs); color: var(--brand); letter-spacing: 0.1em; margin-top: 0.35rem; }
+  .about-value h3 { font-size: var(--text-xl); }
+  .about-value h3 span { display: block; font-family: var(--font-sans); font-size: var(--text-xs); color: var(--brand); letter-spacing: 0.1em; margin-top: 0.35rem; }
   .about-value p { font-size: var(--text-sm); line-height: 1.85; color: var(--text-secondary); }
   .about-value .about-value-summary { color: var(--text-primary); font-weight: 700; }
-  .about-value a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: var(--text-xs); font-weight: 700; }
-  .about-partners { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem 2rem; overflow-wrap: anywhere; }
-  .about-partners h2 { font-size: var(--text-lg); }
-  .about-partners p { font-size: var(--text-sm); line-height: 1.85; }
-  .about-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: var(--text-xs); }
-  @media (max-width: 800px) { .about-value, .about-partners { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; } }
+  .about-value a, .about-advisor a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-size: var(--text-xs); font-weight: 700; }
+  .about-advisor { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 2rem 2.5rem; align-items: start; margin-top: 3rem; padding-top: 2.5rem; border-top: 2px solid var(--navy); max-width: 64rem; overflow-wrap: anywhere; }
+  .about-advisor img { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; object-position: top; }
+  .about-advisor-role { color: var(--gold); font-size: var(--text-xs); font-weight: 700; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+  .about-advisor h3 { font-size: var(--text-xl); margin-bottom: 0.25rem; }
+  .about-advisor-credentials { color: var(--brand); font-size: var(--text-xs); font-weight: 700; }
+  .about-advisor p, .about-advisor ul { font-size: var(--text-sm); line-height: 1.85; }
+  .about-advisor ul { padding-left: 1.25rem; margin: 0 0 1rem; }
+  .about-partner-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 1.5rem; }
+  .about-partner-list > li { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1.25rem; align-items: center; background: var(--bg-page); padding: 1.5rem; overflow-wrap: anywhere; }
+  .about-partner-list img { width: 100%; height: auto; }
+  .about-partner-list h3 { font-size: var(--text-lg); margin-bottom: 0.35rem; }
+  .about-partner-list h3 span { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--text-secondary); }
+  .about-partner-list p, .about-partner-list a { font-size: var(--text-xs); }
+  .about-links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; font-size: var(--text-xs); margin-top: 1.5rem; }
+  @media (max-width: 800px) {
+    .about-value, .about-story, .about-advisor { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+    .about-advisor img { max-width: 16rem; }
+  }
 </style>

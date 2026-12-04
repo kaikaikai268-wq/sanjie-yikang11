@@ -107,12 +107,14 @@ p { margin: 0 0 1em; }
   .nav { order: 3; width: 100%; margin-left: 0; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 0; border-top: 1px solid var(--line); }
   .nav a { justify-content: center; min-height: 2.9rem; }
 }
+@media (max-width: 640px) {
+  .nav { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 480px) {
   .brand { gap: 0.5rem; }
   .brand img { width: 38px; }
   .brand-title { font-size: var(--text-base); letter-spacing: 0.02em; }
   .brand-subtitle { letter-spacing: 0.04em; }
-  .nav-search > span:not(.site-icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 }
 
 .site-footer { background: var(--bg-page); color: var(--text-secondary); border-top: 2px solid var(--navy); padding: 2.5rem 0 1.5rem; margin-top: 0; }
