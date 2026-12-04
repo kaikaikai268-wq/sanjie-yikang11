@@ -8,6 +8,7 @@ import { IS_PRODUCTION, GA_ID, GSC_TOKEN, SHOP_URL } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
 import { absolute, jsonScript, siteGraph } from '../lib/seo';
 import media from '../data/content-images.json';
+import shareImages from '../data/share-images.json';
 import Icon from '../components/Icon.astro';
 import ImageViewer from '../components/content/ImageViewer.astro';
 import brandMark from '../assets/published-site/brand-mark.png';
@@ -23,10 +24,11 @@ interface Props {
   modifiedTime?: Date | string;
 }
 const { title, description = SITE.description, ogImage, jsonLd, noindex = false, ogType = 'website', publishedTime, modifiedTime } = Astro.props;
-const fullTitle = title ? `${title}｜${SITE.name}` : SITE.name;
+const fullTitle = title ? `${title}｜${SITE.name}` : `${SITE.name} 3J｜${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = typeof ogImage === 'string' ? null : ogImage ? await getImage({ src: ogImage, width: 1200, format: 'jpg' }) : null;
-const optimizedOg = typeof ogImage === 'string' ? (media as Record<string, {src: string}>)[ogImage]?.src ?? ogImage : undefined;
+// 分享圖優先用 prepare-media 另存的 JPG（LINE 等 App 不一定支援 WebP 預覽）。
+const optimizedOg = typeof ogImage === 'string' ? (shareImages as Record<string, string>)[ogImage] ?? (media as Record<string, {src: string}>)[ogImage]?.src ?? ogImage : undefined;
 const ogPath = optimizedOg ? (optimizedOg.startsWith('/') ? u(optimizedOg) : optimizedOg) : og?.src ?? `${u('/og/default.png')}?v=20261205`;
 const ogUrl = absolute(ogPath, Astro.site);
 const nodes = [...siteGraph(Astro.site), ...(!jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd])];

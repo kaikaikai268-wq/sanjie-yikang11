@@ -10,3 +10,5 @@ public/media/content/
 public/og/default.png
 src/data/content-images.json
 .verify-*.log
+public/og/pages/
+src/data/share-images.json

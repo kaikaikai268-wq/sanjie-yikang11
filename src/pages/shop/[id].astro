@@ -16,7 +16,7 @@ const { item, kind, page } = entry;
 const buyHref = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
 const label = kind === 'bundle' ? '組合' : '單品';
 const summary = [item.brand, ...item.contents].filter(Boolean).join('・');
-const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在${SHOP_SELLER.name}官方商店結帳。`;
+const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在${SHOP_SELLER.name} 官方商店結帳。`;
 const blocks = page?.blocks ?? [];
 const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.id).slice(0, 4);
 ---
@@ -31,7 +31,7 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
         <ul class="shop-detail-contents">{item.contents.map((line) => <li>{line}</li>)}</ul>
         {item.gift && <p class="shop-detail-gift">贈品：{item.gift}</p>}
         {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail" target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
-        <p class="shop-detail-note">在{SHOP_SELLER.name}官方商店下單，價格與優惠以商店頁面為準。</p>
+        <p class="shop-detail-note">在{SHOP_SELLER.name} 官方商店下單，價格與優惠以商店頁面為準。</p>
       </div>
     </div>
   </div></section>
