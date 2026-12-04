@@ -9,9 +9,9 @@ author: 3j-editorial
 status: published
 draft: false
 featured: false
-coverImage: /images/guides/probiotic-label.png
-coverAlt: 益生菌標籤閱讀圖解，依序辨認菌屬、菌種與菌株編號
-coverCredit: 三傑益康編輯製圖；名稱層級示意，非產品效能比較。
+coverImage: /images/guides/probiotic-label.webp
+coverAlt: 在社區藥局翻看盒裝背面標示的女性
+coverCredit: AI 生成情境示意圖；盒子為空白示意，非實際商品。
 tags: [益生菌, 食品標示]
 topics: [understand-supplements]
 relatedArticles: [supplement-label-checklist, fiber-food-diary]

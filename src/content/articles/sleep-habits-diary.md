@@ -9,9 +9,9 @@ author: 3j-editorial
 status: published
 draft: false
 featured: false
-coverImage: /images/guides/sleep-diary.png
-coverAlt: 睡眠紀錄示意，列出上床時間、起床時間與白天精神
-coverCredit: 三傑益康編輯製圖；空白紀錄示意，非個案資料。
+coverImage: /images/guides/sleep-diary.webp
+coverAlt: 清晨坐在床邊寫筆記的男性
+coverCredit: AI 生成情境示意圖。
 tags: [睡眠, 生活紀錄]
 topics: []
 relatedArticles: [supplements-medicine-consultation-list, supplement-label-checklist]

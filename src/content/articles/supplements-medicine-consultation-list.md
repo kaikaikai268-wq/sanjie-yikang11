@@ -9,9 +9,9 @@ author: 3j-editorial
 status: published
 draft: false
 featured: false
-coverImage: /images/guides/consultation-notes.png
-coverAlt: 諮詢準備圖解，列出品名與成分、實際用量、服用時間及目前藥物
-coverCredit: 三傑益康編輯製圖；資料整理示意。
+coverImage: /images/guides/consultation-notes.webp
+coverAlt: 在社區藥局櫃台和藥師討論的夫妻
+coverCredit: AI 生成情境示意圖。
 tags: [營養補充品, 用藥諮詢]
 topics: [understand-supplements]
 relatedArticles: [supplement-label-checklist, calcium-vitamin-d-food-first]

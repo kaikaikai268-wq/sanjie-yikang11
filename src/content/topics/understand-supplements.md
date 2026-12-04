@@ -3,7 +3,7 @@ title: 看懂保健品
 description: 保健品包裝標示、益生菌菌株、藥物與補充品諮詢清單，以及鈣的食物來源。
 status: active
 coverImage: /images/topics/reading-labels.webp
-coverAlt: 補充品示意包裝、閱讀眼鏡與筆記，AI 生成情境示意，非實際商品
+coverAlt: 在窗邊比對兩瓶補充品的長輩，AI 生成情境示意，瓶子為空白示意
 articles:
   - supplement-label-checklist
   - probiotic-label-strain-storage

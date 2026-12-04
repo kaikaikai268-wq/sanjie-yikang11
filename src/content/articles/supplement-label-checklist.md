@@ -9,9 +9,9 @@ author: 3j-editorial
 status: published
 draft: false
 featured: true
-coverImage: /images/guides/label-reading.png
-coverAlt: 編輯製作的包裝閱讀示意圖，標出成分、每份量、食用方式與注意事項
-coverCredit: 三傑益康編輯製圖；閱讀位置示意，非實際商品標示。
+coverImage: /images/guides/label-reading.webp
+coverAlt: 在餐桌前翻看補充品盒背面的長輩
+coverCredit: AI 生成情境示意圖；盒子為空白示意，非實際商品。
 tags: [食品標示, 保健品選擇]
 topics: [understand-supplements]
 relatedArticles: [probiotic-label-strain-storage, supplements-medicine-consultation-list]

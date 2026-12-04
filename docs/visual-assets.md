@@ -2,11 +2,9 @@
 
 圖片以說明文章、辨認主題為用途。原本的暖光餐桌、盆栽與空白筆記情境圖不作為網站入口。封面欄位、替代文字與署名統一保留在文章 frontmatter。
 
-## 編輯圖解
+## 不用文字圖解
 
-`public/images/guides/` 中的 `label-reading`、`probiotic-label`、`consultation-notes`、`sleep-diary` 是專案原創 SVG 圖解，保留向量原稿及同名 PNG。SVG 用程式精確排版，文章引用 PNG，再由既有媒體流程輸出 WebP 與 srcset，維持接稿系統不接受 SVG 的安全邊界。需要重繪時可用 Sharp 將 SVG 轉回 PNG，再執行 `pnpm media:prepare`。
-
-圖解不是商品標示、人體構造研究、療效比較或真實個案。各篇圖說清楚標示示意用途；縮圖保留完整比例，不裁掉文字。
+業主 2026-12-05 決定：網站不放文字卡、表格卡、標註圖這類圖解（原本的 `label-reading`、`probiotic-label`、`consultation-notes`、`sleep-diary` 已撤下）。文章封面一律用台灣在地情境照片，畫面內不放文字、數字、Logo 或可讀標籤；包裝一律空白示意。條列資訊寫在內文，不做成圖片。
 
 ## 食物配圖
 
