@@ -3,7 +3,7 @@ title: 益生菌怎麼看標籤？菌株、保存方式與菌數一起讀
 description: 菌數不是益生菌標籤唯一值得看的地方。從菌株名稱、有效日期與保存條件，整理比較產品時要問的問題。
 slug: probiotic-label-strain-storage
 publishDate: 2026-11-25
-category: 保健品判讀
+category: 保健食品
 contentType: ingredient
 author: 3j-editorial
 status: published

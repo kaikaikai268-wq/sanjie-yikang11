@@ -3,7 +3,7 @@ title: 保健品包裝怎麼看？先找成分、每份含量與食用提醒
 description: 拿起一罐保健品，先分清每份含量、建議食用量、警語與健康食品許可資訊，再比較產品。
 slug: supplement-label-checklist
 publishDate: 2026-11-25
-category: 保健品判讀
+category: 保健食品
 contentType: guide
 author: 3j-editorial
 status: published

@@ -3,7 +3,7 @@ title: 保健品能和藥一起吃嗎？諮詢前先準備這份清單
 description: 把品名、成分、實際用量、服用時間與近期變化整理好，讓醫師或藥師能核對補充品和藥物。
 slug: supplements-medicine-consultation-list
 publishDate: 2026-11-25
-category: 保健品判讀
+category: 保健食品
 contentType: guide
 author: 3j-editorial
 status: published

@@ -6,7 +6,7 @@ interface Props { articles: ArticleEntry[] }
 const { articles } = Astro.props;
 const routes: { category: string; label: string; description: string; icon: IconName }[] = [
   { category: '飲食營養', label: '三餐怎麼選', description: '從餐桌上的食物，認識纖維與鈣質來源。', icon: 'food' },
-  { category: '保健品判讀', label: '保健品怎麼看', description: '找出包裝上的成分、每份量與使用提醒。', icon: 'label' },
+  { category: '保健食品', label: '保健食品怎麼看', description: '找出包裝上的成分、每份量與使用提醒。', icon: 'label' },
   { category: '生活習慣', label: '作息怎麼整理', description: '先記下睡眠與白天精神，再整理想問的問題。', icon: 'moon' },
 ].map((route) => ({ ...route, icon: route.icon as IconName })).filter((route) => articles.some((article) => article.data.category === route.category));
 ---
