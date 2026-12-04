@@ -13,12 +13,12 @@ const groups = [
   { kind: 'single', id: 'shop-singles', title: '單品', placement: 'shop-single' },
 ] as const;
 ---
-<Base title="產品" description="三傑益康的組合與單品：在本站看商品圖、內容物與規格，前往樂地滋 Lodes 官方商店結帳。">
+<Base title="產品" description="三傑益康的組合與單品，含商品圖、內容物與規格。在樂地滋 Lodes 官方商店結帳。">
   <section class="section"><div class="wrap shop-page">
     <header class="shop-heading">
       <p>產品</p>
       <h1>三傑益康的組合與單品</h1>
-      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作，挑選日常保養的組合與單品。點商品看完整介紹，按「點我購買」到{SHOP_SELLER.name}官方商店下單。</p>
+      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的組合與單品。點商品看介紹，按「點我購買」到{SHOP_SELLER.name}官方商店下單。</p>
       {zoneHref && <a class="btn btn-primary shop-cta" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">點我到三傑益康專區 ↗</a>}
     </header>
 

@@ -16,7 +16,7 @@ const { item, kind, page } = entry;
 const buyHref = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
 const label = kind === 'bundle' ? '組合' : '單品';
 const summary = [item.brand, ...item.contents].filter(Boolean).join('・');
-const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在三傑益康看商品介紹，到${SHOP_SELLER.name}官方商店結帳。`;
+const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在${SHOP_SELLER.name}官方商店結帳。`;
 const blocks = page?.blocks ?? [];
 const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.id).slice(0, 4);
 ---

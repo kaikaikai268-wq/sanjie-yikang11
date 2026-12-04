@@ -12,7 +12,7 @@ const H = headingLevel;
     <Image src={productImage(p.id)} alt="" widths={[320, 480, 640]} sizes="(max-width: 640px) 100vw, 360px" loading="lazy" />
   </a>
   <div class="product-body">
-    <p class="audience"><span>適合誰？</span>{p.audience}</p>
+    <p class="audience"><span>適用對象</span>{p.audience}</p>
     <span class="tag">{BRANDS[p.brand].name}</span>
     <H class="product-name"><a href={u(`/products/${p.id}/`)}>{p.name}</a></H>
     <ul class="points">{p.points.map((t) => <li>{t}</li>)}</ul>

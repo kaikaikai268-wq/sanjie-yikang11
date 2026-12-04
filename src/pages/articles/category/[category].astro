@@ -17,7 +17,7 @@ const { category, categories, articles, totalPages } = Astro.props;
 const path = `/articles/category/${encodeURIComponent(category)}/`;
 const schema = [listSchema(category, path, articles.map((article) => ({ title: article.data.title, path: `/articles/${articleSlug(article)}/` })), Astro.site), breadcrumbSchema([{ label: '首頁', path: '/' }, { label: '健康文章', path: '/articles/' }, { label: category, path }], Astro.site)];
 ---
-<Base title={`${category}文章`} description={`閱讀三傑益康整理的${category}文章，從日常問題認識健康與營養。`} jsonLd={schema}>
+<Base title={`${category}文章`} description={`三傑益康的${category}文章。`} jsonLd={schema}>
   <section class="section"><div class="wrap content-wrap">
     <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '健康文章', href: '/articles/' }, { label: category }]} />
     <header class="content-intro"><h1>{category}</h1></header>

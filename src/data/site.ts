@@ -2,59 +2,44 @@
 // 統一編號尚未核發，取得前不寫；公司設立登記完成前只寫品牌名「三傑益康生技」，不寫「股份有限公司」。
 export const SITE = {
   name: '三傑益康',
-  description: '三傑益康 3J：專業、陪伴、享受。一群想幫助人得到健康的夥伴，挑選日常保養商品、舉辦健康講座，並整理有資料來源的健康知識。',
+  description: '三傑益康 3J（專業・陪伴・享受）。介紹與陽明生醫、樂地滋合作的保健商品，舉辦社區健康講座，刊登附參考資料的健康知識文章。',
   tagline: '專業・陪伴・享受',
 };
 
-// 品牌理念 3J：專業、陪伴、享受（業主 2026-12-04 確認）。
-// 3J 是三個 J 開頭的英文字，業主確認前 en 留空，網站不顯示英文。
+// 品牌理念 3J：專業 Judicious、陪伴 Journey、享受 Joy（業主 2026-12-04 確認）。
+// 業主沒有給每個理念的說明文字，網站只顯示中英文，不自己補說明（業主禁止 AI 腔文案；「享受」不和商品綁在一起）。
 // photo 對應 src/lib/brand-photos.ts；icon 對應 src/components/Icon.astro。
-export interface BrandValue { zh: string; en?: string; icon: 'shield' | 'users' | 'smile'; photo: 'professional' | 'companion' | 'enjoy'; summary: string; detail: string; link: { label: string; href: string } }
+export interface BrandValue { zh: string; en: string; icon: 'shield' | 'users' | 'smile'; photo: 'professional' | 'companion' | 'enjoy' }
 export const BRAND_VALUES: BrandValue[] = [
-  {
-    zh: '專業', en: 'Judicious', icon: 'shield', photo: 'professional',
-    summary: '先把商品看清楚，再決定要不要買。',
-    detail: '每款商品都列出品牌、內容物與規格，商品頁附上原廠的成分與營養標示。健康知識文章列出資料來源，方便回查。',
-    link: { label: '看商品介紹', href: '/shop/' },
-  },
-  {
-    zh: '陪伴', en: 'Journey', icon: 'users', photo: 'companion',
-    summary: '從日常的問題開始，一起把保養弄明白。',
-    detail: '透過健康講座與健康知識，陪你把三餐、標示與補充品的選擇弄清楚；正在服藥、懷孕或有健康疑問時，提醒先問醫師或藥師。',
-    link: { label: '看講座活動', href: '/events/' },
-  },
-  {
-    zh: '享受', en: 'Joy', icon: 'smile', photo: 'enjoy',
-    summary: '讓保養成為日常裡輕鬆的一部分。',
-    detail: '粉包、膠囊、噴劑與牙膏，依自己的習慣挑選單品或組合；下單、付款與出貨交給樂地滋官方商店。',
-    link: { label: '看組合與單品', href: '/shop/' },
-  },
+  { zh: '專業', en: 'Judicious', icon: 'shield', photo: 'professional' },
+  { zh: '陪伴', en: 'Journey', icon: 'users', photo: 'companion' },
+  { zh: '享受', en: 'Joy', icon: 'smile', photo: 'enjoy' },
 ];
 
 // 品牌故事：業主 2026-12-04 口述，不寫個人姓名。
 export const BRAND_STORY: string[] = [
-  '三傑益康是一群年輕人一起成立的品牌。我們原本各自在不同的領域做公益、幫助別人，也一直把「幫助人」當成自己的志願。',
-  '因為一場場應援與聚會，我們認識了彼此，發現大家想做的事其實很像。後來有機會更深入接觸健康這個領域，我們越來越確定：在這個時代，幫助人得到健康，是一件非常有價值的事。',
-  '於是我們決定一起投入，成立三傑益康。3J 就是這樣開始的：用專業把關每一個選擇，用陪伴走過每一段保養的日子，也讓健康成為可以享受的生活。',
-];
+  '三傑益康由一群年輕人成立。成立之前，大家各自在不同領域做公益。',
+  '我們在應援活動和聚會中認識。後來接觸到健康產業，覺得幫助人得到健康是很有價值的事，決定一起投入。',
+  '品牌理念是專業、陪伴、享受，英文 Judicious、Journey、Joy 都是 J 開頭，所以叫 3J。',
+]
 
 // 團隊：不列個人姓名與職稱（業主 2026-12-04 指示）。
-export const TEAM_INTRO = '三傑益康的夥伴來自行銷、業務、營運與健康內容等不同背景，因為同樣想幫助人而走在一起。我們一起挑選商品、舉辦健康講座、經營社群，也和陽明生醫、樂地滋合作，把日常保養帶到更多人身邊。';
+export const TEAM_INTRO = '團隊成員有行銷、業務、營運與健康內容等背景，負責挑選商品、舉辦健康講座與經營社群。合作夥伴是陽明生醫與樂地滋。';
 
 // 特約健康顧問：沿用初版網站內容（業主本人）。只介紹健康知識與講座，不放在商品頁、不寫推薦商品。
 export const ADVISOR = {
   name: '羅揚',
   role: '特約健康顧問',
   credentials: '牙醫醫學士｜APPI News 總編輯',
-  bio: '長期關注保健食品、營養補充與健康識讀，以簡單易懂的方式，分享有研究依據的健康資訊。在三傑益康負責健康知識內容，也擔任健康講座的講師。',
+  bio: '關注保健食品、營養補充與健康識讀。在三傑益康負責健康知識內容，並擔任健康講座講師。',
   areas: ['預防醫學與保健食品議題', '營養補充品與健康產業觀察', '血液檢查與常見健康指標解讀', '健康識讀與大眾衛教', '熟齡族群健康溝通'],
 };
 
 // 合作夥伴：Logo 使用經業主 2026-12-04 確認。
 export interface Partner { name: string; en: string; href: string; logo: 'ymbiomed' | 'lodes'; summary: string }
 export const PARTNERS: Partner[] = [
-  { name: '陽明生醫', en: 'YM Biomed', href: 'https://www.ymbiomed.com/', logo: 'ymbiomed', summary: '一家人益生菌與營養補給系列。' },
-  { name: '樂地滋', en: 'Lodes', href: 'https://lodes.com.tw/', logo: 'lodes', summary: '魚油、益生菌與日常營養補給；網站上的組合與單品由樂地滋官方商店承接選購。' },
+  { name: '陽明生醫', en: 'YM Biomed', href: 'https://www.ymbiomed.com/', logo: 'ymbiomed', summary: '一家人系列益生菌與營養補給品。' },
+  { name: '樂地滋', en: 'Lodes', href: 'https://lodes.com.tw/', logo: 'lodes', summary: '魚油、益生菌與營養補給品。本站的組合與單品由樂地滋官方商店販售與出貨。' },
 ];
 
 export const COMPANY = {
@@ -93,7 +78,7 @@ export const EVENTS: HealthEvent[] = [
     date: '2026-12-05', weekday: '六', time: '下午 2:00 開始（1:30 報到）',
     title: '走到老活到老，健康好犀利',
     place: '台北市中山區松江路206號12樓之4（惠群大廈）',
-    summary: '三傑益康的第一場健康講座，從營養與關節保養談起，陪你把日常保養弄明白。',
+    summary: '三傑益康第一場健康講座，主題是營養與關節保養。',
     program: ['營養健康知識分享（特約健康顧問 羅揚）', '關節保養分享（物理治療師）', '問答與交流'],
     signup: '本場名額已滿，網路報名已截止。下一場講座的消息會在官方 LINE 與 Facebook 公布。',
   },
@@ -103,6 +88,6 @@ export const EVENTS: HealthEvent[] = [
     title: '景慶里健康講座',
     place: '台北市文山區木柵景慶里',
     summary: '與木柵景慶里合辦的里民健康講座，講題與報名方式將在官方 LINE 與 Facebook 公布。',
-    signup: '想參加的朋友，歡迎加入官方 LINE 接收報名通知。',
+    signup: '報名方式公布後會發在官方 LINE。',
   },
 ];

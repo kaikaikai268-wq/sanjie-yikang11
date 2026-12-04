@@ -13,11 +13,11 @@ const categories = [...new Set(all.map((article) => article.data.category))];
 const totalPages = Math.max(1, Math.ceil(all.length / ARTICLE_PAGE_SIZE));
 const schema = [listSchema('健康文章', '/articles/', articles.map((article) => ({ title: article.data.title, path: `/articles/${articleSlug(article)}/` })), Astro.site), breadcrumbSchema([{ label: '首頁', path: '/' }, { label: '健康文章', path: '/articles/' }], Astro.site)];
 ---
-<Base title="健康知識" description="從生活中的健康問題出發，閱讀營養、成分與日常保健的整理文章。" noindex={all.length === 0} jsonLd={schema}>
+<Base title="健康知識" description="三傑益康的健康文章，內容包含營養、成分與日常保健。" noindex={all.length === 0} jsonLd={schema}>
   <section class="listing-page"><div class="wrap content-wrap">
     <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '健康知識' }]} />
     <header class="listing-header">
-      <div><h1>健康知識</h1><p>飲食、保健品與日常生活的知識整理。每篇保留參考來源，方便你回查。</p></div>
+      <div><h1>健康知識</h1><p>飲食、保健食品與日常生活的文章。每篇附參考來源。</p></div>
       {all.length > 0 && <p class="listing-count">共 {all.length} 篇</p>}
     </header>
     <section class="listing-content" id="article-list" aria-label="健康文章列表">

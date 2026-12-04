@@ -30,6 +30,6 @@ const schema = [{ '@context': 'https://schema.org', '@type': author.data.isOrgan
       {author.data.sameAs.length > 0 && <ul class="author-credentials">{author.data.sameAs.map((link) => <li><a href={link} target="_blank" rel="noopener noreferrer">{new URL(link).hostname}</a></li>)}</ul>}
       <a href={u('/editorial-policy/')}>資料來源與更正</a>
     </div>
-    <section class="content-related"><h2>作者文章</h2>{articles.length > 0 ? <div class="content-grid">{articles.map((entry) => <ArticleCard article={entry} />)}</div> : <p>文章發布後，會整理在這裡。</p>}</section>
+    <section class="content-related"><h2>作者文章</h2>{articles.length > 0 ? <div class="content-grid">{articles.map((entry) => <ArticleCard article={entry} />)}</div> : <p>目前沒有已發布的文章。</p>}</section>
   </div></section>
 </Base>

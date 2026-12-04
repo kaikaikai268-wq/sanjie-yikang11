@@ -5,14 +5,14 @@ import { articleSlug, type ArticleEntry } from '../../lib/content';
 interface Props { articles: ArticleEntry[] }
 const { articles } = Astro.props;
 const routes: { category: string; label: string; description: string; icon: IconName }[] = [
-  { category: '飲食營養', label: '三餐怎麼選', description: '從餐桌上的食物，認識纖維與鈣質來源。', icon: 'food' },
-  { category: '保健食品', label: '保健食品怎麼看', description: '找出包裝上的成分、每份量與使用提醒。', icon: 'label' },
-  { category: '生活習慣', label: '作息怎麼整理', description: '先記下睡眠與白天精神，再整理想問的問題。', icon: 'moon' },
+  { category: '飲食營養', label: '飲食營養', description: '纖維與鈣質的食物來源。', icon: 'food' },
+  { category: '保健食品', label: '保健食品', description: '包裝上的成分、每份量與使用提醒。', icon: 'label' },
+  { category: '生活習慣', label: '生活習慣', description: '睡眠與白天精神的記錄。', icon: 'moon' },
 ].map((route) => ({ ...route, icon: route.icon as IconName })).filter((route) => articles.some((article) => article.data.category === route.category));
 ---
 {routes.length > 0 && <section class="reading-finder" aria-labelledby="reading-finder-heading" data-reading-finder>
-  <div class="finder-heading"><h2 id="reading-finder-heading">你想先了解什麼？</h2><p>選一個問題，找篇文章讀。</p></div>
-  <div class="finder-options" aria-label="選擇閱讀方向">{routes.map((route) => <a href={`#finder-${routes.indexOf(route)}`} data-finder-option><Icon name={route.icon} /><span>{route.label}</span><Icon name="arrow" /></a>)}</div>
+  <div class="finder-heading"><h2 id="reading-finder-heading">文章分類</h2></div>
+  <div class="finder-options" aria-label="文章分類">{routes.map((route) => <a href={`#finder-${routes.indexOf(route)}`} data-finder-option><Icon name={route.icon} /><span>{route.label}</span><Icon name="arrow" /></a>)}</div>
   {routes.map((route, index) => <div class="finder-panel" id={`finder-${index}`} data-finder-panel>
     <p class="finder-description">{route.description}</p>
     <ul>{articles.filter((article) => article.data.category === route.category).slice(0, 3).map((article) => <li><a href={u(`/articles/${articleSlug(article)}/`)}>{article.data.title}<Icon name="arrow" /></a></li>)}</ul>

@@ -17,7 +17,7 @@ const facebook = SOCIAL.find((channel) => channel.ga === 'facebook');
     <div class="wrap">
     <p class="events-eyebrow">陪伴</p>
     <h1>講座活動</h1>
-    <p class="events-lead">我們和社區、里辦公室合作舉辦健康講座，用輕鬆的方式分享營養與日常保養的知識，也留時間回答大家的問題。</p>
+    <p class="events-lead">三傑益康與社區、里辦公室合辦健康講座，主題是營養與日常保養，講座最後開放提問。</p>
   </div></section>
 
   <section class="section"><div class="wrap events-list">
@@ -37,7 +37,7 @@ const facebook = SOCIAL.find((channel) => channel.ga === 'facebook');
 
   {(line || facebook) && (
     <section class="section section-sage"><div class="wrap events-follow">
-      <div><h2>接收下一場講座通知</h2><p>新的場次、講題與報名方式，會先在官方 LINE 與 Facebook 公布。</p></div>
+      <div><h2>講座消息</h2><p>新場次的講題、時間與報名方式會在官方 LINE 與 Facebook 公布。</p></div>
       <p class="events-follow-actions">
         {line && <a class="btn btn-primary" href={line.href} data-ga-contact={line.ga} target="_blank" rel="noopener noreferrer"><Icon name="line" />加入官方 LINE ↗</a>}
         {facebook && <a class="btn btn-outline" href={facebook.href} data-ga-contact={facebook.ga} target="_blank" rel="noopener noreferrer"><Icon name="facebook" />追蹤 Facebook ↗</a>}

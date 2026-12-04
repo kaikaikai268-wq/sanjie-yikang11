@@ -9,7 +9,7 @@ const external = (channel: { external?: boolean }) => (channel.external ? { targ
 <Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE、電話、Email 與社群。`}>
   <section class="section"><div class="wrap contact-page">
     <h1>聯絡我們</h1>
-    <p class="contact-lead">商品、講座或合作的問題，歡迎透過官方 LINE 或下列方式和我們聯絡。</p>
+    <p class="contact-lead">商品、講座與合作的問題，請透過官方 LINE、電話或 Email 聯絡。</p>
     <dl class="contact-list">
       {CONTACT.map((channel) => <div><dt><Icon name={channel.icon} />{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value}{channel.external && ' ↗'}</a></dd></div>)}
       {SOCIAL.map((channel) => <div><dt><Icon name={channel.icon} />{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value} ↗</a></dd></div>)}

@@ -27,14 +27,14 @@ const singles = SHOP_ENTRIES.filter((entry) => entry.kind === 'single');
 const { latest } = selectHomeContent(await getPublishedArticles(), { featuredLimit: 0, latestLimit: 3 });
 const articles = latest as ArticleEntry[];
 const zoneHref = shoppingLink(SHOP_URL, 'home');
-const english = BRAND_VALUES.every((value) => value.en) ? BRAND_VALUES.map((value) => value.en).join(' · ') : '';
+const english = BRAND_VALUES.map((value) => value.en).join(' · ');
 const { upcoming: upcomingEvents } = splitEvents();
 const line = CONTACT.find((channel) => channel.ga === 'line');
 const promises = [
-  { icon: 'shield', title: '成分規格看得到', text: '商品頁附原廠成分與營養標示' },
-  { icon: 'book', title: '知識附資料來源', text: '健康文章列出出處，方便回查' },
-  { icon: 'users', title: '社區健康講座', text: '面對面分享，現場問答' },
-  { icon: 'truck', title: '官方商店出貨', text: `由${SHOP_SELLER.name}處理付款與配送` },
+  { icon: 'shield', title: '成分與規格', text: '商品頁附原廠成分與營養標示' },
+  { icon: 'book', title: '參考資料', text: '健康文章列出參考出處' },
+  { icon: 'users', title: '健康講座', text: '在社區舉辦，現場開放提問' },
+  { icon: 'truck', title: '付款與出貨', text: `由${SHOP_SELLER.name}官方商店處理` },
 ] as const;
 const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${SITE.name}｜${SITE.tagline}`, description: SITE.description };
 ---
@@ -45,8 +45,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
       <div class="home-hero-copy">
         <p class="home-eyebrow">三傑益康 3J</p>
         <h1 id="home-title">{BRAND_VALUES.map((value, index) => <span>{index > 0 && '・'}{value.zh}</span>)}</h1>
-        {english && <p class="home-en">{english}</p>}
-        <p class="home-lead">一群想幫助人得到健康的夥伴。挑選日常保養的組合與單品、舉辦社區健康講座，陪你把保養這件事變簡單。</p>
+        <p class="home-en">{english}</p>
+        <p class="home-lead">三傑益康介紹與陽明生醫、樂地滋合作的保健商品，並在社區舉辦健康講座。</p>
         <p class="home-actions">
           <a class="btn btn-gold" href={u('/shop/')}>看產品</a>
           <a class="btn btn-on-navy" href={u('/about/')}>認識三傑益康</a>
@@ -61,7 +61,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
     </ul>
     <div class="home-partners">
       <p>合作夥伴</p>
-      <ul>{PARTNERS.map((partner) => <li><a href={partner.href} target="_blank" rel="noopener noreferrer"><Image src={logos[partner.logo]} alt={partner.name} width={96} loading="lazy" /></a></li>)}</ul>
+      <ul>{PARTNERS.map((partner) => <li><a href={partner.href} target="_blank" rel="noopener noreferrer"><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></a></li>)}</ul>
     </div>
   </div></section>
 
@@ -89,26 +89,23 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
   <section class="home-story" aria-labelledby="home-story-title"><div class="wrap home-story-inner">
     <figure class="home-story-photo"><Image src={BRAND_PHOTOS.story} alt="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 55vw" loading="lazy" /></figure>
     <div class="home-story-copy">
-      <p class="eyebrow">我們的故事</p>
-      <h2 id="home-story-title">從幫助人開始</h2>
+      <p class="eyebrow">品牌故事</p>
+      <h2 id="home-story-title">一群做公益的年輕人</h2>
       <p>{BRAND_STORY[0]}</p>
       <p>{BRAND_STORY[1]}</p>
-      <a class="btn btn-outline" href={u('/about/')}>讀完整故事</a>
+      <a class="btn btn-outline" href={u('/about/')}>品牌理念與團隊</a>
     </div>
   </div></section>
 
   <section class="section section-sage home-values" aria-labelledby="home-values-title"><div class="wrap">
-    <header class="home-heading home-heading-center"><p class="eyebrow">品牌理念 3J</p><h2 id="home-values-title">專業、陪伴、享受</h2><p>3J 是三傑益康做每件事的方式。</p></header>
+    <header class="home-heading home-heading-center"><p class="eyebrow">品牌理念</p><h2 id="home-values-title">3J</h2></header>
     <ol class="home-value-list">
       {BRAND_VALUES.map((value) => (
         <li class="home-value">
           <figure><Image src={BRAND_PHOTOS[value.photo]} alt="" widths={[480, 720]} sizes="(max-width: 900px) 100vw, 33vw" loading="lazy" /></figure>
           <div class="home-value-body">
             <span class="home-value-icon"><Icon name={value.icon} /></span>
-            <h3>{value.zh}{value.en && <span>{value.en}</span>}</h3>
-            <p class="home-value-summary">{value.summary}</p>
-            <p>{value.detail}</p>
-            <a href={u(value.link.href)}>{value.link.label}<Icon name="arrow" /></a>
+            <h3>{value.zh}<span>{value.en}</span></h3>
           </div>
         </li>
       ))}
@@ -121,8 +118,8 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
         <Image class="home-events-photo" src={BRAND_PHOTOS.events} alt="" widths={[768, 1280, 1600]} sizes="100vw" loading="lazy" />
         <div class="wrap home-events-banner-copy">
           <p class="home-eyebrow">講座活動</p>
-          <h2 id="home-events-title">一起來聽健康講座</h2>
-          <p>和社區、里辦公室合辦，用輕鬆的方式分享營養與日常保養，現場也留時間回答你的問題。</p>
+          <h2 id="home-events-title">健康講座</h2>
+          <p>與社區、里辦公室合辦，主題是營養與日常保養，講座最後開放提問。</p>
         </div>
       </div>
       <div class="wrap home-events-list">
@@ -135,7 +132,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
   {articles.length > 0 && (
     <section class="section home-knowledge" aria-labelledby="home-knowledge-title"><div class="wrap">
       <header class="home-heading home-heading-row">
-        <div><p class="eyebrow">健康知識</p><h2 id="home-knowledge-title">從日常問題開始了解</h2></div>
+        <div><p class="eyebrow">健康知識</p><h2 id="home-knowledge-title">最新文章</h2></div>
         <a href={u('/articles/')}>看全部文章<Icon name="arrow" /></a>
       </header>
       <ul class="home-articles">
@@ -156,7 +153,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
     <div class="wrap home-cta-inner">
       <div>
         <h2 id="home-cta-title">加入三傑益康官方 LINE</h2>
-        <p>講座消息、健康知識與商品優惠，第一時間通知你。</p>
+        <p>講座、新文章與商品優惠的消息會在官方 LINE 公布。</p>
       </div>
       <p class="home-cta-actions">
         {line && <a class="btn btn-gold" href={line.href} data-ga-contact={line.ga} target="_blank" rel="noopener noreferrer"><Icon name="line" />加入官方 LINE ↗</a>}

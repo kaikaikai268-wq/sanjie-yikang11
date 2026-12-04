@@ -48,7 +48,7 @@ export function mountContentSearch(root: HTMLElement, loadIndex: (url: string) =
     more.hidden = offset >= results.length;
     status.textContent = results.length && list.children.length
       ? `找到 ${results.length} 筆結果，已顯示 ${list.children.length} 筆。`
-      : '沒有找到可顯示的本站內容，請試試其他關鍵字，或瀏覽文章與主題指南。';
+      : '沒有找到符合的文章。可換其他關鍵字，或瀏覽文章與主題指南。';
   }
   async function search() {
     if (indexCount === 0) {
@@ -75,7 +75,7 @@ export function mountContentSearch(root: HTMLElement, loadIndex: (url: string) =
     } catch {
       if (ticket === generation) status.textContent = import.meta.env.DEV
         ? '開發模式尚未載入搜尋索引。請先執行 pnpm build，再用 pnpm preview 測試搜尋。'
-        : '搜尋暫時無法使用，請稍後再試，或先瀏覽文章與主題指南。';
+        : '搜尋暫時無法使用。可改從文章與主題指南瀏覽。';
     } finally {
       if (ticket === generation) busy(false);
     }

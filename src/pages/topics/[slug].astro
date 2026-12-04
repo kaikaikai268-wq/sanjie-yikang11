@@ -23,7 +23,7 @@ const schema = [listSchema(topic.data.title, path, articles.map((entry) => ({ ti
     <header class="content-intro" data-pagefind-body><h1 data-pagefind-meta="title">{topic.data.title}</h1><p data-pagefind-meta="description">{topic.data.description}</p><p class="content-meta">{articles.length} 篇文章</p></header>
     {topic.data.coverImage && <figure class="topic-cover"><ContentImage src={topic.data.coverImage} alt={topic.data.coverAlt ?? ''} eager /><figcaption>AI 生成情境示意{topic.id === 'understand-supplements' ? '；非實際商品包裝' : ''}。</figcaption></figure>}
     {sections.map((section) => <section class="topic-section"><h2>{section.title}</h2>{section.summary && <p>{section.summary}</p>}<div class="content-grid">{section.entries.map((entry) => <ArticleCard article={entry} />)}</div></section>)}
-    {remaining.length > 0 && <section class="topic-section">{sections.length > 0 && <h2>繼續探索</h2>}<div class="content-grid">{remaining.map((entry) => <ArticleCard article={entry} />)}</div></section>}
+    {remaining.length > 0 && <section class="topic-section">{sections.length > 0 && <h2>其他文章</h2>}<div class="content-grid">{remaining.map((entry) => <ArticleCard article={entry} />)}</div></section>}
   </div></section>
 </Base>
 <style>

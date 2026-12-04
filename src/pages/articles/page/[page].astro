@@ -14,7 +14,7 @@ const { articles, currentPage, totalPages } = Astro.props;
 const path = `/articles/page/${currentPage}/`;
 const schema = [listSchema(`健康文章 第 ${currentPage} 頁`, path, articles.map((article) => ({ title: article.data.title, path: `/articles/${articleSlug(article)}/` })), Astro.site), breadcrumbSchema([{ label: '首頁', path: '/' }, { label: '健康文章', path: '/articles/' }, { label: `第 ${currentPage} 頁`, path }], Astro.site)];
 ---
-<Base title={`健康文章｜第 ${currentPage} 頁`} description="瀏覽三傑益康的健康、營養與日常保健文章。" jsonLd={schema}>
+<Base title={`健康文章｜第 ${currentPage} 頁`} description="三傑益康的健康、營養與日常保健文章。" jsonLd={schema}>
   <section class="section"><div class="wrap content-wrap">
     <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '健康文章', href: '/articles/' }, { label: `第 ${currentPage} 頁` }]} />
     <header class="content-intro"><h1>健康文章 · 第 {currentPage} 頁</h1></header>

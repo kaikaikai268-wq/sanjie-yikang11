@@ -37,7 +37,7 @@ const description = `${p.name}（${brand.name}・${p.category}）：${p.points.j
         <div class="product-detail-copy">
           <span class="tag">{p.category}</span>
           <h1 class="section-title">{p.name}</h1>
-          <p class="audience"><span>適合誰？</span>{p.audience}</p>
+          <p class="audience"><span>適用對象</span>{p.audience}</p>
           <ul class="points">{p.points.map((t) => <li>{t}</li>)}</ul>
           <dl class="facts">
             <div><dt>品牌</dt><dd>{brand.name}</dd></div>
@@ -48,14 +48,14 @@ const description = `${p.name}（${brand.name}・${p.category}）：${p.points.j
           <p><a class="btn btn-outline" href={brand.officialUrl} target="_blank" rel="noopener noreferrer" data-ga-official={p.id}>{brand.officialLabel} ↗</a></p>
           {shopHref && <p><a class="btn btn-primary" href={shopHref} data-ga-shop={p.id} data-shop-placement="product-detail" target="_blank" rel="noopener noreferrer">{p.shopUrl ? '前往此商品購物頁' : '前往購物網站'}</a></p>}
           <h2 class="subhead">詢問商品資訊</h2>
-          <p>希望確認成分、規格或供貨資訊，歡迎聯絡我們。</p>
+          <p>成分、規格或供貨問題，請聯絡我們。</p>
           <ContactButtons />
         </div>
       </div>
     </div>
   </section>
 
-  {articles.length > 0 && <section class="section section-sage"><div class="wrap"><h2 class="section-title">相關健康文章</h2><p class="lead">從相關的日常問題，進一步了解營養與保健資訊。</p><div class="content-grid">{articles.map((article) => <ArticleCard article={article} />)}</div></div></section>}
+  {articles.length > 0 && <section class="section section-sage"><div class="wrap"><h2 class="section-title">相關健康文章</h2><div class="content-grid">{articles.map((article) => <ArticleCard article={article} />)}</div></div></section>}
 
   {related.length > 0 && (
     <section class="section section-sage">
