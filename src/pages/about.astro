@@ -47,7 +47,7 @@ const english = BRAND_VALUES.every((value) => value.en) ? BRAND_VALUES.map((valu
       <h2 id="about-team">我們的團隊</h2>
       <div><p>{TEAM_INTRO}</p></div>
     </div>
-    {ADVISOR.published && <article class="about-advisor" aria-labelledby="about-advisor-name">
+    <article class="about-advisor" aria-labelledby="about-advisor-name">
       <Image src={advisorPhoto} alt={`${ADVISOR.role} ${ADVISOR.name}`} widths={[320, 640]} sizes="(max-width: 800px) 60vw, 320px" loading="lazy" />
       <div>
         <p class="about-advisor-role">{ADVISOR.role}</p>
@@ -57,7 +57,7 @@ const english = BRAND_VALUES.every((value) => value.en) ? BRAND_VALUES.map((valu
         <ul>{ADVISOR.areas.map((area) => <li>{area}</li>)}</ul>
         <a href={u('/events/')}>看講座活動<Icon name="arrow" /></a>
       </div>
-    </article>}
+    </article>
   </div></section>
 
   <section class="section section-sage" aria-labelledby="about-partners"><div class="wrap">

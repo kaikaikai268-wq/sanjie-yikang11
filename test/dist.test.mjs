@@ -58,15 +58,17 @@ test('收錄設定跟建置階段一致', async () => {
   }
 });
 
-test('公開頁面不再帶出示範人物、聯絡資訊、場地報價與商品頁', async () => {
-  const retired = ['jlijoejames688', '23714031', '030hzbid', '知域國際', '羅揚', '42,500', '/products/probiotic/'];
+test('公開頁面不再帶出示範場地、場地報價與商品頁', async () => {
+  // 電話、Email、Instagram 與特約健康顧問羅揚，業主 2026-12-04 確認為正式資料（src/data/site.ts），不再列為示範資料。
+  const retired = ['030hzbid', '知域國際', '42,500', '/products/probiotic/'];
   for (const file of await pages()) {
     const html = await readFile(file, 'utf8');
     for (const value of retired) assert.ok(!html.includes(value), `${path.relative(DIST, file)} 洩出示範資訊：${value}`);
   }
-  for (const route of ['products', 'partners', 'resources', 'contact']) {
+  for (const route of ['products', 'partners', 'resources']) {
     const html = await readFile(path.join(DIST, route, 'index.html'), 'utf8');
     assert.match(html, /noindex/, `${route} 未完成正式資料前不收錄`);
   }
   assert.equal(await exists(path.join(DIST, 'products/probiotic/index.html')), false);
+  assert.doesNotMatch(await readFile(path.join(DIST, 'contact/index.html'), 'utf8'), /noindex/, '聯絡資料已正式，聯絡頁要收錄');
 });

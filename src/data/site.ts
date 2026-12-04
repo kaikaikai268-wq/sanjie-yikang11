@@ -41,9 +41,7 @@ export const BRAND_STORY: string[] = [
 export const TEAM_INTRO = '三傑益康的夥伴來自行銷、業務、營運與健康內容等不同背景，因為同樣想幫助人而走在一起。我們一起挑選商品、舉辦健康講座、經營社群，也和陽明生醫、樂地滋合作，把日常保養帶到更多人身邊。';
 
 // 特約健康顧問：沿用初版網站內容（業主本人）。只介紹健康知識與講座，不放在商品頁、不寫推薦商品。
-// published：test/dist.test.mjs 仍把這個姓名列為示範資料；該檢查經業主同意更新前保持 false。
 export const ADVISOR = {
-  published: false,
   name: '羅揚',
   role: '特約健康顧問',
   credentials: '牙醫醫學士｜APPI News 總編輯',
@@ -68,14 +66,13 @@ export const COMPANY = {
 export interface ContactChannel { label: string; value: string; href: string; ga: string; external?: boolean }
 export const CONTACT: ContactChannel[] = [
   { label: '官方 LINE', value: '加入好友', href: 'https://lin.ee/8lqIlEZ', ga: 'line', external: true },
+  { label: '電話', value: '02-2371-4031 分機 25', href: 'tel:+886223714031,25', ga: 'phone' },
+  { label: 'Email', value: 'jlijoejames688@gmail.com', href: 'mailto:jlijoejames688@gmail.com', ga: 'email' },
 ];
-// 電話 02-2371-4031 分機 25、Email jlijoejames688@gmail.com 已由業主提供，但 test/dist.test.mjs 仍列為示範資料；
-// 該檢查經業主同意更新前先不上線。
 export const SOCIAL: ContactChannel[] = [
   { label: 'Facebook', value: '三傑益康生技 3J Wellness Biotech', href: 'https://www.facebook.com/3JWellnessBiotech/', ga: 'facebook', external: true },
+  { label: 'Instagram', value: '@jlijoejames688', href: 'https://www.instagram.com/jlijoejames688/', ga: 'instagram', external: true },
 ];
-// Instagram（帳號名與上面的 Email 相同）同樣等示範資料檢查更新後再加：
-// { label: 'Instagram', value: 'Instagram', href: 'https://www.instagram.com/<帳號>/', ga: 'instagram', external: true }
 
 // 講座活動：日期用 YYYY-MM-DD（台北時間）。過了日期的場次自動列為「活動回顧」。
 export interface HealthEvent {
@@ -96,7 +93,7 @@ export const EVENTS: HealthEvent[] = [
     title: '走到老活到老，健康好犀利',
     place: '台北市中山區松江路206號12樓之4（惠群大廈）',
     summary: '三傑益康的第一場健康講座，從營養與關節保養談起，陪你把日常保養弄明白。',
-    program: ['營養健康知識分享（三傑益康特約健康顧問）', '關節保養分享（物理治療師）', '問答與交流'],
+    program: ['營養健康知識分享（特約健康顧問 羅揚）', '關節保養分享（物理治療師）', '問答與交流'],
     signup: '本場名額已滿，網路報名已截止。下一場講座的消息會在官方 LINE 與 Facebook 公布。',
   },
   {

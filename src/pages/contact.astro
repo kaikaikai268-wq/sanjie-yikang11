@@ -1,12 +1,11 @@
 ---
 // 聯絡我們：資料在 src/data/site.ts 的 CONTACT、SOCIAL、COMPANY。統一編號核發前不寫。
-// 電話與 Email 上線（test/dist.test.mjs 的示範資料檢查更新）前先 noindex。
 import Base from '../layouts/Base.astro';
 import { CONTACT, SOCIAL, COMPANY } from '../data/site';
 import { u } from '../lib/url';
 const external = (channel: { external?: boolean }) => (channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 ---
-<Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE 與 Facebook。`} noindex>
+<Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE、電話、Email 與社群。`}>
   <section class="section"><div class="wrap contact-page">
     <h1>聯絡我們</h1>
     <p class="contact-lead">商品、講座或合作的問題，歡迎透過官方 LINE 或下列方式和我們聯絡。</p>
