@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import { CONTACT, SOCIAL, COMPANY } from '../data/site';
 import { u } from '../lib/url';
+import Icon from '../components/Icon.astro';
 const external = (channel: { external?: boolean }) => (channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
 ---
 <Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE、電話、Email 與社群。`}>
@@ -10,9 +11,9 @@ const external = (channel: { external?: boolean }) => (channel.external ? { targ
     <h1>聯絡我們</h1>
     <p class="contact-lead">商品、講座或合作的問題，歡迎透過官方 LINE 或下列方式和我們聯絡。</p>
     <dl class="contact-list">
-      {CONTACT.map((channel) => <div><dt>{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value}{channel.external && ' ↗'}</a></dd></div>)}
-      {SOCIAL.map((channel) => <div><dt>{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value} ↗</a></dd></div>)}
-      <div><dt>地址</dt><dd>{COMPANY.address}</dd></div>
+      {CONTACT.map((channel) => <div><dt><Icon name={channel.icon} />{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value}{channel.external && ' ↗'}</a></dd></div>)}
+      {SOCIAL.map((channel) => <div><dt><Icon name={channel.icon} />{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value} ↗</a></dd></div>)}
+      <div><dt><Icon name="pin" />地址</dt><dd>{COMPANY.address}</dd></div>
     </dl>
     <p class="contact-note">訂單、付款、出貨與退換貨由樂地滋官方商店處理，請見<a href={u('/disclosure/')}>合作關係與購物說明</a>。</p>
     <nav aria-label="繼續瀏覽"><a href={u('/about/')}>品牌理念</a><a href={u('/events/')}>講座活動</a><a href={u('/shop/')}>產品</a></nav>
@@ -23,7 +24,8 @@ const external = (channel: { external?: boolean }) => (channel.external ? { targ
   .contact-lead { font-size: var(--text-sm); }
   .contact-list { margin: 2rem 0; border-top: 2px solid var(--navy); }
   .contact-list div { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 0.5rem 1.5rem; padding-block: 1rem; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }
-  .contact-list dt { font-weight: 700; color: var(--navy); }
+  .contact-list dt { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--navy); }
+  .contact-list dt :global(.site-icon) { color: var(--brand); }
   .contact-list dd { margin: 0; }
   .contact-note { font-size: var(--text-xs); color: var(--text-secondary); }
   .contact-page nav { display: flex; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 2rem; font-size: var(--text-sm); }

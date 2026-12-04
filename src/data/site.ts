@@ -8,22 +8,23 @@ export const SITE = {
 
 // 品牌理念 3J：專業、陪伴、享受（業主 2026-12-04 確認）。
 // 3J 是三個 J 開頭的英文字，業主確認前 en 留空，網站不顯示英文。
-export interface BrandValue { zh: string; en?: string; summary: string; detail: string; link: { label: string; href: string } }
+// photo 對應 src/lib/brand-photos.ts；icon 對應 src/components/Icon.astro。
+export interface BrandValue { zh: string; en?: string; icon: 'shield' | 'users' | 'smile'; photo: 'professional' | 'companion' | 'enjoy'; summary: string; detail: string; link: { label: string; href: string } }
 export const BRAND_VALUES: BrandValue[] = [
   {
-    zh: '專業',
+    zh: '專業', icon: 'shield', photo: 'professional',
     summary: '先把商品看清楚，再決定要不要買。',
     detail: '每款商品都列出品牌、內容物與規格，商品頁附上原廠的成分與營養標示。健康知識文章列出資料來源，方便回查。',
     link: { label: '看商品介紹', href: '/shop/' },
   },
   {
-    zh: '陪伴',
+    zh: '陪伴', icon: 'users', photo: 'companion',
     summary: '從日常的問題開始，一起把保養弄明白。',
     detail: '透過健康講座與健康知識，陪你把三餐、標示與補充品的選擇弄清楚；正在服藥、懷孕或有健康疑問時，提醒先問醫師或藥師。',
     link: { label: '看講座活動', href: '/events/' },
   },
   {
-    zh: '享受',
+    zh: '享受', icon: 'smile', photo: 'enjoy',
     summary: '讓保養成為日常裡輕鬆的一部分。',
     detail: '粉包、膠囊、噴劑與牙膏，依自己的習慣挑選單品或組合；下單、付款與出貨交給樂地滋官方商店。',
     link: { label: '看組合與單品', href: '/shop/' },
@@ -63,15 +64,15 @@ export const COMPANY = {
 };
 
 // 聯絡管道。ga 是 GA4 contact_click 的 channel 參數，改了會讓報表前後不連續。
-export interface ContactChannel { label: string; value: string; href: string; ga: string; external?: boolean }
+export interface ContactChannel { label: string; value: string; href: string; ga: string; icon: 'line' | 'phone' | 'mail' | 'facebook' | 'instagram'; external?: boolean }
 export const CONTACT: ContactChannel[] = [
-  { label: '官方 LINE', value: '加入好友', href: 'https://lin.ee/8lqIlEZ', ga: 'line', external: true },
-  { label: '電話', value: '02-2371-4031 分機 25', href: 'tel:+886223714031,25', ga: 'phone' },
-  { label: 'Email', value: 'jlijoejames688@gmail.com', href: 'mailto:jlijoejames688@gmail.com', ga: 'email' },
+  { label: '官方 LINE', value: '加入好友', href: 'https://lin.ee/8lqIlEZ', ga: 'line', icon: 'line', external: true },
+  { label: '電話', value: '02-2371-4031 分機 25', href: 'tel:+886223714031,25', ga: 'phone', icon: 'phone' },
+  { label: 'Email', value: 'jlijoejames688@gmail.com', href: 'mailto:jlijoejames688@gmail.com', ga: 'email', icon: 'mail' },
 ];
 export const SOCIAL: ContactChannel[] = [
-  { label: 'Facebook', value: '三傑益康生技 3J Wellness Biotech', href: 'https://www.facebook.com/3JWellnessBiotech/', ga: 'facebook', external: true },
-  { label: 'Instagram', value: '@jlijoejames688', href: 'https://www.instagram.com/jlijoejames688/', ga: 'instagram', external: true },
+  { label: 'Facebook', value: '三傑益康生技 3J Wellness Biotech', href: 'https://www.facebook.com/3JWellnessBiotech/', ga: 'facebook', icon: 'facebook', external: true },
+  { label: 'Instagram', value: '@jlijoejames688', href: 'https://www.instagram.com/jlijoejames688/', ga: 'instagram', icon: 'instagram', external: true },
 ];
 
 // 講座活動：日期用 YYYY-MM-DD（台北時間）。過了日期的場次自動列為「活動回顧」。

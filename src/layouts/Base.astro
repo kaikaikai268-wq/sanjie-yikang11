@@ -48,6 +48,8 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
     {GSC_TOKEN && <meta name="google-site-verification" content={GSC_TOKEN} />}
     <link rel="icon" type="image/png" href={u('/favicon.png')} />
     <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="manifest" href={u('/site.webmanifest')} />
+    <meta name="theme-color" content="oklch(0.34 0.08 245)" />
     <link rel="sitemap" href={u('/sitemap-index.xml')} />
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="zh_TW" />
@@ -137,7 +139,7 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
           {CONTACT.length > 0 && (
             <nav class="footer-contact" aria-label="聯絡我們">
               <h2 class="footer-nav-title"><a href={u('/contact/')}>聯絡我們</a></h2>
-              {[...CONTACT, ...SOCIAL].map((channel) => <a href={channel.href} data-ga-contact={channel.ga} {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{channel.ga === 'phone' || channel.ga === 'email' ? channel.value : `${channel.label} ↗`}</a>)}
+              {[...CONTACT, ...SOCIAL].map((channel) => <a class="footer-channel" href={channel.href} data-ga-contact={channel.ga} {...(channel.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}><Icon name={channel.icon} />{channel.ga === 'phone' || channel.ga === 'email' ? channel.value : `${channel.label} ↗`}</a>)}
             </nav>
           )}
         </div>
