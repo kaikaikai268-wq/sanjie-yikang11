@@ -56,10 +56,11 @@ try {
     const dist = path.join(root, 'dist');
     const html = await readFile(path.join(dist, `articles/${publishedSlugs[0]}/index.html`), 'utf8');
     const home = await readFile(path.join(dist, 'index.html'), 'utf8');
-    assert.ok(home.includes('aria-label="編輯選讀"') && home.includes(`action="${base}/search/"`), '內容首頁有文章選讀與可提交的搜尋入口');
+    assert.ok(home.includes('aria-labelledby="home-values-title"') && home.includes(`href="${base}/shop/bundle-c1/"`), '品牌首頁有 3J 理念與商品');
     const headerNav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(home)?.[0] ?? '';
-    assert.ok(headerNav.includes(`${base}/articles/`) && headerNav.includes(`${base}/topics/`) && !headerNav.includes(`${base}/products/`), '主導覽以內容為核心');
-    assert.ok(headerNav.includes(`href="${base}/shop/"`) && home.includes('data-shop-placement="footer"'), '主選單導向站內選購說明，頁尾直連購物站');
+    assert.ok(['/about/', '/shop/', '/articles/', '/search/'].every((href) => headerNav.includes(`href="${base}${href}"`)), '主選單：品牌理念、產品、健康知識、搜尋');
+    assert.ok(!['/authors/', '/editorial-policy/', '/topics/', '/products/'].some((href) => headerNav.includes(`${base}${href}`)), '主選單不放編輯站入口');
+    assert.ok(home.includes('data-shop-placement="header"') && home.includes('data-shop-placement="footer"'), '頁首與頁尾直連購物站');
     const shopPage = await readFile(path.join(dist, 'shop/index.html'), 'utf8');
     assert.ok(shopPage.includes('shop.example') && shopPage.includes('data-shop-placement="shop-bundle"'), '選購頁的結帳連結使用設定的購物網址');
     const deepLinks = [...shopPage.matchAll(/href="(https:\/\/lodes\.com\.tw\/products\/[^"]+)"[^>]*data-ga-shop="([^"]+)"/g)];

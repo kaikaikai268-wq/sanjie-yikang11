@@ -26,6 +26,8 @@ export interface ShopItem {
    * 商店頁含功效宣稱、還沒改版的商品設成 cover 或 none。
    */
   detail?: 'full' | 'cover' | 'none';
+  /** 商店主圖不能用時的替代主圖（放在 public/media/shop-manual/，匯入不會覆蓋）。 */
+  cover?: { src: string; width: number; height: number; alt: string };
 }
 
 export const SHOP_BUNDLES: ShopItem[] = [
@@ -46,5 +48,5 @@ export const SHOP_SINGLES: ShopItem[] = [
   { id: 'yangming-toothpaste-120g', name: '益口樂超益菌牙膏', contents: ['120 g'], brand: '陽明生醫', url: store('pvvpWqsqHG9ZnXvhgxhcsuND') },
   // 樂地滋自家的兩頁是舊版圖文（品名「護循環」、圖中「幫助入睡」等），商店改版前本站不轉載。
   { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil'), detail: 'cover' },
-  { id: 'lodes-night-30', name: '明日益生菌－夜間好眠 Night', contents: ['30 粒'], brand: '樂地滋', url: store('night-sleep-probiotics'), detail: 'none' },
+  { id: 'lodes-night-30', name: '明日益生菌－夜間好眠 Night', contents: ['30 粒'], brand: '樂地滋', url: store('night-sleep-probiotics'), detail: 'none', cover: { src: '/media/shop-manual/lodes-night-30.webp', width: 1000, height: 1000, alt: '明日益生菌 夜間好眠 Night 包裝，30 粒' } },
 ];

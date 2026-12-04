@@ -21,14 +21,14 @@ const schema = [{ '@context': 'https://schema.org', '@type': author.data.isOrgan
 ---
 <Base title={author.data.name} description={author.data.bioShort} noindex={articles.length === 0} jsonLd={schema}>
   <section class="section"><div class="wrap content-wrap">
-    <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '作者與編輯團隊', href: '/authors/' }, { label: author.data.name }]} />
+    <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '文章署名', href: '/authors/' }, { label: author.data.name }]} />
     <header class="content-intro">{author.data.avatar && <ContentImage src={author.data.avatar} alt={author.data.name} class="author-avatar" />}<h1>{author.data.name}</h1><p>{author.data.bioShort}</p></header>
     <div class="author-bio article-body">
       {author.data.bio && <p>{author.data.bio}</p>}
       {author.data.credentials.length > 0 && <ul class="author-credentials">{author.data.credentials.map((credential) => <li>{credential}</li>)}</ul>}
       <Content />
       {author.data.sameAs.length > 0 && <ul class="author-credentials">{author.data.sameAs.map((link) => <li><a href={link} target="_blank" rel="noopener noreferrer">{new URL(link).hostname}</a></li>)}</ul>}
-      <a href={u('/editorial-policy/')}>內容編輯方式</a>
+      <a href={u('/editorial-policy/')}>資料來源與更正</a>
     </div>
     <section class="content-related"><h2>作者文章</h2>{articles.length > 0 ? <div class="content-grid">{articles.map((entry) => <ArticleCard article={entry} />)}</div> : <p>文章發布後，會整理在這裡。</p>}</section>
   </div></section>

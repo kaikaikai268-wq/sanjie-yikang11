@@ -7,12 +7,12 @@ import { u } from '../../lib/url';
 import '../../styles/content.css';
 const authors = await getAuthors();
 const articles = await getPublishedArticles();
-const schema = [listSchema('作者與編輯團隊', '/authors/', authors.map((author) => ({ title: author.data.name, path: `/authors/${author.id}/` })), Astro.site), breadcrumbSchema([{ label: '首頁', path: '/' }, { label: '作者與編輯團隊', path: '/authors/' }], Astro.site)];
+const schema = [listSchema('文章署名', '/authors/', authors.map((author) => ({ title: author.data.name, path: `/authors/${author.id}/` })), Astro.site), breadcrumbSchema([{ label: '首頁', path: '/' }, { label: '作者與編輯團隊', path: '/authors/' }], Astro.site)];
 ---
-<Base title="作者與編輯團隊" description="認識三傑益康的內容整理與編輯團隊，了解文章背後的作者與資料處理方式。" noindex={articles.length === 0} jsonLd={schema}>
+<Base title="文章署名" description="三傑益康健康知識文章的署名說明。" noindex jsonLd={schema}>
   <section class="section"><div class="wrap content-wrap">
-    <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '作者與編輯團隊' }]} />
-    <header class="content-intro author-directory-intro"><h1>作者與編輯團隊</h1><p>認識本站的內容署名。各篇文章另列資料來源、發布與更新日期。</p></header>
+    <Breadcrumb items={[{ label: '首頁', href: '/' }, { label: '文章署名' }]} />
+    <header class="content-intro author-directory-intro"><h1>文章署名</h1><p>健康知識文章的署名。各篇文章另列資料來源、發布與更新日期。</p></header>
     <div class="author-directory">{authors.map((author) => {
       const written = articles.filter((article) => article.data.author === author.id);
       return <article class="author-directory-entry">
@@ -20,7 +20,7 @@ const schema = [listSchema('作者與編輯團隊', '/authors/', authors.map((au
         <div><p>{author.data.bioShort}</p><a class="author-directory-link" href={u(`/authors/${author.id}/`)}>{written.length > 0 ? '閱讀這個署名的文章' : '閱讀署名介紹'}</a></div>
       </article>;
     })}</div>
-    <nav class="author-directory-notes" aria-label="內容說明"><a href={u('/editorial-policy/')}>編輯與更正原則</a><a href={u('/disclosure/')}>商品與合作關係</a></nav>
+    <nav class="author-directory-notes" aria-label="內容說明"><a href={u('/editorial-policy/')}>資料來源與更正</a><a href={u('/disclosure/')}>商品與合作關係</a></nav>
   </div></section>
 </Base>
 <style>

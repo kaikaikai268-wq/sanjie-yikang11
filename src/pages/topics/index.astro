@@ -31,6 +31,6 @@ const schema = [listSchema('主題指南', '/topics/', topics.map((topic) => ({ 
         <ol class="directory-reading-order" aria-label={`${topic.data.title}閱讀順序`}>{entries.slice(0, 5).map((entry) => <li><div><p class="directory-article-meta">{entry.data.category}<span aria-hidden="true"> · </span><time datetime={entry.data.publishDate?.toISOString()}>{displayDate(entry.data.publishDate)}</time></p><h3><a href={u(`/articles/${articleSlug(entry)}/`)}>{entry.data.title}</a></h3></div></li>)}</ol>
       </section>) : <div class="listing-empty"><h2>尚未發布主題指南</h2><p>專題將依已發布文章整理。你可以先瀏覽全部健康文章。</p><a href={u('/articles/')}>瀏覽健康文章</a></div>}
     </section>
-    <nav class="listing-reference-links" aria-label="其他閱讀入口"><a href={u('/articles/')}>所有文章</a><a href={u('/search/')}>搜尋內容</a><a href={u('/editorial-policy/')}>編輯原則</a></nav>
+    <nav class="listing-reference-links" aria-label="其他閱讀入口"><a href={u('/articles/')}>所有文章</a><a href={u('/search/')}>搜尋內容</a><a href={u('/editorial-policy/')}>資料來源與更正</a></nav>
   </div></section>
 </Base>

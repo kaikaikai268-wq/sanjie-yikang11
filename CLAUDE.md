@@ -1,6 +1,6 @@
-# 三傑益康內容網站
+# 三傑益康品牌網站
 
-健康生活與營養內容站。首頁、文章、專題與搜尋承接閱讀。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構。選購由樂地滋 Lodes 官方商店承接，本站有選購總覽 `/shop/` 與照商店銷售頁製作的商品頁 `/shop/<id>/`，購買按鈕導向商店結帳，見 `docs/shop.md`。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
+三傑益康的品牌官網，品牌理念 3J＝專業、陪伴、享受（文案與英文字在 `src/data/site.ts` 的 `BRAND_VALUES`）。首頁依序是主視覺、組合與單品、3J 理念、健康知識、線上購物；主選單只放產品、品牌理念、健康知識、搜尋與「線上購物」。文章、專題與搜尋保留為「健康知識」。品牌故事、團隊、講座、聯絡與社群等資料由業主補交，沒有資料的區塊不顯示，不先寫假內容。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構。選購由樂地滋 Lodes 官方商店承接，本站有選購總覽 `/shop/` 與照商店銷售頁製作的商品頁 `/shop/<id>/`，購買按鈕導向商店結帳，見 `docs/shop.md`。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
 原始雛形（單檔 HTML，圖片 base64 內嵌）保留在 `docs/prototype/`，只當參考，不再修改。
 
 Astro 7 純靜態輸出。部署在 GitHub Pages，正式網域 `https://3jwellness.com`，見「環境與上線」。無後端、無 UI 框架，互動是頁面內 `<script>`。
@@ -40,13 +40,13 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 |---|---|
 | 正式商品資料（取得核准後） | `src/data/products.ts`；圖片放 `src/assets/published-products/<id>.(jpg\|png)`，檔名＝id |
 | 品牌、原廠連結 | `src/data/products.ts` 的 `BRANDS` |
-| 全站文案與正式聯絡方式 | `src/data/site.ts`；未經業主確認的示範資料不補回 |
+| 全站文案、品牌理念 3J 與正式聯絡方式 | `src/data/site.ts`；未經業主確認的示範資料不補回 |
 | 核准的品牌與人物圖片 | `src/assets/published-site/`；舊 `site/`、`products/` 是停用的示範素材，不匯入建置 |
 | 版面 | `src/layouts/Base.astro`（header／footer／GA／SEO meta）、`src/pages/*.astro`、`src/components/` |
 | 選購頁、商品頁、商店網址與商品對應 | `src/data/shop.ts`、`src/pages/shop/`；商品頁內容用 `pnpm shop:import` 匯入（見 `docs/shop.md`） |
 | 樣式與品牌色 | `src/styles/site.css`（`tokens.css` 是上游副本，不要直接改） |
 
-頁面：`/`（內容首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（選購）、`/shop/<id>/`（組合與單品商品頁）、`/products/`（商品資料）、`/products/<id>/`、`/about/`、`/partners/`（品牌合作）、`/resources/`（場地活動）、`/contact/`、編輯／關係／隱私說明與 `/404`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
+頁面：`/`（品牌首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（產品）、`/shop/<id>/`（組合與單品商品頁）、`/products/`（商品資料）、`/products/<id>/`、`/about/`（品牌理念）、`/partners/`（品牌合作）、`/resources/`（場地活動）、`/contact/`、編輯／關係／隱私說明與 `/404`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
 
 - 商品 `id` 就是網址，建立後不要改：改了會讓 GSC／GA 的歷史資料斷掉。真要改，在 `astro.config.mjs` 加 `redirects`（舊網址 → 新網址）再改。
 - 商品文案只寫原廠公開的成分與規格，**不寫功效宣稱**（食品廣告法規）；完整資訊導回原廠。

@@ -1,65 +1,108 @@
 ---
+// 品牌首頁：主視覺 → 組合與單品 → 3J 品牌理念（專業・陪伴・享受）→ 健康知識 → 線上購物。
+// 順序參考保健品牌官網常見架構：主視覺、商品、品牌與品質、知識文章、購買入口。
 import Base from '../layouts/Base.astro';
 import ContentImage from '../components/content/ContentImage.astro';
-import ReadingFinder from '../components/content/ReadingFinder.astro';
+import ShopCard from '../components/ShopCard.astro';
 import Icon from '../components/Icon.astro';
-import { getPublishedArticles, getPublishedTopics, articleSlug, articlesForTopic, type ArticleEntry } from '../lib/content';
+import { getPublishedArticles, articleSlug, type ArticleEntry } from '../lib/content';
 import { selectHomeContent } from '../lib/home-content.mjs';
-import { listSchema, displayDate } from '../lib/content-view';
 import { u } from '../lib/url';
-import { HOME_READING_ORDER } from '../data/editorial';
-import { CONTACT } from '../data/site';
-import '../styles/content.css';
+import { SHOP_URL } from '../lib/env';
+import { shoppingLink } from '../lib/commerce.mjs';
+import { SITE, BRAND_VALUES } from '../data/site';
+import { SHOP_SELLER } from '../data/shop';
+import { SHOP_ENTRIES } from '../lib/shop-pages';
 import '../styles/home.css';
-const { featured, latest, articles, categories } = selectHomeContent(await getPublishedArticles(), { featuredLimit: 1, latestLimit: 8 });
-const lead = featured[0] as ArticleEntry | undefined;
-const secondary = articles.filter((article) => !lead || articleSlug(article) !== articleSlug(lead)).sort((a, b) => {
-  const rank = (article: ArticleEntry) => { const index = HOME_READING_ORDER.indexOf(articleSlug(article)); return index < 0 ? HOME_READING_ORDER.length : index; };
-  return rank(a) - rank(b);
-}).slice(0, 2) as ArticleEntry[];
-const secondarySlugs = new Set(secondary.map(articleSlug));
-const remaining = latest.filter((article) => !secondarySlugs.has(articleSlug(article))) as ArticleEntry[];
-const topics = (await getPublishedTopics()).slice(0, 3);
-const leadVisual = lead && articleSlug(lead) === 'supplement-label-checklist' ? topics.find((topic) => topic.id === 'understand-supplements') : undefined;
-const articlePath = (article: ArticleEntry) => `/articles/${articleSlug(article)}/`;
-const visibleArticles = [lead, ...secondary, ...remaining].filter((entry): entry is ArticleEntry => Boolean(entry));
-const schema = listSchema('健康生活與營養', '/', visibleArticles.map((article) => ({ title: article.data.title, path: articlePath(article) })), Astro.site);
-const orderedTopicArticles = (topic: (typeof topics)[number]) => {
-  const members = articlesForTopic(topic, articles);
-  const order = [...new Set([...topic.data.sections.flatMap((section) => section.articles), ...topic.data.articles])];
-  return [...members].sort((a, b) => {
-    const rank = (article: ArticleEntry) => { const index = order.indexOf(articleSlug(article)); return index < 0 ? order.length : index; };
-    return rank(a) - rank(b);
-  });
-};
+
+const bundles = SHOP_ENTRIES.filter((entry) => entry.kind === 'bundle');
+const singles = SHOP_ENTRIES.filter((entry) => entry.kind === 'single');
+const heroCovers = bundles.filter((entry) => entry.page?.cover).slice(0, 4);
+const { latest } = selectHomeContent(await getPublishedArticles(), { featuredLimit: 0, latestLimit: 3 });
+const articles = latest as ArticleEntry[];
+const zoneHref = shoppingLink(SHOP_URL, 'home');
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${SITE.name}｜${SITE.tagline}`, description: SITE.description };
 ---
-<Base title="健康生活、營養與保健品判讀" description="三傑益康編輯團隊整理飲食營養、保健品標示與生活習慣。閱讀有來源的實用文章，從具體問題開始了解。" ogImage={lead?.data.coverImage} jsonLd={schema}>
-  <div class="wrap frontpage">
-    <header class="frontpage-heading"><h1>健康生活與營養</h1><p>三傑益康編輯團隊</p></header>
-    {lead ? <section class="front-opening" aria-label="編輯選讀">
-      <article class="front-lead">
-        <p class="front-kicker">編輯選讀<span>{lead.data.category}</span></p>
-        <h2><a href={u(articlePath(lead))}>{lead.data.title}</a></h2>
-        {lead.data.coverImage && <figure class="front-lead-visual"><a class="front-lead-image" href={u(articlePath(lead))} tabindex="-1" aria-hidden="true"><ContentImage src={leadVisual?.data.coverImage ?? lead.data.coverImage} alt="" eager /></a>{leadVisual && <figcaption>包裝閱讀情境示意・AI 生成，非實際商品</figcaption>}</figure>}
-        <p class="front-deck">{lead.data.description}</p>
-        <p class="front-byline"><time datetime={lead.data.publishDate?.toISOString()}>{displayDate(lead.data.publishDate)}</time><a href={u('/authors/3j-editorial/')}>三傑益康編輯團隊</a></p>
-      </article>
-      <aside class="front-secondary" aria-labelledby="front-secondary-title">
-        <h2 class="front-column-title" id="front-secondary-title">接著讀</h2>
-        {secondary.map((article) => <article class="front-side-story"><p class="front-kicker">{article.data.category}</p><h3><a href={u(articlePath(article))}>{article.data.title}</a></h3><div class="front-side-detail">{article.data.coverImage && <a href={u(articlePath(article))} tabindex="-1" aria-hidden="true"><ContentImage src={article.data.coverImage} alt="" /></a>}<p>{article.data.description}</p></div></article>)}
-        <div class="front-desk-note"><h3>讀者須知</h3><p>本站由三傑益康編輯團隊整理內容。資料來源與圖片說明列於文中；商品與合作關係另有說明。</p><a href={u('/editorial-policy/')}>編輯與更正原則</a></div>
-      </aside>
-    </section> : <section class="front-empty"><h2>文章準備中</h2><p>本站整理飲食營養、保健品判讀與生活習慣。公開文章會列在這裡。</p><a href={u('/editorial-policy/')}>編輯與更正原則</a></section>}
-    <ReadingFinder articles={articles} />
-    <div class="front-lower">
-      <section class="front-latest" aria-labelledby="front-latest-title"><header class="front-section-heading"><h2 id="front-latest-title">最新文章</h2><a href={u('/articles/')}>全部文章</a></header>
-        {remaining.length > 0 ? remaining.map((article) => <article class="front-list-story">{article.data.coverImage && <a class="front-list-image" href={u(articlePath(article))} tabindex="-1" aria-hidden="true"><ContentImage src={article.data.coverImage} alt="" /></a>}<div><p class="front-kicker">{article.data.category}</p><h3><a href={u(articlePath(article))}>{article.data.title}</a></h3><p class="front-list-description">{article.data.description}</p><p class="front-byline"><time datetime={article.data.publishDate?.toISOString()}>{displayDate(article.data.publishDate)}</time></p></div></article>) : <p class="front-small-note">新文章會依發布時間排列。上方可閱讀目前的編輯選讀。</p>}
-      </section>
-      <aside class="front-topics" aria-labelledby="front-topics-title"><header class="front-section-heading"><h2 id="front-topics-title">閱讀專題</h2><a href={u('/topics/')}>專題目錄</a></header>
-        {topics.length > 0 ? topics.map((topic) => <article class="front-topic">{topic.data.coverImage && <figure class="front-topic-image"><a href={u(`/topics/${topic.id}/`)} tabindex="-1" aria-hidden="true"><ContentImage src={topic.data.coverImage} alt="" sizes="(max-width: 700px) 100vw, 400px" /></a><figcaption>AI 生成情境示意</figcaption></figure>}<h3><a href={u(`/topics/${topic.id}/`)}>{topic.data.title}<Icon name="external" /></a></h3><p>{topic.data.description}</p><ol>{orderedTopicArticles(topic).slice(0, 3).map((article) => <li><a href={u(articlePath(article))}>{article.data.title}</a></li>)}</ol></article>) : <p class="front-small-note">相關文章公開後，會依問題整理為閱讀專題。</p>}
-      </aside>
+<Base description={SITE.description} ogImage={heroCovers[0]?.page?.cover?.src} jsonLd={schema}>
+  <section class="home-hero" aria-labelledby="home-title"><div class="wrap home-hero-inner">
+    <div class="home-hero-copy">
+      <p class="home-eyebrow">三傑益康 3J</p>
+      <h1 id="home-title">{BRAND_VALUES.map((value, index) => <span>{index > 0 && '・'}{value.zh}</span>)}</h1>
+      <p class="home-en">{BRAND_VALUES.map((value) => value.en).join(' · ')}</p>
+      <p class="home-lead">三傑益康與陽明生醫、樂地滋合作，挑選日常保養的組合與單品，並整理有資料來源的健康知識。</p>
+      <p class="home-actions">
+        <a class="btn btn-gold" href={u('/shop/')}>看產品</a>
+        <a class="btn btn-on-navy" href={u('/about/')}>認識品牌理念</a>
+      </p>
     </div>
-    {categories.length > 0 && <nav class="front-directory" aria-label="文章欄目"><h2>文章欄目</h2>{categories.map(({ name, count }) => <a href={u(`/articles/category/${encodeURIComponent(name)}/`)}>{name}<span>{count} 篇</span></a>)}</nav>}
-    <section class="front-editorial" aria-labelledby="front-editorial-title"><h2 id="front-editorial-title">關於這份內容</h2><div><p>從生活裡的問題出發，查閱官方資料與研究，再以一般讀者能理解的方式整理。文章供健康資訊參考，不能取代個人醫療評估。</p><nav aria-label="內容說明"><a href={u('/authors/')}>編輯團隊</a><a href={u('/disclosure/')}>內容與合作關係</a>{CONTACT.length > 0 && <a href={u('/contact/')}>提供更正與意見</a>}<a href={u('/rss.xml')}>RSS 訂閱</a></nav></div></section>
-  </div>
+    {heroCovers.length > 0 && (
+      <ul class="home-hero-covers" aria-label="組合商品">
+        {heroCovers.map(({ item, page }, index) => (
+          <li><a href={u(`/shop/${item.id}/`)}><img src={u(page!.cover!.src)} width={page!.cover!.width} height={page!.cover!.height} alt={item.name} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" /></a></li>
+        ))}
+      </ul>
+    )}
+  </div></section>
+
+  <section class="section home-products" aria-labelledby="home-bundles-title"><div class="wrap">
+    <header class="home-heading home-heading-row">
+      <div><p class="eyebrow">產品</p><h2 id="home-bundles-title">組合推薦</h2></div>
+      <a href={u('/shop/')}>看全部組合與單品<Icon name="arrow" /></a>
+    </header>
+    <ul class="home-shop-grid">{bundles.map((entry) => <ShopCard entry={entry} placement="home-bundle" />)}</ul>
+    {singles.length > 0 && (
+      <section class="home-singles" aria-labelledby="home-singles-title">
+        <h3 id="home-singles-title">單品</h3>
+        <ul>
+          {singles.map(({ item, page }) => (
+            <li><a href={u(`/shop/${item.id}/`)}>
+              {page?.cover ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt="" loading="lazy" decoding="async" /> : <span class="home-single-blank" aria-hidden="true"></span>}
+              <span>{item.name}</span>
+            </a></li>
+          ))}
+        </ul>
+      </section>
+    )}
+  </div></section>
+
+  <section class="section section-sage home-values" aria-labelledby="home-values-title"><div class="wrap">
+    <header class="home-heading"><p class="eyebrow">品牌理念</p><h2 id="home-values-title">3J 是三傑益康做每件事的方式</h2></header>
+    <ol class="home-value-list">
+      {BRAND_VALUES.map((value) => (
+        <li class="home-value">
+          <p class="home-value-mark" aria-hidden="true">J</p>
+          <h3>{value.zh}<span>{value.en}</span></h3>
+          <p class="home-value-summary">{value.summary}</p>
+          <p>{value.detail}</p>
+          <a href={u(value.link.href)}>{value.link.label}<Icon name="arrow" /></a>
+        </li>
+      ))}
+    </ol>
+  </div></section>
+
+  {articles.length > 0 && (
+    <section class="section home-knowledge" aria-labelledby="home-knowledge-title"><div class="wrap">
+      <header class="home-heading home-heading-row">
+        <div><p class="eyebrow">健康知識</p><h2 id="home-knowledge-title">從日常問題開始了解</h2></div>
+        <a href={u('/articles/')}>看全部文章<Icon name="arrow" /></a>
+      </header>
+      <ul class="home-articles">
+        {articles.map((article) => (
+          <li>
+            {article.data.coverImage && <a class="home-article-image" href={u(`/articles/${articleSlug(article)}/`)} tabindex="-1" aria-hidden="true"><ContentImage src={article.data.coverImage} alt="" sizes="(max-width: 760px) 100vw, 380px" /></a>}
+            <p class="home-article-kicker">{article.data.category}</p>
+            <h3><a href={u(`/articles/${articleSlug(article)}/`)}>{article.data.title}</a></h3>
+            <p>{article.data.description}</p>
+          </li>
+        ))}
+      </ul>
+    </div></section>
+  )}
+
+  {zoneHref && (
+    <section class="home-cta" aria-labelledby="home-cta-title"><div class="wrap home-cta-inner">
+      <div><h2 id="home-cta-title">三傑益康專區</h2><p>全部組合與單品都在{SHOP_SELLER.name}官方商店的三傑益康專區。</p></div>
+      <a class="btn btn-gold" href={zoneHref} data-ga-shop="" data-shop-placement="home" target="_blank" rel="noopener noreferrer">點我購買 ↗</a>
+    </div></section>
+  )}
 </Base>

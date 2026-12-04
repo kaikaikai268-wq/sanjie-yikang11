@@ -1,0 +1,38 @@
+---
+// 組合或單品的卡片：主圖連到站內商品頁，另有直連商店結帳的按鈕。選購頁與首頁共用。
+import { u } from '../lib/url';
+import { SHOP_URL } from '../lib/env';
+import { shoppingLink } from '../lib/commerce.mjs';
+import type { ShopEntry } from '../lib/shop-pages';
+
+interface Props { entry: ShopEntry; placement: string }
+const { entry, placement } = Astro.props;
+const { item, page } = entry;
+const href = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
+---
+<li class="shop-card">
+  <a class="shop-card-link" href={u(`/shop/${item.id}/`)}>
+    {page?.cover
+      ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="lazy" decoding="async" />
+      : <span class="shop-card-placeholder" aria-hidden="true">{item.name}</span>}
+    <span class="shop-card-name">{item.name}</span>
+  </a>
+  <p class="shop-card-meta">{[item.brand, ...item.contents].filter(Boolean).join('・')}</p>
+  {item.gift && <p class="shop-card-gift">贈品：{item.gift}</p>}
+  <p class="shop-card-actions">
+    <a href={u(`/shop/${item.id}/`)}>商品介紹</a>
+    {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement={placement} target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
+  </p>
+</li>
+<style>
+  .shop-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
+  .shop-card-link { display: block; width: 100%; color: inherit; text-decoration: none; }
+  .shop-card-link img, .shop-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
+  .shop-card-placeholder { display: grid; place-items: center; padding: 1.5rem; font-family: var(--font-serif); font-size: var(--text-base); color: var(--brand-strong); text-align: center; }
+  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); }
+  .shop-card-link:hover .shop-card-name { color: var(--brand); text-decoration: underline; }
+  .shop-card-meta { font-size: var(--text-xs); color: var(--text-secondary); margin: 0.25rem 0 0; }
+  .shop-card-gift { font-size: var(--text-xs); color: var(--gold); margin: 0.25rem 0 0; }
+  .shop-card-actions { margin-top: auto; padding-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: var(--text-xs); }
+  .shop-card-actions a:not(.btn) { min-height: 2.75rem; display: inline-flex; align-items: center; }
+</style>

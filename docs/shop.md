@@ -8,10 +8,10 @@
 |---|---|
 | 三傑益康專區網址、分享碼 | `src/data/shop.ts` 的 `SHOP_DEFAULT_URL`、`SHOP_SHARE_CODE`；repository variable `PUBLIC_SHOP_URL` 有值時以它為準 |
 | 組合與單品（品名、內容、贈品、商店商品代碼） | `src/data/shop.ts` 的 `SHOP_BUNDLES`、`SHOP_SINGLES` |
-| 選購總覽頁版面與須知 | `src/pages/shop/index.astro` |
+| 產品頁（組合與單品總覽） | `src/pages/shop/index.astro`；商品卡是 `src/components/ShopCard.astro`，首頁共用 |
 | 商品頁版面 | `src/pages/shop/[id].astro`、`src/components/ShopBlocks.astro` |
 | 商品頁內容（文字、桌機圖、手機圖） | 跑 `pnpm shop:import` 從商店重新匯入，產生 `src/data/shop-pages.json` 與 `public/media/shop/<id>/`；不要手改 |
-| 導覽列、手機版上方「選購」、頁尾結帳連結 | `src/layouts/Base.astro` |
+| 導覽列、頁首「線上購物」按鈕、頁尾結帳連結 | `src/layouts/Base.astro` |
 
 ## 商品頁內容從商店匯入
 
@@ -26,6 +26,7 @@
 - 圖片下載到本站：桌機圖 `NN-d.webp`、手機圖 `NN-m.webp`，手機寬度（767px 以下）自動換圖。
 - 商店品名不帶過來，本站一律用 `shop.ts` 的 `name`。
 - `shop.ts` 的 `detail` 控制匯入範圍：`full` 全部（預設）、`cover` 只用主圖、`none` 不放商店圖。商店頁含功效宣稱、還沒改版的商品不要設 `full`。目前極醇魚油是 `cover`（商店品名「護循環」），夜間好眠 Night 是 `none`（主圖與內頁有「幫助入睡」）。
+- 商店主圖不能用時，`shop.ts` 的 `cover` 指定替代主圖，檔案放 `public/media/shop-manual/`（匯入不會覆蓋）。夜間好眠的替代主圖是從本站 B4 組合圖裁出的包裝。
 
 ## 規則
 
@@ -39,11 +40,11 @@
 每個導流連結都有：
 - 分享碼 `share=3j-20261202`，讓樂地滋後台辨識訂單來自三傑。
 - `utm_source=3jwellness`、`utm_medium=content`、`utm_campaign=content-library`。
-- `utm_content`：選購頁與商品頁是 `shop-<商品 id>`，專區入口是 `shop-page`，文章是文章 slug；頁尾沒有這個參數。
+- `utm_content`：產品頁、首頁商品卡與商品頁是 `shop-<商品 id>`，產品頁的專區入口是 `shop-page`，首頁專區按鈕是 `home`，文章是文章 slug；頁首與頁尾沒有這個參數。
 
 點擊時送 GA4 事件 `shop_click`，參數有：
 - `product_id`
-- `placement`：`shop-hero`、`shop-bundle`、`shop-single`、`shop-detail`（商品頁上方）、`shop-detail-bottom`（商品頁下方）、`shop-detail-more`（沒有匯入內容時的商店連結）、`footer`、`article-products`、`product-detail`
+- `placement`：`header`（頁首「線上購物」）、`home`（首頁專區按鈕）、`home-bundle`（首頁組合卡）、`shop-hero`、`shop-bundle`、`shop-single`、`shop-detail`（商品頁上方）、`shop-detail-bottom`（商品頁下方）、`shop-detail-more`（沒有匯入內容時的商店連結）、`footer`、`article-products`、`product-detail`
 - `link_domain`
 - `link_url`（2026-12-03 起）
 - `article_slug`

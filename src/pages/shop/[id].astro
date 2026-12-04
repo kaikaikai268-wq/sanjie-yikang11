@@ -22,7 +22,7 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
 ---
 <Base title={item.name} description={description} ogImage={page?.cover?.src}>
   <section class="section shop-detail-top"><div class="wrap">
-    <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>選購</a> / {item.name}</nav>
+    <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>產品</a> / {item.name}</nav>
     <div class="shop-detail-head">
       {page?.cover && <img class="shop-detail-cover" src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="eager" decoding="async" />}
       <div class="shop-detail-copy">
@@ -30,23 +30,23 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
         <h1>{item.name}</h1>
         <ul class="shop-detail-contents">{item.contents.map((line) => <li>{line}</li>)}</ul>
         {item.gift && <p class="shop-detail-gift">贈品：{item.gift}</p>}
-        {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail" target="_blank" rel="noopener noreferrer">到{SHOP_SELLER.name}商店購買 ↗</a>}
-        <p class="shop-detail-note">價格、庫存與優惠以商店頁面顯示為準。付款、出貨與發票由{SHOP_SELLER.name}處理。</p>
+        {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail" target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
+        <p class="shop-detail-note">在{SHOP_SELLER.name}官方商店下單，價格與優惠以商店頁面為準。</p>
       </div>
     </div>
   </div></section>
 
   {blocks.length > 0
     ? <section class="shop-detail-body" aria-label="商品介紹"><div class="wrap"><ShopBlocks blocks={blocks} /></div></section>
-    : <section class="section"><div class="wrap"><p class="shop-detail-more">完整商品介紹、成分與營養標示，請見<a href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-more" target="_blank" rel="noopener noreferrer">{SHOP_SELLER.name}商店頁面 ↗</a>。</p></div></section>}
+    : <section class="section"><div class="wrap"><p class="shop-detail-more">完整成分與營養標示，請見<a href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-more" target="_blank" rel="noopener noreferrer">{SHOP_SELLER.name}商店頁面 ↗</a>。</p></div></section>}
 
   <section class="section section-sage shop-detail-buy"><div class="wrap">
     <h2>{item.name}</h2>
     <p>{summary}{item.gift ? `・贈${item.gift}` : ''}</p>
-    {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-bottom" target="_blank" rel="noopener noreferrer">到商店購買 ↗</a>}
+    {buyHref && <a class="btn btn-primary" href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-bottom" target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
     <ul class="shop-detail-notes">
       <li>保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳、或有健康疑問時，使用前請先詢問醫師或藥師。</li>
-      <li>成分、份量與用法以包裝標示為準。三傑益康與合作品牌的關係見<a href={u('/disclosure/')}>內容與合作關係</a>。</li>
+      <li>成分、份量與用法以包裝標示為準。<a href={u('/disclosure/')}>合作關係與購物說明</a></li>
     </ul>
   </div></section>
 
