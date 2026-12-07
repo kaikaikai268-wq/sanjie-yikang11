@@ -16,7 +16,8 @@ export default defineConfig({
   trailingSlash: 'always',
   build: { format: 'directory' },
   // 下架商品的舊網址轉到產品總覽，避免搜尋結果點進來 404。
-  redirects: { '/shop/lodes-night-30/': '/shop/' },
+  // 目的地不會自動加 base，子路徑部署時要自己補。
+  redirects: { '/shop/lodes-night-30/': `${BASE || ''}/shop/` },
   markdown: { processor: unified({ rehypePlugins: [[rehypeContent, { base: BASE || '' }]] }) },
   integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/404') })],
 });
