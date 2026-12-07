@@ -6,6 +6,7 @@ import { BRAND_PHOTOS } from '../lib/brand-photos';
 import EventCard from '../components/EventCard.astro';
 import Icon from '../components/Icon.astro';
 import { splitEvents } from '../lib/events';
+import { eventPhotos } from '../data/event-photos';
 import { CONTACT, SOCIAL } from '../data/site';
 const { upcoming, past } = splitEvents();
 const line = CONTACT.find((channel) => channel.ga === 'line');
@@ -30,7 +31,20 @@ const facebook = SOCIAL.find((channel) => channel.ga === 'facebook');
     {past.length > 0 && (
       <section aria-labelledby="events-past">
         <h2 id="events-past">活動回顧</h2>
-        <ul>{past.map((event) => <EventCard event={event} past />)}</ul>
+        <ul>{past.map((event) => {
+          const photos = eventPhotos(event.id);
+          return (
+            <EventCard event={event} past>
+              {photos.length > 0 && (
+                <ul class="event-photos" aria-label={`${event.title} 活動相片`}>
+                  {photos.map((photo) => (
+                    <li><a href={photo.image.src} target="_blank" rel="noopener"><Image src={photo.image} alt={photo.alt} widths={[480, 800]} sizes="(max-width: 900px) 50vw, 18rem" loading="lazy" /></a></li>
+                  ))}
+                </ul>
+              )}
+            </EventCard>
+          );
+        })}</ul>
       </section>
     )}
   </div></section>
@@ -58,6 +72,10 @@ const facebook = SOCIAL.find((channel) => channel.ga === 'facebook');
   .events-list { max-width: 60rem; display: grid; gap: 3rem; }
   .events-list h2 { font-size: var(--text-xl); margin-bottom: 0.5rem; }
   .events-list ul { list-style: none; padding: 0; margin: 0; }
+  .events-list .event-photos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; margin-top: 1.25rem; }
+  @media (min-width: 900px) { .events-list .event-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  .event-photos a { display: block; }
+  .event-photos img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
   .events-follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; overflow-wrap: anywhere; }
   .events-follow h2 { font-size: var(--text-lg); }
   .events-follow p { font-size: var(--text-sm); margin: 0; }

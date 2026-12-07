@@ -1,5 +1,5 @@
 ---
-// 講座場次卡：首頁與講座活動頁共用。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
+// 講座場次卡：首頁與講座活動頁共用。slot 放活動相片（講座活動頁的活動回顧才有）。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
 import { shortDate } from '../lib/events';
 import type { HealthEvent } from '../data/site';
 interface Props { event: HealthEvent; past?: boolean; headingLevel?: 'h2' | 'h3' }
@@ -19,6 +19,7 @@ const [year] = event.date.split('-');
     </dl>
     {event.program && <ul class="event-program">{event.program.map((item) => <li>{item}</li>)}</ul>}
     {!past && <p class="event-signup" data-event-signup>{event.signup}</p>}
+    <slot />
   </div>
 </li>
 <script>
