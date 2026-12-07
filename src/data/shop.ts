@@ -46,7 +46,7 @@ export const SHOP_SINGLES: ShopItem[] = [
   { id: 'yangming-vision-30', name: '視倍修', contents: ['30 包'], brand: '陽明生醫', url: store('J7aZjcYt7UFUV7n19SPKWzm3') },
   { id: 'yangming-d3-20ml', name: '陽明生醫維生素 D3 噴劑', contents: ['20 mL'], brand: '陽明生醫', url: store('XcGwsXzQzsHU1WV9F6Ntcw3g') },
   { id: 'yangming-toothpaste-120g', name: '益口樂超益菌牙膏', contents: ['120 g'], brand: '陽明生醫', url: store('pvvpWqsqHG9ZnXvhgxhcsuND') },
-  // 樂地滋自家的兩頁是舊版圖文（品名「護循環」、圖中「幫助入睡」等），商店改版前本站不轉載。
+  // 樂地滋自家商品頁是舊版圖文（品名「護循環」等），商店改版前本站不轉載。
+  // 明日益生菌－夜間好眠、還原 E 已下架（2026-12-07），舊網址在 astro.config.mjs 轉到 /shop/。
   { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil'), detail: 'cover' },
-  { id: 'lodes-night-30', name: '明日益生菌－夜間好眠 Night', contents: ['30 粒'], brand: '樂地滋', url: store('night-sleep-probiotics'), detail: 'none', cover: { src: '/media/shop-manual/lodes-night-30.webp', width: 1000, height: 1000, alt: '明日益生菌 夜間好眠 Night 包裝，30 粒' } },
 ];

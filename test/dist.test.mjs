@@ -37,6 +37,7 @@ test('每頁剛好一個 h1、有 title、有 description、img 都有 alt', asy
   for (const f of await pages()) {
     const html = await readFile(f, 'utf-8');
     const name = path.relative(DIST, f);
+    if (/<meta\s+http-equiv="refresh"/i.test(html)) continue; // astro.config.mjs redirects 產生的轉址頁
     if ((html.match(/<h1[\s>]/g) ?? []).length !== 1) bad.push(`${name}：h1 數量不是 1`);
     if (!/<title>[^<]+<\/title>/.test(html)) bad.push(`${name}：缺 title`);
     if (!/<meta name="description" content="[^"]+"/.test(html)) bad.push(`${name}：缺 description`);

@@ -77,6 +77,8 @@ export async function checkRelease({ root = process.cwd(), dist = path.join(root
     report.noindexPaths = [];
     for (const file of files.filter((name) => name.endsWith('.html'))) {
       const html = await readFile(file, 'utf8');
+      // astro.config.mjs 的 redirects 產生的轉址頁（下架商品舊網址）：不是內容頁，canonical 指向目的頁，不列入檢查。
+      if (/<meta\s+http-equiv="refresh"/i.test(html)) continue;
       const relative = path.relative(dist, file).replace(/\\/g, '/');
       const facts = htmlFacts(html, { production });
       errors.push(...facts.errors.map((error) => `${relative}：${error}`));
