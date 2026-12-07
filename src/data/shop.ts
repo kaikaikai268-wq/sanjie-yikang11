@@ -33,9 +33,7 @@ export interface ShopItem {
 export const SHOP_BUNDLES: ShopItem[] = [
   { id: 'bundle-c1', name: '好關犀＋鈣肽高組合', contents: ['好關犀 30 包', '一家人鈣肽高益生菌 30 包'], gift: '陽明生醫維生素 D3 噴劑 20 mL', url: store('GjrkV27b2iTfSAE7S6VHBCiT') },
   { id: 'bundle-b2', name: '一家人益生菌＋極醇魚油組合', contents: ['一家人益生菌 30 包', '極醇魚油 60 粒'], gift: '陽明生醫維生素 D3 噴劑 20 mL', url: store('X7VxUqoDMr3FvHnxYq7NdKKH') },
-  { id: 'bundle-b4', name: '暢快有酵＋夜間好眠組合', contents: ['暢快有酵 60 粒', '明日益生菌－夜間好眠 Night 30 粒'], gift: '益口樂超益菌牙膏 120 g', url: store('Vcn8C3SegDUwyyKBWNVkwMW8') },
   { id: 'bundle-b3', name: '視倍修＋極醇魚油組合', contents: ['視倍修 30 包', '極醇魚油 60 粒'], gift: '益口樂超益菌牙膏 120 g', url: store('oLycYQvn214cc5faoWUqSLTc') },
-  { id: 'bundle-a1', name: '一家人益生菌＋暢快有酵組合', contents: ['一家人益生菌 30 包', '暢快有酵 60 粒'], gift: '明日益生菌－夜間好眠 Night 30 粒', url: store('63SQvoaNXnXEvTQKwk3xA9Ed') },
 ];
 
 export const SHOP_SINGLES: ShopItem[] = [
@@ -47,6 +45,6 @@ export const SHOP_SINGLES: ShopItem[] = [
   { id: 'yangming-d3-20ml', name: '陽明生醫維生素 D3 噴劑', contents: ['20 mL'], brand: '陽明生醫', url: store('XcGwsXzQzsHU1WV9F6Ntcw3g') },
   { id: 'yangming-toothpaste-120g', name: '益口樂超益菌牙膏', contents: ['120 g'], brand: '陽明生醫', url: store('pvvpWqsqHG9ZnXvhgxhcsuND') },
   // 樂地滋自家商品頁是舊版圖文（品名「護循環」等），商店改版前本站不轉載。
-  // 明日益生菌－夜間好眠、還原 E 已下架（2026-12-07），舊網址在 astro.config.mjs 轉到 /shop/。
+  // 明日益生菌－夜間好眠、還原 E 已下架（2026-12-07），含這兩款的 A1、B4 組合也一併下架；舊網址在 astro.config.mjs 轉到 /shop/。
   { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil'), detail: 'cover' },
 ];
