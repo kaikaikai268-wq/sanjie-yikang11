@@ -31,7 +31,7 @@ export interface ShopItem {
 }
 
 export const SHOP_BUNDLES: ShopItem[] = [
-  { id: 'bundle-c1', name: '好關犀＋鈣肽高組合', contents: ['好關犀 30 包', '一家人鈣肽高益生菌 30 包'], gift: '陽明生醫維生素 D3 噴劑 20 mL', url: store('GjrkV27b2iTfSAE7S6VHBCiT') },
+  { id: 'bundle-c1', name: '好關犀＋鈣肽高組合', contents: ['好關犀 30 包', '一家人鈣肽高益生菌 30 包'], gift: '一家人鈣肽高益生菌 30 包', url: store('GjrkV27b2iTfSAE7S6VHBCiT') },
   { id: 'bundle-b2', name: '一家人益生菌＋極醇魚油組合', contents: ['一家人益生菌 30 包', '極醇魚油 60 粒'], gift: '陽明生醫維生素 D3 噴劑 20 mL', url: store('X7VxUqoDMr3FvHnxYq7NdKKH') },
   { id: 'bundle-b3', name: '視倍修＋極醇魚油組合', contents: ['視倍修 30 包', '極醇魚油 60 粒'], gift: '益口樂超益菌牙膏 120 g', url: store('oLycYQvn214cc5faoWUqSLTc') },
 ];

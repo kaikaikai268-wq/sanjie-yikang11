@@ -5,7 +5,7 @@
       "src": "/media/shop/bundle-c1/cover.webp",
       "width": 1000,
       "height": 1000,
-      "alt": "好關犀與鈣肽高益生菌各 30 包一盒，贈陽明生醫維生素 D3 噴劑。"
+      "alt": "好關犀 1 盒、一家人鈣肽高益生菌 2 盒，其中鈣肽高 1 盒為加贈。"
     },
     "blocks": [
       {
@@ -26,7 +26,7 @@
           },
           {
             "t": "p",
-            "text": "好關犀＋一家人鈣肽高益生菌・贈陽明生醫維生素 D3"
+            "text": "好關犀 1 盒＋一家人鈣肽高益生菌 2 盒（加贈 1 盒）"
           },
           {
             "t": "img",
@@ -63,9 +63,9 @@
                 ]
               },
               {
-                "title": "陽明生醫維生素 D3｜贈品",
+                "title": "加贈｜一家人鈣肽高益生菌 1 盒",
                 "body": [
-                  "維生素 D 能增進鈣吸收。手邊已經有含維生素 D 的補充品時，可按各品項每日用量加總。"
+                  "兩盒鈣肽高共 60 包，成人每日 2 包，搭配一盒好關犀剛好一個月。"
                 ]
               }
             ]
@@ -168,45 +168,21 @@
       },
       {
         "tone": "default",
-        "label": "組合贈品｜維生素 D3 噴劑",
-        "items": [
-          {
-            "t": "h2",
-            "text": "組合贈品｜維生素 D3 噴劑"
-          },
-          {
-            "t": "img",
-            "desktop": {
-              "src": "/media/shop/bundle-c1/07-d.webp",
-              "width": 1440,
-              "height": 637
-            },
-            "mobile": {
-              "src": "/media/shop/bundle-c1/07-m.webp",
-              "width": 1080,
-              "height": 1053
-            },
-            "alt": "組合贈品維生素 D3 噴劑，每次 400 IU"
-          }
-        ]
-      },
-      {
-        "tone": "default",
         "label": "包裝規格與使用方式",
         "items": [
           {
             "t": "img",
             "desktop": {
-              "src": "/media/shop/bundle-c1/08-d.webp",
+              "src": "/media/shop/bundle-c1/07-d.webp",
               "width": 1440,
-              "height": 608
+              "height": 506
             },
             "mobile": {
-              "src": "/media/shop/bundle-c1/08-m.webp",
+              "src": "/media/shop/bundle-c1/07-m.webp",
               "width": 1080,
-              "height": 1744
+              "height": 1340
             },
-            "alt": "三款商品的食用方式與注意事項"
+            "alt": "兩款商品的食用方式與注意事項"
           }
         ]
       },
@@ -216,11 +192,11 @@
         "items": [
           {
             "t": "h2",
-            "text": "兩款產品提供的維生素 D"
+            "text": "鈣肽高提供的維生素 D"
           },
           {
             "t": "p",
-            "text": "按兩款包裝標示計算，鈣肽高成人每日 2 包含維生素 D 160 IU。贈品 D3 噴劑每次 400 IU，合計 560 IU。其他含維生素 D 的產品也要計入。"
+            "text": "成人每日 2 包含維生素 D 160 IU。其他含維生素 D 的產品也要計入。"
           }
         ]
       }
