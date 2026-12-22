@@ -6,7 +6,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/published-
 
 const ALTS: Record<string, string[]> = {
   '2026-12-05': [
-    '講者拿麥克風站在投影幕旁說明，來賓坐滿長桌兩側',
+    '講者拿麥克風站在投影幕旁說明，來賓坐在長桌旁聽講',
     '講者說明骨骼、關節和肌肉會互相影響',
     '與會者拿麥克風向來賓說話',
     '講者用投影片說明上樓和下樓時的動作',

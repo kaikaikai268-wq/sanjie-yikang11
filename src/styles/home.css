@@ -11,15 +11,17 @@
 .poster-en b { color: var(--gold); font-size: clamp(var(--text-lg), 3.4vw, 3.25rem); font-weight: 700; }
 .poster-copy { grid-area: 2 / 1; align-self: end; max-width: 27rem; margin-left: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); padding: 2rem 0 0; }
 .poster-copy p { font-size: var(--text-sm); line-height: 1.85; margin-bottom: 1.25rem; }
-.poster-photo { grid-area: 1 / 2 / span 2; margin: 0; display: flex; flex-direction: column; }
-.poster-frame { position: relative; flex: 1; min-height: clamp(30rem, 47vw, 46rem); }
-.poster-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; border-bottom-left-radius: var(--hook); }
-.poster-photo figcaption { padding: 0.75rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 0 0; text-align: right; font-size: var(--text-xs); line-height: 1.5; color: var(--text-secondary); }
-/* 尺寸對應 poster.jpg 裡畫好的金色區（右下 29.6% × 58.8%），改圖要一起改。 */
-.poster-next { position: absolute; right: 0; bottom: 0; height: 60%; min-width: 17.5rem; aspect-ratio: 0.77; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 1.5rem 1.25rem 1.5rem 2rem; background: var(--gold-bright); color: var(--navy-deep); text-decoration: none; line-height: 1.5; }
+.poster-photo { grid-area: 1 / 2; margin: 0; display: flex; flex-direction: column; }
+.poster-frame { position: relative; isolation: isolate; flex: 1; min-height: clamp(25rem, 38vw, 40rem); }
+/* 金色弧線：和照片同形、往下錯開，像 J 的彎鉤。 */
+.poster-frame::before { content: ""; position: absolute; z-index: -1; inset: 0; border-bottom-left-radius: calc(var(--hook) * 1.25); background: var(--gold-bright); transform: translateY(0.9rem); }
+.poster-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 40%; border-bottom-left-radius: calc(var(--hook) * 1.25); }
+.poster-photo figcaption { padding: 1.6rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 0 0; text-align: right; font-size: var(--text-xs); line-height: 1.5; color: var(--text-secondary); }
+.poster-next { grid-area: 2 / 2; align-self: end; display: flex; align-items: flex-end; gap: clamp(1.25rem, 2.2vw, 2.25rem); justify-self: end; margin: 1.25rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 0 0; color: var(--navy-deep); text-decoration: none; }
 .poster-next:hover { color: var(--navy-deep); }
 .poster-next:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
-.poster-next-date { margin-bottom: 0.6rem; font-family: var(--font-serif); font-size: clamp(var(--text-3xl), 6.2vw, 6.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.poster-next-date { font-family: var(--font-serif); font-size: clamp(5rem, 9.2vw, 8.5rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.05em; color: var(--gold); font-variant-numeric: lining-nums; }
+.poster-next-body { display: grid; gap: 0.1rem; line-height: 1.5; }
 .poster-next b { font-family: var(--font-serif); font-size: var(--text-lg); }
 .poster-next small { font-size: var(--text-xs); }
 
@@ -103,12 +105,12 @@
   .poster-zh { font-size: clamp(4rem, 24vw, 11rem); overflow: clip; overflow-clip-margin: 0.05em; }
   .poster-word { min-width: 0; }
   .poster-photo { margin-top: 1.75rem; }
-  .poster-frame { min-height: 0; background: var(--gold-bright); }
-  .poster-photo img { position: static; display: block; height: auto; aspect-ratio: 4 / 3; background: var(--bg-page); }
+  .poster-frame { flex: none; min-height: 0; }
+  .poster-photo img { position: static; display: block; height: auto; aspect-ratio: 5 / 4; }
   .poster-photo figcaption { padding-right: 1.25rem; }
-  .poster-copy { align-self: stretch; max-width: none; margin: 0; padding: 1.5rem 1.25rem 2rem; order: 3; }
-  .poster-next { position: static; height: auto; min-width: 0; aspect-ratio: auto; padding: 1.75rem 1.25rem 2rem 2rem; }
-  .poster-next-date { font-size: clamp(5rem, 24vw, 9rem); }
+  .poster-copy { align-self: stretch; max-width: none; margin: 0; padding: 1.5rem 1.25rem 2rem; order: 4; }
+  .poster-next { order: 3; align-self: flex-start; flex-direction: column; align-items: flex-start; gap: 1.75rem; margin: 2rem 1.25rem 0; }
+  .poster-next-date { font-size: clamp(6rem, 34vw, 13rem); }
   .bundles .wrap, .singles .wrap, .reading .wrap, .reading ul, .line-cta .wrap, .talk header { grid-template-columns: minmax(0, 1fr); }
   .bundles .arrow-link, .reading .arrow-link, .partners { grid-column: 1; }
   .reading li:first-child { grid-row: auto; }

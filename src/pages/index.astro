@@ -20,7 +20,7 @@ import { SHOP_SELLER } from '../data/shop';
 import { SHOP_ENTRIES } from '../lib/shop-pages';
 import ymbiomedLogo from '../assets/published-site/partner-ymbiomed.jpg';
 import lodesLogo from '../assets/published-site/partner-lodes.jpg';
-// 主圖右下角的金色區已直接畫進檔案，蓋住來賓與商品；下一場講座的文字疊在上面。
+// 主圖選來賓背對鏡頭、沒有商品的一張。
 import heroPhoto from '../assets/published-site/home/poster.jpg';
 import '../styles/home.css';
 
@@ -33,8 +33,8 @@ const zoneHref = shoppingLink(SHOP_URL, 'home');
 const { upcoming, past } = splitEvents();
 const next = upcoming[0];
 const recap = past.map((event) => ({ event, photos: eventPhotos(event.id) })).find(({ photos }) => photos.length >= 3);
-// 首頁放三張：講解、發言、會場。其餘在講座活動頁。
-const recapPhotos = recap ? [recap.photos[1], recap.photos[4] ?? recap.photos[0], recap.photos[2]] : [];
+// 首頁放三張來賓背影為主的：會場、投影片、案例分享。其餘在講座活動頁。
+const recapPhotos = recap ? [recap.photos[0], recap.photos[3] ?? recap.photos[1], recap.photos[5] ?? recap.photos[2]] : [];
 const line = CONTACT.find((channel) => channel.ga === 'line');
 const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${SITE.name}｜${SITE.tagline}`, description: SITE.description };
 ---
@@ -48,21 +48,15 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
       <a class="btn btn-navy" href={u('/shop/')}>看產品</a>
     </div>
     <figure class="poster-photo">
-      <div class="poster-frame">
-        <Image src={heroPhoto} alt="三傑益康健康講座現場，講者站在投影幕旁，來賓坐滿長桌兩側" widths={[640, 960, 1280, 1800, 2400]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" fetchpriority="high" />
-        {next ? (
-          <a class="poster-next" href={u(`/events/#event-${next.id}`)}>
-            <small>下一場講座</small>
-            <span class="poster-next-date">{shortDate(next.date)}</span>
-            <b>{next.title}</b>
-            <small>週{next.weekday} {next.time}</small><small>{next.place}</small>
-          </a>
-        ) : (
-          <a class="poster-next" href={u('/events/')}><b>講座活動</b><small>場次與活動回顧</small></a>
-        )}
-      </div>
+      <div class="poster-frame"><Image src={heroPhoto} alt="三傑益康健康講座現場，講者拿麥克風站在投影幕旁，來賓背對鏡頭聽講" widths={[640, 960, 1280, 1800, 2400]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" fetchpriority="high" /></div>
       <figcaption>2026/12/5 健康講座，台北市中山區</figcaption>
     </figure>
+    {next && (
+      <a class="poster-next" href={u(`/events/#event-${next.id}`)}>
+        <span class="poster-next-date">{shortDate(next.date)}</span>
+        <span class="poster-next-body"><small>下一場講座</small><b><Phrases text={next.title} /></b><small>週{next.weekday} {next.time}</small><small>{next.place}</small></span>
+      </a>
+    )}
   </section>
 
   <section class="bundles" aria-labelledby="home-bundles-title"><div class="wrap">

@@ -34,4 +34,4 @@
 
 封面填 `coverImage`、`coverAlt`、`coverCredit`；先執行 `pnpm content:check` 及 `pnpm media:prepare`。渲染一律使用 `ContentImage.astro`，支援子路徑與響應式圖片。圖解 PNG 使用 `data-editorial-graphic` 區分，保持完整構圖；一般攝影縮圖可裁切，但不能改變文章原意。沒有合適圖片時可以使用純文字列表，不強迫每則內容都放裝飾圖片。
 
-首頁主圖用 `src/assets/published-site/home/poster.jpg`：從 12/5 活動照片 01 製作，右下角（寬 29.6%、高 58.8%）直接塗成品牌金，蓋住一位來賓與桌上商品，「下一場講座」的文字疊在這一塊。換主圖時，色塊範圍與 `home.css` 的 `.poster-next` 要一起調。
+首頁主圖用 `src/assets/published-site/home/poster.jpg`（12/5 活動照片）。選圖原則：講者正面、來賓背對鏡頭、畫面沒有商品，不用色塊遮人。首頁講座區的三張也以來賓背影為主；來賓正臉清楚的照片只放講座活動頁。
