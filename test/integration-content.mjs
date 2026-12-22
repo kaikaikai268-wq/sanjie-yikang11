@@ -71,8 +71,10 @@ try {
     assert.ok(detail.includes('data-shop-placement="shop-detail"') && /href="https:\/\/lodes\.com\.tw\/products\/[^"]*share=[^"]*"/.test(detail), '商品頁的購買按鈕直連商店結帳並保留分享碼');
     assert.ok(detail.includes(`media="(max-width: 767px)" srcset="${base}/media/shop/bundle-c1/`), '商品頁圖片在手機換成商店的手機版圖');
     assert.ok(!existsSync(path.join(dist, 'products/probiotic/index.html')), '示範商品不再產生可公開的詳情頁');
-    const retired = await readFile(path.join(dist, 'products/index.html'), 'utf8');
-    assert.ok(retired.includes('noindex') && retired.includes(`${base}/articles/`), '舊商品入口保留閱讀引導，不再展示示範商品');
+    for (const [route, target] of [['products', 'shop'], ['partners', 'about'], ['resources', 'events']]) {
+      const retired = await readFile(path.join(dist, route, 'index.html'), 'utf8');
+      assert.ok(retired.includes('noindex') && retired.includes(`url=${base}/${target}/"`), `舊網址 /${route}/ 轉到 /${target}/，並保留子路徑`);
+    }
     assert.match(html, /data-reading-article/);
     assert.match(html, /srcset="[^"]*media\/content/);
     assert.ok(html.includes(`href="${base}/articles/${publishedSlugs[1]}/"`), 'Markdown 站內連結支援 base');
