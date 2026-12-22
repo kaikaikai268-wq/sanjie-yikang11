@@ -9,10 +9,10 @@ const { heading: Heading = 'h2', id, wide = false } = Astro.props;
 </Heading>
 <style>
   .lockup { margin: 0; color: var(--on-brand); display: grid; gap: 0.35rem; line-height: 1.2; }
-  .lockup-line { display: flex; align-items: baseline; gap: 1.25rem; }
+  .lockup-line { display: flex; align-items: baseline; gap: 1.25rem; white-space: nowrap; }
   .lockup-zh { font-size: clamp(var(--text-2xl), 5vw, 4.5rem); letter-spacing: 0.08em; }
   .lockup-en { font-size: clamp(var(--text-base), 2.2vw, 2rem); font-weight: 600; letter-spacing: 0.02em; }
-  .lockup-en b { color: var(--gold-bright); font-size: 1.6em; font-weight: 700; margin-right: 0.02em; }
+  .lockup-en b { color: var(--gold-bright); font-size: clamp(var(--text-xl), 3.6vw, 3.25rem); line-height: 1; font-weight: 700; margin-right: 0.02em; }
   .lockup-wide { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
   .lockup-wide .lockup-line { flex-direction: column; align-items: flex-start; gap: 0.25rem; padding-block: 0.5rem; }
   .lockup-wide .lockup-line + .lockup-line { border-left: 1px solid oklch(1 0 0 / 0.28); padding-left: clamp(1.25rem, 3vw, 3rem); }

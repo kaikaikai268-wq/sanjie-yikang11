@@ -1,5 +1,5 @@
 /* Reading and archive typography. Layout follows the content, without card shells. */
-.content-wrap { max-width: 70rem; overflow-wrap: anywhere; }
+.content-wrap { overflow-wrap: anywhere; }
 .content-intro { max-width: 48rem; margin-bottom: 2.5rem; }
 .content-intro h1, .article-header h1 { font-size: clamp(var(--text-xl), 4.5vw, var(--text-2xl)); }
 .content-intro > p, .article-deck { color: var(--text-secondary); }
@@ -37,7 +37,7 @@
 .content-empty p { font-size: var(--text-sm); color: var(--text-secondary); }
 .content-pagination { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; font-size: var(--text-xs); }
 .content-pagination a { display: inline-flex; align-items: center; min-height: 2.75rem; }
-.article-shell { max-width: 74rem; overflow-wrap: anywhere; }
+.article-shell { overflow-wrap: anywhere; }
 .article-header { max-width: 52rem; margin: 0 0 2.5rem; }
 .article-header h1 { line-height: 1.35; }
 .article-header .content-meta { margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid var(--line); }

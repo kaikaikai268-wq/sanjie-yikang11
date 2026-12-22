@@ -1,5 +1,6 @@
 ---
 // 單一組合或單品的銷售頁：內容照樂地滋商店頁（`pnpm shop:import`），購買按鈕導向商店結帳。
+import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import ShopBlocks from '../../components/ShopBlocks.astro';
 import { u } from '../../lib/url';
@@ -61,7 +62,7 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
           </a></li>
         ))}
       </ul>
-      <p><a href={u('/shop/')}>看全部組合與單品</a></p>
+      <p><a class="arrow-link" href={u('/shop/')}>看全部組合與單品<Icon name="arrow" /></a></p>
     </div></section>
   )}
 

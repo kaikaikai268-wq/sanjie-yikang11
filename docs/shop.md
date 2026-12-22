@@ -44,7 +44,7 @@
 
 點擊時送 GA4 事件 `shop_click`，參數有：
 - `product_id`
-- `placement`：`header`（頁首「線上購物」）、`home`（首頁專區按鈕）、`home-bundle`（首頁組合卡）、`shop-hero`、`shop-bundle`、`shop-single`、`shop-detail`（商品頁上方）、`shop-detail-bottom`（商品頁下方）、`shop-detail-more`（沒有匯入內容時的商店連結）、`footer`、`article-products`、`product-detail`
+- `placement`：`header`（頁首「線上購物」）、`home`（首頁專區按鈕）、`home-bundle`（首頁組合卡）、`shop-hero`、`shop-bundle`、`shop-single`、`shop-detail`（商品頁上方）、`shop-detail-bottom`（商品頁下方）、`shop-detail-bar`（手機版商品頁底部固定購買列）、`shop-detail-more`（沒有匯入內容時的商店連結）、`footer`、`article-products`、`product-detail`
 - `link_domain`
 - `link_url`（2026-12-03 起）
 - `article_slug`
