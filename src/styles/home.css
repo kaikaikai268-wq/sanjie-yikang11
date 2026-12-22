@@ -12,13 +12,14 @@
 .poster-copy { grid-area: 2 / 1; align-self: end; max-width: 27rem; margin-left: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); padding: 2rem 0 0; }
 .poster-copy p { font-size: var(--text-sm); line-height: 1.85; margin-bottom: 1.25rem; }
 .poster-photo { grid-area: 1 / 2 / span 2; margin: 0; display: flex; flex-direction: column; }
-.poster-photo img { flex: 1; width: 100%; min-height: clamp(30rem, 47vw, 46rem); height: 0; object-fit: cover; object-position: 92% center; border-bottom-left-radius: var(--hook); }
+.poster-frame { position: relative; flex: 1; min-height: clamp(30rem, 47vw, 46rem); }
+.poster-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: right bottom; border-bottom-left-radius: var(--hook); }
 .poster-photo figcaption { padding: 0.75rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 0 0; text-align: right; font-size: var(--text-xs); line-height: 1.5; color: var(--text-secondary); }
-.poster-next { grid-area: 2 / 2; align-self: end; justify-self: end; z-index: 1; margin-bottom: 5rem; display: flex; align-items: center; gap: 1.75rem; padding: 1.5rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 1.5rem 2.5rem; background: var(--gold-bright); color: var(--navy-deep); text-decoration: none; border-bottom-left-radius: 3.5rem; }
+/* 尺寸對應 poster.jpg 裡畫好的金色區（右下 29.6% × 58.8%），改圖要一起改。 */
+.poster-next { position: absolute; right: 0; bottom: 0; height: 60%; min-width: 17.5rem; aspect-ratio: 0.77; display: flex; flex-direction: column; justify-content: center; gap: 0.35rem; padding: 1.5rem 1.25rem 1.5rem 2rem; background: var(--gold-bright); color: var(--navy-deep); text-decoration: none; line-height: 1.5; }
 .poster-next:hover { color: var(--navy-deep); }
 .poster-next:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
-.poster-next-date { font-family: var(--font-serif); font-size: clamp(var(--text-2xl), 5vw, 5rem); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
-.poster-next-body { display: grid; line-height: 1.5; }
+.poster-next-date { margin-bottom: 0.6rem; font-family: var(--font-serif); font-size: clamp(var(--text-3xl), 6.2vw, 6.5rem); font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
 .poster-next b { font-family: var(--font-serif); font-size: var(--text-lg); }
 .poster-next small { font-size: var(--text-xs); }
 
@@ -102,10 +103,11 @@
   .poster-zh { font-size: clamp(4rem, 24vw, 11rem); overflow: clip; overflow-clip-margin: 0.05em; }
   .poster-word { min-width: 0; }
   .poster-photo { margin-top: 1.75rem; }
-  .poster-photo img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .poster-frame { min-height: 0; background: var(--gold-bright); }
+  .poster-photo img { position: static; display: block; height: auto; aspect-ratio: 4 / 3; background: var(--bg-page); }
   .poster-photo figcaption { padding-right: 1.25rem; }
   .poster-copy { align-self: stretch; max-width: none; margin: 0; padding: 1.5rem 1.25rem 2rem; order: 3; }
-  .poster-next { order: 4; align-self: stretch; margin: 0; padding: 1.75rem 1.25rem 2rem 2rem; gap: 0.75rem; flex-direction: column; align-items: flex-start; }
+  .poster-next { position: static; height: auto; min-width: 0; aspect-ratio: auto; padding: 1.75rem 1.25rem 2rem 2rem; }
   .poster-next-date { font-size: clamp(5rem, 24vw, 9rem); }
   .bundles .wrap, .singles .wrap, .reading .wrap, .reading ul, .line-cta .wrap, .talk header { grid-template-columns: minmax(0, 1fr); }
   .bundles .arrow-link, .reading .arrow-link, .partners { grid-column: 1; }
