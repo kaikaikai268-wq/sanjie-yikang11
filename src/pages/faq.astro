@@ -3,10 +3,14 @@
 // 沒有業主確認的規定（退換貨天數、講座費用、受理講座邀請）不寫。
 import Base from '../layouts/Base.astro';
 import { u } from '../lib/url';
+import { getPublishedArticles, articleSlug } from '../lib/content';
 import { CONTACT } from '../data/site';
 import { SHOP_SELLER } from '../data/shop';
 
 interface Faq { q: string; a: string; link?: { href: string; label: string; external?: boolean } }
+// 文章有公開才放連結，撤下或排程中的文章不會留下死連結。
+const consultSlug = 'supplements-medicine-consultation-list';
+const hasConsult = (await getPublishedArticles()).some((article) => articleSlug(article) === consultSlug);
 const contactText = CONTACT.map((channel) => (channel.ga === 'line' ? channel.label : `${channel.label} ${channel.value}`)).join('、');
 const groups: { title: string; items: Faq[] }[] = [
   {
@@ -23,7 +27,7 @@ const groups: { title: string; items: Faq[] }[] = [
     items: [
       { q: '本站的商品是哪些品牌？', a: '陽明生醫和樂地滋。三傑益康和這兩家公司有商業合作。', link: { href: u('/disclosure/'), label: '合作關係與購物說明' } },
       { q: '成分和用法看哪裡？', a: '商品頁有品項和份量，成分與用法以包裝標示為準。' },
-      { q: '正在吃藥，可以一起吃保健食品嗎？', a: '保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳時，使用前先問醫師或藥師。', link: { href: u('/articles/supplements-medicine-consultation-list/'), label: '諮詢前可以準備的清單' } },
+      { q: '正在吃藥，可以一起吃保健食品嗎？', a: '保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳時，使用前先問醫師或藥師。', link: hasConsult ? { href: u(`/articles/${consultSlug}/`), label: '諮詢前可以準備的清單' } : undefined },
     ],
   },
   {
