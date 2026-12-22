@@ -29,7 +29,7 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   };
 });
 ---
-<Base title="講座活動" description="三傑益康的健康講座：場次、時間、地點與報名方式。" jsonLd={eventSchema}>
+<Base title="講座活動" description="三傑益康的健康講座：場次、時間與地點。" jsonLd={eventSchema}>
   <section class="events-top"><div class="wrap">
     <header>
       <h1 class="events-title">講座<br />活動</h1>
@@ -55,7 +55,7 @@ const eventSchema = [...upcoming, ...past].map((event) => {
 
   {(line || facebook) && (
     <section class="section"><div class="wrap events-follow">
-      <div><h2>講座消息</h2><p>新場次的講題、時間與報名方式會在官方 LINE 與 Facebook 公布。</p></div>
+      <div><h2>講座消息</h2><p>新場次的消息會在官方 LINE 與 Facebook 公布。</p></div>
       <p class="events-follow-actions">
         {line && <a class="btn btn-primary" href={line.href} data-ga-contact={line.ga} target="_blank" rel="noopener noreferrer"><Icon name="line" />加入官方 LINE ↗</a>}
         {facebook && <a class="btn btn-outline" href={facebook.href} data-ga-contact={facebook.ga} target="_blank" rel="noopener noreferrer"><Icon name="facebook" />追蹤 Facebook ↗</a>}

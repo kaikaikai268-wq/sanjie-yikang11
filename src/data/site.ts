@@ -88,7 +88,7 @@ export const EVENTS: HealthEvent[] = [
     date: '2026-12-29', weekday: '二', time: '上午 10:00', start: '10:00',
     title: '景慶里健康講座',
     place: '台北市文山區木柵景慶里',
-    summary: '與木柵景慶里合辦的里民健康講座，講題與報名方式將在官方 LINE 與 Facebook 公布。',
-    signup: '報名方式公布後會發在官方 LINE。',
+    summary: '與木柵景慶里合辦的里民健康講座。',
+    signup: '本場不公開報名。',
   },
 ];
