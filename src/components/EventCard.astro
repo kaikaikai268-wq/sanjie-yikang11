@@ -36,8 +36,8 @@ const [year] = event.date.split('-');
 <style>
   .event-card { overflow-wrap: anywhere; scroll-margin-top: 2rem; }
   .event-card + .event-card { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid currentColor; }
-  .event-date { margin: 0 0 1.5rem; font-size: var(--text-sm); font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
-  .event-day { font-family: var(--font-serif); font-size: clamp(6rem, 15vw, 15rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
+  .event-date { margin: 0 0 1rem; font-size: var(--text-sm); font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
+  .event-day { font-family: var(--font-serif); font-size: clamp(6rem, 15vw, 15rem); font-weight: 700; line-height: 0.85; padding-bottom: 0.16em; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
   .event-status { display: none; }
   .event-title { font-size: clamp(var(--text-lg), 3.4vw, var(--text-2xl)); margin-bottom: 0.75rem; color: inherit; }
   .event-summary { font-size: var(--text-sm); line-height: 1.8; max-width: 36rem; }
@@ -45,7 +45,7 @@ const [year] = event.date.split('-');
   .event-facts div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; }
   .event-facts dt { font-weight: 700; }
   .event-facts dd { margin: 0; }
-  .event-program { margin: 0; list-style: disc; padding-left: 1.25rem; font-size: var(--text-sm); line-height: 1.75; }
+  .event-program { word-break: keep-all; margin: 0; list-style: disc; padding-left: 1.25rem; font-size: var(--text-sm); line-height: 1.75; }
   .event-signup { font-size: var(--text-sm); margin: 0; }
   .event-media:empty { display: none; }
 

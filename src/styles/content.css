@@ -1,7 +1,9 @@
 /* Reading and archive typography. Layout follows the content, without card shells. */
 .content-wrap { overflow-wrap: anywhere; }
 .content-intro { max-width: 48rem; margin-bottom: 2.5rem; }
-.content-intro h1, .article-header h1 { font-size: clamp(var(--text-xl), 4.5vw, var(--text-2xl)); }
+.article-header h1 { font-size: clamp(var(--text-xl), 5vw, 4.25rem); }
+.content-intro h1 { font-size: clamp(var(--text-2xl), 7vw, 6rem); line-height: 1.1; }
+.article-cover img, .content-article-list .content-card:first-child .content-card-image img { border-bottom-left-radius: calc(var(--hook) * 0.7); }
 .content-intro > p, .article-deck { color: var(--text-secondary); }
 .content-intro .eyebrow { display: none; }
 .content-breadcrumb { font-size: var(--text-xs); margin-bottom: 1.6rem; color: var(--text-secondary); }

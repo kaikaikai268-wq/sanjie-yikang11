@@ -157,25 +157,8 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 .more { text-align: center; margin-top: 2rem; }
 
 /* ── Hero ── */
-.hero { background: var(--bg-sage); padding: clamp(2.5rem, 6vw, 5rem) 0; }
-.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 3rem; align-items: center; }
-.hero h1 { margin-bottom: 1rem; }
-.hero-name { display: block; font-size: var(--text-sm); color: var(--text-secondary); letter-spacing: 0.1em; }
-.hero-headline { display: block; font-size: clamp(var(--text-2xl), 6vw, var(--text-3xl)); }
-.hero-headline span { display: block; }
 .motto-lines { font-family: var(--font-serif); color: var(--gold); font-size: var(--text-lg); }
 .motto-lines span { display: block; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.5rem 0; }
-.hero-brands { font-size: var(--text-xs); color: var(--text-secondary); }
-.hero-visual { text-align: center; }
-.hero-visual-title { font-family: var(--font-serif); font-size: var(--text-lg); color: var(--brand-strong); }
-.hero-tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.75rem; align-items: end; }
-.hero-tile { background: var(--on-brand); border-radius: 999px 999px var(--radius) var(--radius); overflow: hidden; text-decoration: none; box-shadow: 0 8px 24px var(--shadow); }
-.hero-tile:nth-child(2) { transform: translateY(1.5rem); }
-.hero-tile img { aspect-ratio: 1; object-fit: cover; width: 100%; }
-.hero-tile span { display: block; padding: 0.4rem; font-size: var(--text-xs); color: var(--brand); }
-.hero-slogan { margin-top: 2.5rem; font-family: var(--font-serif); color: var(--gold); font-size: var(--text-sm); font-style: italic; }
-@media (max-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1fr); } }
 
 /* ── 步驟 ── */
 .steps-inline { list-style: none; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem 2rem; counter-reset: s; }

@@ -25,7 +25,7 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
   <section class="section shop-detail-top"><div class="wrap">
     <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>產品</a> / {item.name}</nav>
     <div class="shop-detail-head">
-      {page?.cover && <img class="shop-detail-cover" src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="eager" decoding="async" />}
+      {page?.cover && <img class:list={['shop-detail-cover', `shop-detail-cover-${kind}`]} src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="eager" decoding="async" />}
       <div class="shop-detail-copy">
         <p class="tag">{label}{item.brand ? `・${item.brand}` : ''}</p>
         <h1>{item.name}</h1>
@@ -75,9 +75,10 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
     .buy-bar span { min-width: 0; font-size: var(--text-xs); font-weight: 700; line-height: 1.35; color: var(--navy); }
     .buy-bar .btn { flex: none; }
   }
+  .shop-detail-cover-bundle { border-bottom-left-radius: calc(var(--hook) * 0.5); }
   .shop-detail-top { padding-bottom: clamp(2rem, 4vw, 3.5rem); }
   .shop-detail-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
-  .shop-detail-cover { width: 100%; height: auto; display: block; border-bottom-left-radius: calc(var(--hook) * 0.6); background: var(--bg-sage); }
+  .shop-detail-cover { width: 100%; height: auto; display: block; background: var(--bg-sage); }
   .shop-detail-copy h1 { font-size: clamp(var(--text-xl), 4vw, var(--text-2xl)); line-height: 1.35; margin-bottom: 1rem; overflow-wrap: anywhere; }
   .shop-detail-contents { padding-left: 1.2rem; font-size: var(--text-sm); line-height: 1.8; }
   .shop-detail-gift { font-size: var(--text-sm); color: var(--gold); font-weight: 700; }

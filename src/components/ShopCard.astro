@@ -1,5 +1,6 @@
 ---
 // 組合或單品的卡片：主圖連到站內商品頁，另有直連商店結帳的按鈕。選購頁與首頁共用。
+import Phrases from './Phrases.astro';
 import { u } from '../lib/url';
 import { SHOP_URL } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
@@ -10,12 +11,12 @@ const { entry, placement } = Astro.props;
 const { item, page } = entry;
 const href = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
 ---
-<li class="shop-card">
+<li class:list={['shop-card', `shop-card-${entry.kind}`]}>
   <a class="shop-card-link" href={u(`/shop/${item.id}/`)}>
     {page?.cover
       ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="lazy" decoding="async" />
       : <span class="shop-card-placeholder" aria-hidden="true">{item.name}</span>}
-    <span class="shop-card-name">{item.name}</span>
+    <span class="shop-card-name"><Phrases text={item.name} /></span>
   </a>
   <p class="shop-card-meta">{[item.brand, ...item.contents].filter(Boolean).join('・')}</p>
   {item.gift && <p class="shop-card-gift">贈品：{item.gift}</p>}
@@ -27,11 +28,13 @@ const href = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
 <style>
   .shop-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
   .shop-card-link { display: block; width: 100%; color: inherit; text-decoration: none; }
-  .shop-card-link img { transition: opacity 0.2s; border-bottom-left-radius: calc(var(--hook) * 0.35); }
+  .shop-card-link img { transition: opacity 0.2s; }
+  /* 弧線只用在組合圖；單品圖左下角印有規格文字，不可裁切。 */
+  .shop-card-bundle .shop-card-link img { border-bottom-left-radius: calc(var(--hook) * 0.35); }
   .shop-card-link:hover img { opacity: 0.92; }
   .shop-card-link img, .shop-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
   .shop-card-placeholder { display: grid; place-items: center; padding: 1.5rem; font-family: var(--font-serif); font-size: var(--text-base); color: var(--brand-strong); text-align: center; }
-  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); text-wrap: wrap; }
+  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
   .shop-card-link:hover .shop-card-name { color: var(--brand); text-decoration: underline; }
   .shop-card-meta { font-size: var(--text-xs); color: var(--text-secondary); margin: 0.25rem 0 0; }
   .shop-card-gift { font-size: var(--text-xs); color: var(--gold); margin: 0.25rem 0 0; }

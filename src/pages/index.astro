@@ -38,22 +38,22 @@ const line = CONTACT.find((channel) => channel.ga === 'line');
 const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${SITE.name}｜${SITE.tagline}`, description: SITE.description };
 ---
 <Base description={SITE.description} jsonLd={schema}>
-  <section class="hero" aria-labelledby="home-title">
-    <h1 id="home-title" class="hero-words">
-      {BRAND_VALUES.map((value) => <span class="hero-word"><span class="hero-zh">{value.zh}</span> <span class="hero-en" lang="en"><b>{value.en.slice(0, 1)}</b>{value.en.slice(1)}</span></span>)}
+  <section class="poster" aria-labelledby="home-title">
+    <h1 id="home-title" class="poster-words">
+      {BRAND_VALUES.map((value) => <span class="poster-word"><span class="poster-zh">{value.zh}</span> <span class="poster-en" lang="en"><b>{value.en.slice(0, 1)}</b>{value.en.slice(1)}</span></span>)}
     </h1>
-    <div class="hero-copy">
+    <div class="poster-copy">
       <p>三傑益康介紹與陽明生醫、樂地滋合作的保健商品，並在社區舉辦健康講座。</p>
       <a class="btn btn-navy" href={u('/shop/')}>看產品</a>
     </div>
-    <figure class="hero-photo">
+    <figure class="poster-photo">
       <Image src={heroPhoto} alt="三傑益康健康講座現場，講者站在投影幕旁，來賓坐滿長桌兩側" widths={[640, 960, 1280, 1800, 2400]} sizes="(max-width: 900px) 100vw, 56vw" loading="eager" fetchpriority="high" />
-      <figcaption>2026/12/5 健康講座<br />台北市中山區</figcaption>
+      <figcaption>2026/12/5 健康講座，台北市中山區</figcaption>
     </figure>
     {next && (
-      <a class="hero-next" href={u(`/events/#event-${next.id}`)}>
-        <span class="hero-next-date">{shortDate(next.date)}</span>
-        <span class="hero-next-body"><small>下一場講座・週{next.weekday} {next.time}</small><b>{next.title}</b><small>{next.place}</small></span>
+      <a class="poster-next" href={u(`/events/#event-${next.id}`)}>
+        <span class="poster-next-date">{shortDate(next.date)}</span>
+        <span class="poster-next-body"><small>下一場講座・週{next.weekday} {next.time}</small><b>{next.title}</b><small>{next.place}</small></span>
       </a>
     )}
   </section>
@@ -67,7 +67,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
   {singles.length > 0 && (
     <section class="singles" aria-labelledby="home-singles-title"><div class="wrap">
       <h2 id="home-singles-title" class="v-title">單品</h2>
-      <ul>
+      <ul class="singles-list">
         {singles.map(({ item, page }) => (
           <li><a href={u(`/shop/${item.id}/`)}>
             {page?.cover ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt="" loading="lazy" decoding="async" /> : <span class="singles-blank" aria-hidden="true"></span>}
@@ -124,7 +124,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
   )}
 
   <section class="line-cta" aria-labelledby="home-cta-title"><div class="wrap">
-    <h2 id="home-cta-title">加入三傑益康官方 LINE</h2>
+    <h2 id="home-cta-title"><span class="phrase">加入三傑益康</span><span class="phrase">官方 LINE</span></h2>
     <div>
       <p>講座、新文章與商品優惠的消息會在官方 LINE 公布。</p>
       <p class="line-cta-actions">
