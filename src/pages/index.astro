@@ -1,24 +1,27 @@
 ---
-// 品牌首頁：全幅主視覺 → 信任列（承諾＋合作夥伴）→ 組合與單品 → 品牌故事 → 3J 理念 → 講座活動 → 健康知識 → 官方 LINE 與購買入口。
-// 架構參考保健品牌官網：主視覺、商品、品牌故事與理念、品質承諾、活動、知識、會員／購買入口。
+// 品牌首頁：主視覺（3J 理念＋真實講座照片）→ 下一場講座 → 組合與單品 → 講座現場 → 3J 與品牌故事 → 健康知識 → 官方 LINE。
+// 照片只用真實活動相片，見 src/data/event-photos.ts。
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import ContentImage from '../components/content/ContentImage.astro';
 import ShopCard from '../components/ShopCard.astro';
-import EventCard from '../components/EventCard.astro';
+import EventGallery from '../components/EventGallery.astro';
+import ValueLockup from '../components/ValueLockup.astro';
+import Phrases from '../components/Phrases.astro';
 import Icon from '../components/Icon.astro';
-import { splitEvents } from '../lib/events';
+import { splitEvents, shortDate } from '../lib/events';
+import { eventPhotos } from '../data/event-photos';
 import { getPublishedArticles, articleSlug, type ArticleEntry } from '../lib/content';
 import { selectHomeContent } from '../lib/home-content.mjs';
 import { u } from '../lib/url';
 import { SHOP_URL } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
-import { SITE, BRAND_VALUES, BRAND_STORY, PARTNERS, CONTACT } from '../data/site';
+import { SITE, BRAND_STORY, PARTNERS, CONTACT } from '../data/site';
 import { SHOP_SELLER } from '../data/shop';
 import { SHOP_ENTRIES } from '../lib/shop-pages';
-import { BRAND_PHOTOS } from '../lib/brand-photos';
 import ymbiomedLogo from '../assets/published-site/partner-ymbiomed.jpg';
 import lodesLogo from '../assets/published-site/partner-lodes.jpg';
+import heroPhoto from '../assets/published-site/events/2026-12-05/01.jpg';
 import '../styles/home.css';
 
 const logos = { ymbiomed: ymbiomedLogo, lodes: lodesLogo };
@@ -27,50 +30,47 @@ const singles = SHOP_ENTRIES.filter((entry) => entry.kind === 'single');
 const { latest } = selectHomeContent(await getPublishedArticles(), { featuredLimit: 0, latestLimit: 3 });
 const articles = latest as ArticleEntry[];
 const zoneHref = shoppingLink(SHOP_URL, 'home');
-const english = BRAND_VALUES.map((value) => value.en).join(' · ');
-const { upcoming: upcomingEvents } = splitEvents();
+const { upcoming, past } = splitEvents();
+const next = upcoming[0];
+const recap = past.map((event) => ({ event, photos: eventPhotos(event.id) })).find(({ photos }) => photos.length >= 3);
+// 首頁放三張：講解、發言、會場。其餘在講座活動頁。
+const recapPhotos = recap ? [recap.photos[1], recap.photos[4] ?? recap.photos[0], recap.photos[2]] : [];
 const line = CONTACT.find((channel) => channel.ga === 'line');
-const promises = [
-  { icon: 'shield', title: '成分與規格', text: '商品頁附原廠成分與營養標示' },
-  { icon: 'book', title: '參考資料', text: '健康文章列出參考出處' },
-  { icon: 'users', title: '健康講座', text: '在社區舉辦，現場開放提問' },
-  { icon: 'truck', title: '付款與出貨', text: `由${SHOP_SELLER.name} 官方商店處理` },
-] as const;
 const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${SITE.name}｜${SITE.tagline}`, description: SITE.description };
 ---
 <Base description={SITE.description} jsonLd={schema}>
   <section class="home-hero" aria-labelledby="home-title">
-    <Image class="home-hero-photo" src={BRAND_PHOTOS.hero} alt="" widths={[768, 1280, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <div class="wrap home-hero-inner">
-      <div class="home-hero-copy">
-        <p class="home-eyebrow">三傑益康 3J</p>
-        <h1 id="home-title">{BRAND_VALUES.map((value, index) => <span>{index > 0 && '・'}{value.zh}</span>)}</h1>
-        <p class="home-en">{english}</p>
-        <p class="home-lead">三傑益康介紹與陽明生醫、樂地滋合作的保健商品，並在社區舉辦健康講座。</p>
-        <p class="home-actions">
-          <a class="btn btn-gold" href={u('/shop/')}>看產品</a>
-          <a class="btn btn-on-navy" href={u('/about/')}>認識三傑益康</a>
-        </p>
-      </div>
+    <div class="home-hero-copy">
+      <ValueLockup heading="h1" id="home-title" />
+      <p class="home-lead">三傑益康介紹與陽明生醫、樂地滋合作的保健商品，並在社區舉辦健康講座。</p>
+      <p class="home-actions">
+        <a class="btn btn-gold" href={u('/shop/')}>看產品</a>
+        <a class="btn btn-on-navy" href={u('/events/')}>看講座活動</a>
+      </p>
     </div>
+    <figure class="home-hero-photo">
+      <Image src={heroPhoto} alt="三傑益康健康講座現場，來賓坐在長桌兩側聽講" widths={[640, 960, 1280, 1800, 2400]} sizes="(max-width: 900px) 100vw, 58vw" loading="eager" fetchpriority="high" />
+      <figcaption>2026/12/5 健康講座，台北市中山區</figcaption>
+    </figure>
   </section>
 
-  <section class="home-trust" aria-label="三傑益康的承諾與合作夥伴"><div class="wrap home-trust-inner">
-    <ul class="home-promises">
-      {promises.map((item) => <li><Icon name={item.icon} /><div><strong>{item.title}</strong><span>{item.text}</span></div></li>)}
-    </ul>
-    <div class="home-partners">
-      <p>合作夥伴</p>
-      <ul>{PARTNERS.map((partner) => <li><a href={partner.href} target="_blank" rel="noopener noreferrer"><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></a></li>)}</ul>
-    </div>
-  </div></section>
+  {next && (
+    <aside class="home-next" aria-label="下一場講座"><div class="wrap">
+      <a href={u(`/events/#event-${next.id}`)}>
+        <span class="home-next-label">下一場講座</span>
+        <span class="home-next-date">{shortDate(next.date)}<small>週{next.weekday} {next.time}</small></span>
+        <span class="home-next-title">{next.title}<small>{next.place}</small></span>
+        <Icon name="arrow" />
+      </a>
+    </div></aside>
+  )}
 
   <section class="section home-products" aria-labelledby="home-bundles-title"><div class="wrap">
-    <header class="home-heading home-heading-row">
-      <div><p class="eyebrow">產品</p><h2 id="home-bundles-title">組合推薦</h2></div>
-      <a href={u('/shop/')}>看全部組合與單品<Icon name="arrow" /></a>
+    <header class="block-head">
+      <h2 id="home-bundles-title" class="block-title">組合</h2>
+      <a class="arrow-link" href={u('/shop/')}>看全部組合與單品<Icon name="arrow" /></a>
     </header>
-    <ul class="home-shop-grid">{bundles.map((entry) => <ShopCard entry={entry} placement="home-bundle" />)}</ul>
+    <ul class="shop-grid shop-grid-bundle">{bundles.map((entry) => <ShopCard entry={entry} placement="home-bundle" />)}</ul>
     {singles.length > 0 && (
       <section class="home-singles" aria-labelledby="home-singles-title">
         <h3 id="home-singles-title">單品</h3>
@@ -84,63 +84,49 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
         </ul>
       </section>
     )}
-  </div></section>
-
-  <section class="home-story" aria-labelledby="home-story-title"><div class="wrap home-story-inner">
-    <figure class="home-story-photo"><Image src={BRAND_PHOTOS.story} alt="" widths={[640, 960, 1280]} sizes="(max-width: 900px) 100vw, 55vw" loading="lazy" /></figure>
-    <div class="home-story-copy">
-      <p class="eyebrow">品牌故事</p>
-      <h2 id="home-story-title">一群做公益的年輕人</h2>
-      <p>{BRAND_STORY[0]}</p>
-      <p>{BRAND_STORY[1]}</p>
-      <a class="btn btn-outline" href={u('/about/')}>品牌理念與團隊</a>
+    <div class="home-partners">
+      <ul>{PARTNERS.map((partner) => <li><a href={partner.href} target="_blank" rel="noopener noreferrer"><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></a></li>)}</ul>
+      <p>商品品牌是陽明生醫與樂地滋。付款、出貨與售後由{SHOP_SELLER.name} 官方商店處理。</p>
     </div>
   </div></section>
 
-  <section class="section section-sage home-values" aria-labelledby="home-values-title"><div class="wrap">
-    <header class="home-heading home-heading-center"><p class="eyebrow">品牌理念</p><h2 id="home-values-title">3J</h2></header>
-    <ol class="home-value-list">
-      {BRAND_VALUES.map((value) => (
-        <li class="home-value">
-          <figure><Image src={BRAND_PHOTOS[value.photo]} alt="" widths={[480, 720]} sizes="(max-width: 900px) 100vw, 33vw" loading="lazy" /></figure>
-          <div class="home-value-body">
-            <span class="home-value-icon"><Icon name={value.icon} /></span>
-            <h3>{value.zh}<span>{value.en}</span></h3>
-          </div>
-        </li>
-      ))}
-    </ol>
-  </div></section>
-
-  {upcomingEvents.length > 0 && (
-    <section class="home-events" aria-labelledby="home-events-title">
-      <div class="home-events-banner">
-        <Image class="home-events-photo" src={BRAND_PHOTOS.events} alt="" widths={[768, 1280, 1600]} sizes="100vw" loading="lazy" />
-        <div class="wrap home-events-banner-copy">
-          <p class="home-eyebrow">講座活動</p>
-          <h2 id="home-events-title">健康講座</h2>
-          <p>與社區、里辦公室合辦，主題是營養與日常保養，講座最後開放提問。</p>
+  {recap && (
+    <section class="section section-sage home-talk" aria-labelledby="home-talk-title"><div class="wrap">
+      <header class="block-head">
+        <h2 id="home-talk-title" class="block-title">講座現場</h2>
+        <a class="arrow-link" href={u(`/events/#event-${recap.event.id}`)}>看全部相片<Icon name="arrow" /></a>
+      </header>
+      <EventGallery photos={recapPhotos} label={`${recap.event.title} 活動相片`} />
+      <div class="home-talk-copy">
+        <h3>{recap.event.title}</h3>
+        <div>
+          <p>{recap.event.date.replaceAll('-', '/')}（週{recap.event.weekday}）・{recap.event.place}</p>
+          {recap.event.program && <ul>{recap.event.program.map((item) => <li>{item}</li>)}</ul>}
         </div>
       </div>
-      <div class="wrap home-events-list">
-        <ul>{upcomingEvents.slice(0, 2).map((event) => <EventCard event={event} />)}</ul>
-        <a class="home-more" href={u('/events/')}>看全部講座<Icon name="arrow" /></a>
-      </div>
-    </section>
+    </div></section>
   )}
+
+  <section class="section home-story" aria-labelledby="home-values-title"><div class="wrap">
+    <h2 id="home-values-title" class="block-title">品牌理念 3J</h2>
+    <div class="home-story-copy">
+      {BRAND_STORY.map((paragraph) => <p>{paragraph}</p>)}
+      <a class="arrow-link" href={u('/about/')}>品牌理念與團隊<Icon name="arrow" /></a>
+    </div>
+  </div></section>
 
   {articles.length > 0 && (
     <section class="section home-knowledge" aria-labelledby="home-knowledge-title"><div class="wrap">
-      <header class="home-heading home-heading-row">
-        <div><p class="eyebrow">健康知識</p><h2 id="home-knowledge-title">最新文章</h2></div>
-        <a href={u('/articles/')}>看全部文章<Icon name="arrow" /></a>
+      <header class="block-head">
+        <h2 id="home-knowledge-title" class="block-title">健康知識</h2>
+        <a class="arrow-link" href={u('/articles/')}>看全部文章<Icon name="arrow" /></a>
       </header>
       <ul class="home-articles">
         {articles.map((article) => (
           <li>
             {article.data.coverImage && <a class="home-article-image" href={u(`/articles/${articleSlug(article)}/`)} tabindex="-1" aria-hidden="true"><ContentImage src={article.data.coverImage} alt="" sizes="(max-width: 760px) 100vw, 380px" /></a>}
             <p class="home-article-kicker">{article.data.category}</p>
-            <h3><a href={u(`/articles/${articleSlug(article)}/`)}>{article.data.title}</a></h3>
+            <h3><a href={u(`/articles/${articleSlug(article)}/`)}><Phrases text={article.data.title} /></a></h3>
             <p>{article.data.description}</p>
           </li>
         ))}
@@ -149,7 +135,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
   )}
 
   <section class="home-cta" aria-labelledby="home-cta-title">
-    <Image class="home-cta-photo" src={BRAND_PHOTOS.leaves} alt="" widths={[768, 1280, 1600]} sizes="100vw" loading="lazy" />
     <div class="wrap home-cta-inner">
       <div>
         <h2 id="home-cta-title">加入三傑益康官方 LINE</h2>

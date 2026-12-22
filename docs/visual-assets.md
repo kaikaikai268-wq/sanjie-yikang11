@@ -22,6 +22,12 @@
 
 舊 `src/assets/site/`、`src/assets/products/` 素材保留於本機來源供追溯，不再由 `images.ts` 匯入或產生公開頁面。正式核准素材改放 `src/assets/published-site/`、`src/assets/published-products/`。不要將舊示範圖片重新接回公開建置。
 
+## 講座照片
+
+首頁主視覺、品牌理念頁與講座活動頁都用真實講座照片（`src/assets/published-site/events/<活動 id>/`，說明文字在 `src/data/event-photos.ts`）。照片只做裁切、亮度與色偏調整，不修改畫面內容；存檔前移除 EXIF。挑來賓背影或側面為主的構圖，圖說只寫日期、活動與地點，不寫人名。第一張會放大當主圖。
+
+`src/assets/published-site/photos/` 是生成的情境照，已從版面撤下，不要再用來代表團隊或活動。
+
 ## 上稿流程
 
 分享圖是 1200×1200 正方形（LINE 預覽用正方形；Facebook 從中間裁 1.91:1，所以標誌、品牌名與 3J 放在中段）。在有中文字型的 Windows 上執行 `node design/brand-sharing/make-share-card.mjs` 產生 `src/assets/brand/share-card.png`，目視確認後提交。換圖後把 `Base.astro` 預設分享圖網址的 `?v=` 改成新日期，LINE 與 Facebook 才會重抓。建置只複製這份核准的 PNG，不在 CI 重新排中文字，避免 Linux 字型不足而變成方框。favicon 與 apple-touch-icon 也是固定圖片，不在建置時重新繪字。

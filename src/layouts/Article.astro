@@ -4,6 +4,7 @@ import Breadcrumb from '../components/content/Breadcrumb.astro';
 import ArticleCard from '../components/content/ArticleCard.astro';
 import Share from '../components/content/Share.astro';
 import ContentImage from '../components/content/ContentImage.astro';
+import Phrases from '../components/Phrases.astro';
 import Icon from '../components/Icon.astro';
 import { articleSlug, getAuthor, getPublishedTopics, relatedArticles, type ArticleEntry } from '../lib/content';
 import { displayDate, contentTypeLabel, contentAsset, readingMinutes, breadcrumbSchema } from '../lib/content-view';
@@ -42,7 +43,7 @@ const jsonLd = [
     <article data-reading-article data-article-slug={slug} data-article-category={data.category} data-reading-minutes={minutes}>
       <header class="article-header">
         <p class="content-kicker"><a href={u(`/articles/category/${encodeURIComponent(data.category)}/`)}>{data.category}</a> · {contentTypeLabel(data.contentType)}</p>
-        <h1 data-pagefind-meta="title">{data.title}</h1>
+        <h1 data-pagefind-meta="title"><Phrases text={data.title} /></h1>
         <p class="article-deck" data-pagefind-meta="description">{data.description}</p>
         <p class="content-meta">
           {author && <a href={u(authorPath)}>{author.data.name}</a>}

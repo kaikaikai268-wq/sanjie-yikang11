@@ -8,12 +8,11 @@ export const SITE = {
 
 // 品牌理念 3J：專業 Judicious、陪伴 Journey、享受 Joy（業主 2026-12-04 確認）。
 // 業主沒有給每個理念的說明文字，網站只顯示中英文，不自己補說明（業主禁止 AI 腔文案；「享受」不和商品綁在一起）。
-// photo 對應 src/lib/brand-photos.ts；icon 對應 src/components/Icon.astro。
-export interface BrandValue { zh: string; en: string; icon: 'shield' | 'users' | 'smile'; photo: 'professional' | 'companion' | 'enjoy' }
+export interface BrandValue { zh: string; en: string }
 export const BRAND_VALUES: BrandValue[] = [
-  { zh: '專業', en: 'Judicious', icon: 'shield', photo: 'professional' },
-  { zh: '陪伴', en: 'Journey', icon: 'users', photo: 'companion' },
-  { zh: '享受', en: 'Joy', icon: 'smile', photo: 'enjoy' },
+  { zh: '專業', en: 'Judicious' },
+  { zh: '陪伴', en: 'Journey' },
+  { zh: '享受', en: 'Joy' },
 ];
 
 // 品牌故事：業主 2026-12-04 口述，不寫個人姓名。

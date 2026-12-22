@@ -16,34 +16,31 @@ const groups = [
 <Base title="產品" description="三傑益康的組合與單品，含商品圖、內容物與規格。在樂地滋 Lodes 官方商店結帳。">
   <section class="section"><div class="wrap shop-page">
     <header class="shop-heading">
-      <p>產品</p>
-      <h1>三傑益康的組合與單品</h1>
-      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的組合與單品。點商品看介紹，按「點我購買」到{SHOP_SELLER.name} 官方商店下單。</p>
+      <h1>組合與單品</h1>
+      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的商品。點商品看介紹，按「點我購買」到{SHOP_SELLER.name} 官方商店下單。</p>
       {zoneHref && <a class="btn btn-primary shop-cta" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">點我到三傑益康專區 ↗</a>}
     </header>
 
     {groups.map((group) => (
       <section class="shop-group" aria-labelledby={group.id}>
-        <h2 id={group.id}>{group.title}</h2>
-        <ul class="shop-grid">
+        <h2 id={group.id} class="block-title">{group.title}</h2>
+        <ul class={`shop-grid shop-grid-${group.kind}`}>
           {SHOP_ENTRIES.filter((entry) => entry.kind === group.kind).map((entry) => <ShopCard entry={entry} placement={group.placement} />)}
         </ul>
       </section>
     ))}
 
-    <p class="shop-footnote">價格、庫存與優惠以{SHOP_SELLER.name}商店頁面為準；付款、出貨、發票與售後由{SHOP_SELLER.name}處理。<a href={u('/disclosure/')}>合作關係與購物說明</a></p>
+    <p class="shop-footnote">價格、庫存與優惠以{SHOP_SELLER.name} 商店頁面為準；付款、出貨、發票與售後由{SHOP_SELLER.name} 處理。<a href={u('/disclosure/')}>合作關係與購物說明</a></p>
   </div></section>
 </Base>
 <style>
-  .shop-page { max-width: 72rem; overflow-wrap: anywhere; }
-  .shop-heading { max-width: 49rem; margin-bottom: 2rem; }
-  .shop-heading > p:first-child { color: var(--brand); font-size: var(--text-xs); }
-  .shop-heading h1 { font-size: clamp(var(--text-xl), 4vw, var(--text-2xl)); line-height: 1.5; }
-  .shop-deck { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.8; }
-  .shop-cta { margin-top: 1rem; }
-  .shop-group { border-top: 2px solid var(--navy); padding-top: 2rem; margin-top: 2.5rem; }
-  .shop-group h2 { font-size: var(--text-lg); }
-  .shop-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
-  .shop-footnote { font-size: var(--text-xs); color: var(--text-secondary); margin-top: 3rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+  .shop-page { overflow-wrap: anywhere; }
+  .shop-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.5rem 2rem; }
+  .shop-heading h1 { grid-column: 1 / -1; font-size: clamp(var(--text-xl), 5vw, var(--text-3xl)); margin: 0; }
+  .shop-deck { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.8; max-width: 44rem; margin: 0; }
+  .shop-group { margin-top: 3.5rem; }
+  .shop-group h2 { margin-bottom: 1.5rem; }
+  .shop-footnote { font-size: var(--text-xs); color: var(--text-secondary); margin: 3rem 0 0; border-top: 1px solid var(--line); padding-top: 1.25rem; }
   .shop-footnote a { margin-left: 0.5rem; }
+  @media (max-width: 900px) { .shop-heading { grid-template-columns: minmax(0, 1fr); } .shop-cta { justify-self: start; margin-top: 0.75rem; } .shop-group { margin-top: 2.5rem; } }
 </style>

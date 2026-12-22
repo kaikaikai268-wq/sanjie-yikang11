@@ -5,6 +5,7 @@ import Icon from '../Icon.astro';
 <dialog class="image-viewer" aria-labelledby="image-viewer-title" data-image-viewer>
   <div class="image-viewer-header"><h2 id="image-viewer-title">圖片</h2><form method="dialog"><button type="submit" autofocus>關閉</button></form></div>
   <figure><img alt="" decoding="async" /><figcaption></figcaption></figure>
+  <div class="image-viewer-nav" hidden><button type="button" data-viewer-step="-1">上一張</button><span data-viewer-count aria-live="polite"></span><button type="button" data-viewer-step="1">下一張</button></div>
 </dialog>
 <script>
   const viewer = document.querySelector<HTMLDialogElement>('[data-image-viewer]');
@@ -22,9 +23,41 @@ import Icon from '../Icon.astro';
         enlarged.src = image.src;
         enlarged.alt = image.alt;
         caption.textContent = figure.querySelector('figcaption')?.textContent ?? '';
+        nav.hidden = true;
+        group = [];
         viewer.showModal();
       });
       figure.append(fragment);
+    });
+    // 相片組（活動相片）：點縮圖放大，用按鈕或左右鍵切換。
+    const nav = viewer.querySelector<HTMLElement>('.image-viewer-nav')!;
+    const count = viewer.querySelector<HTMLElement>('[data-viewer-count]')!;
+    let group: HTMLAnchorElement[] = [];
+    let index = 0;
+    const show = (next: number) => {
+      index = (next + group.length) % group.length;
+      const alt = group[index].querySelector('img')?.alt ?? '';
+      enlarged.src = group[index].href;
+      enlarged.alt = alt;
+      caption.textContent = alt;
+      count.textContent = `${index + 1} / ${group.length}`;
+    };
+    document.querySelectorAll<HTMLElement>('[data-viewer-group]').forEach((list) => {
+      const links = [...list.querySelectorAll<HTMLAnchorElement>('a[data-viewer]')];
+      links.forEach((link, position) => link.addEventListener('click', (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        group = links;
+        nav.hidden = links.length < 2;
+        show(position);
+        viewer.showModal();
+      }));
+    });
+    nav.querySelectorAll<HTMLButtonElement>('[data-viewer-step]').forEach((button) => button.addEventListener('click', () => show(index + Number(button.dataset.viewerStep))));
+    viewer.addEventListener('keydown', (event) => {
+      if (group.length < 2) return;
+      if (event.key === 'ArrowRight') show(index + 1);
+      if (event.key === 'ArrowLeft') show(index - 1);
     });
     viewer.addEventListener('click', (event) => {
       if (event.target !== viewer) return;
@@ -40,7 +73,8 @@ import Icon from '../Icon.astro';
   .image-viewer::backdrop { background: oklch(0.18 0.02 245 / 0.85); }
   .image-viewer-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
   .image-viewer-header h2 { font-size: var(--text-sm); margin: 0; }
-  .image-viewer-header button { font: inherit; font-size: var(--text-xs); min-height: 2.75rem; padding: 0.3rem 0.9rem; background: var(--bg-page); color: var(--navy); border: 1px solid var(--line); cursor: pointer; }
+  .image-viewer-nav:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-top: 0.75rem; font-size: var(--text-xs); color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+  .image-viewer-header button, .image-viewer-nav button { font: inherit; font-size: var(--text-xs); min-height: 2.75rem; padding: 0.3rem 0.9rem; background: var(--bg-page); color: var(--navy); border: 1px solid var(--line); cursor: pointer; }
   .image-viewer figure { margin: 0; }
   .image-viewer img { max-height: 72dvh; width: 100%; object-fit: contain; }
   .image-viewer figcaption { margin-top: 0.75rem; color: var(--text-secondary); font-size: var(--text-xs); }

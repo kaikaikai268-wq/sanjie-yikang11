@@ -46,6 +46,15 @@ test('每頁剛好一個 h1、有 title、有 description、img 都有 alt', asy
   assert.deepEqual(bad, []);
 });
 
+test('頁面文字沒有露出 Markdown 粗體符號', async () => {
+  const bad = [];
+  for (const f of await pages()) {
+    const text = (await readFile(f, 'utf-8')).replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>/g, '').replace(/<[^>]+>/g, '');
+    if (text.includes('**')) bad.push(path.relative(DIST, f));
+  }
+  assert.deepEqual(bad, [], '粗體內的中文標點要移到 ** 外面');
+});
+
 test('收錄設定跟建置階段一致', async () => {
   const home = await readFile(path.join(DIST, 'index.html'), 'utf-8');
   const robots = await readFile(path.join(DIST, 'robots.txt'), 'utf-8');

@@ -1,0 +1,28 @@
+---
+// 活動相片：第一張放大，其餘排成格。點相片在同頁放大，可以左右切換（ImageViewer）。
+import { getImage, Image } from 'astro:assets';
+import type { EventPhoto } from '../data/event-photos';
+interface Props { photos: EventPhoto[]; label: string }
+const { photos, label } = Astro.props;
+const items = await Promise.all(photos.map(async (photo) => ({ ...photo, full: (await getImage({ src: photo.image, width: 1800, format: 'webp', quality: 80 })).src })));
+---
+<ul class="gallery" aria-label={label} data-viewer-group>
+  {items.map((photo, index) => (
+    <li><a href={photo.full} data-viewer>
+      <Image src={photo.image} alt={photo.alt} widths={[480, 800, 1200]} sizes={index === 0 ? '(max-width: 760px) 100vw, 760px' : '(max-width: 760px) 50vw, 380px'} loading="lazy" />
+    </a></li>
+  ))}
+</ul>
+<style>
+  .gallery { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+  .gallery li:first-child { grid-column: span 2; grid-row: span 2; }
+  .gallery li, .gallery a { min-width: 0; }
+  .gallery a { display: block; height: 100%; overflow: hidden; background: var(--bg-sage); }
+  .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
+  .gallery a:hover img { transform: scale(1.03); }
+  @media (max-width: 760px) {
+    .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
+    .gallery li:first-child { grid-row: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) { .gallery img { transition: none; } .gallery a:hover img { transform: none; } }
+</style>

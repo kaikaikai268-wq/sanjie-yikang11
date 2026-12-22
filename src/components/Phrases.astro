@@ -1,0 +1,6 @@
+---
+// 標題照標點分段換行，避免中文斷在詞中間（例如「主／食」）。輸出文字與原標題完全相同。
+interface Props { text: string }
+const parts = Astro.props.text.split(/(?<=[？！：，。])/u).filter(Boolean);
+---
+{parts.length > 1 ? parts.map((part) => <span class="phrase">{part}</span>) : parts[0]}

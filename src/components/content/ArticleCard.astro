@@ -1,5 +1,6 @@
 ---
 import { u } from '../../lib/url';
+import Phrases from '../Phrases.astro';
 import ContentImage from './ContentImage.astro';
 import { articleSlug, type ArticleEntry } from '../../lib/content';
 import { contentTypeLabel, displayDate, readingMinutes } from '../../lib/content-view';
@@ -11,7 +12,7 @@ const d = article.data;
   {d.coverImage && <a class="content-card-image" href={u(`/articles/${articleSlug(article)}/`)} tabindex="-1" aria-hidden="true"><ContentImage src={d.coverImage} alt="" /></a>}
   <div class="content-card-copy">
     <p class="content-kicker">{d.category} · {contentTypeLabel(d.contentType)}</p>
-    <h2><a href={u(`/articles/${articleSlug(article)}/`)} data-related-article={related || undefined}>{d.title}</a></h2>
+    <h2><a href={u(`/articles/${articleSlug(article)}/`)} data-related-article={related || undefined}><Phrases text={d.title} /></a></h2>
     <p>{d.description}</p>
     <p class="content-meta"><time datetime={d.publishDate?.toISOString()}>{displayDate(d.publishDate)}</time><span>約 {readingMinutes(article.body)} 分鐘</span></p>
   </div>

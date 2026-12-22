@@ -20,16 +20,18 @@ const href = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
   <p class="shop-card-meta">{[item.brand, ...item.contents].filter(Boolean).join('・')}</p>
   {item.gift && <p class="shop-card-gift">贈品：{item.gift}</p>}
   <p class="shop-card-actions">
-    <a href={u(`/shop/${item.id}/`)}>商品介紹</a>
-    {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement={placement} target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
+    {href && <a class:list={['btn', entry.kind === 'bundle' ? 'btn-primary' : 'btn-outline']} href={href} data-ga-shop={item.id} data-shop-placement={placement} target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
+    <a href={u(`/shop/${item.id}/`)} aria-label={`${item.name}商品介紹`}>商品介紹</a>
   </p>
 </li>
 <style>
   .shop-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
   .shop-card-link { display: block; width: 100%; color: inherit; text-decoration: none; }
+  .shop-card-link img { transition: opacity 0.2s; }
+  .shop-card-link:hover img { opacity: 0.92; }
   .shop-card-link img, .shop-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
   .shop-card-placeholder { display: grid; place-items: center; padding: 1.5rem; font-family: var(--font-serif); font-size: var(--text-base); color: var(--brand-strong); text-align: center; }
-  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); }
+  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); text-wrap: wrap; }
   .shop-card-link:hover .shop-card-name { color: var(--brand); text-decoration: underline; }
   .shop-card-meta { font-size: var(--text-xs); color: var(--text-secondary); margin: 0.25rem 0 0; }
   .shop-card-gift { font-size: var(--text-xs); color: var(--gold); margin: 0.25rem 0 0; }
