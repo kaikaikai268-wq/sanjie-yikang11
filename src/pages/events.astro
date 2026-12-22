@@ -30,9 +30,9 @@ const eventSchema = [...upcoming, ...past].map((event) => {
 });
 ---
 <Base title="講座活動" description="三傑益康的健康講座：場次、時間、地點與報名方式。" jsonLd={eventSchema}>
-  <section class="section events-top"><div class="wrap">
+  <section class="events-top"><div class="wrap">
     <header>
-      <h1>講座活動</h1>
+      <h1 class="events-title">講座<br />活動</h1>
       <p>三傑益康與社區、里辦公室合辦健康講座，主題是營養與日常保養，講座最後開放提問。</p>
     </header>
     {upcoming.length > 0 && (
@@ -44,8 +44,8 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   </div></section>
 
   {past.length > 0 && (
-    <section class="section section-sage" aria-labelledby="events-past"><div class="wrap">
-      <h2 id="events-past" class="block-title">活動回顧</h2>
+    <section class="events-recap" aria-labelledby="events-past"><div class="wrap">
+      <h2 id="events-past" class="v-title">活動回顧</h2>
       <ul class="events-past">{past.map((event) => {
         const photos = eventPhotos(event.id);
         return <EventCard event={event} past>{photos.length > 0 && <EventGallery slot="media" photos={photos} label={`${event.title} 活動相片`} />}</EventCard>;
@@ -64,16 +64,28 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   )}
 </Base>
 <style>
-  .events-top .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 2rem clamp(2rem, 6vw, 5rem); align-items: start; padding-block: clamp(0.5rem, 2vw, 2rem); overflow-wrap: anywhere; }
-  .events-top h1 { font-size: clamp(var(--text-xl), 5vw, var(--text-3xl)); margin-bottom: 1rem; }
-  .events-top header p { font-size: var(--text-sm); line-height: 1.85; margin: 0; max-width: 32rem; }
-  .events-upcoming { background: var(--navy-deep); color: var(--on-brand); padding: clamp(1.5rem, 3vw, 2.5rem); }
-  .events-upcoming h2 { font-family: var(--font-sans); font-size: var(--text-xs); color: var(--gold-bright); margin: 0 0 1rem; }
+  .events-top { overflow-wrap: anywhere; }
+  .events-top .wrap { max-width: none; padding: 0; display: grid; grid-template-columns: max(38vw, calc((100vw - var(--wrap)) / 2 + 27rem)) minmax(0, 1fr); }
+  .events-top header { padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem) 3rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
+  .events-title { font-size: clamp(5rem, 11.5vw, 12rem); line-height: 1.08; margin: 0; }
+  .events-top header p { font-size: var(--text-sm); line-height: 1.85; margin: 0; max-width: 24rem; }
+  .events-upcoming { background: var(--gold-bright); color: var(--navy-deep); border-bottom-left-radius: var(--hook); padding: clamp(2rem, 4vw, 4rem) max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) clamp(3rem, 5vw, 5rem) clamp(1.5rem, 7vw, 8rem); }
+  .events-upcoming h2 { font-size: var(--text-lg); color: inherit; margin: 0 0 1.5rem; }
   .events-top ul, .events-past { list-style: none; padding: 0; margin: 0; }
-  .events-past { display: grid; gap: 4rem; margin-top: 2rem; }
+  .events-recap { background: var(--navy-deep); color: var(--on-brand); margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(3rem, 7vw, 6.5rem); border-top-right-radius: var(--hook); overflow-wrap: anywhere; }
+  .events-recap .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+  .events-recap h2 { color: inherit; }
+  .events-past { display: grid; gap: 5rem; min-width: 0; }
   .events-follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; overflow-wrap: anywhere; }
   .events-follow h2 { font-size: var(--text-lg); }
   .events-follow p { font-size: var(--text-sm); margin: 0; }
   .events-follow-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-  @media (max-width: 900px) { .events-top .wrap { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 900px) {
+    .events-top .wrap, .events-recap .wrap { grid-template-columns: minmax(0, 1fr); }
+    .events-top header { padding: 1.5rem 1.25rem 2rem; gap: 1.25rem; }
+    .events-title { font-size: clamp(var(--text-2xl), 20vw, 8rem); }
+    .events-title br { display: none; }
+    .events-upcoming { padding: 2rem 1.25rem 3.5rem 2.5rem; }
+    .events-recap { margin-top: 2.5rem; }
+  }
 </style>

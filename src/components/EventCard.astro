@@ -1,5 +1,5 @@
 ---
-// 講座場次卡：近期場次放在深藍底，活動回顧是左右兩欄資料加下方相片（slot="media"）。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
+// 講座場次卡：近期場次放在金色底，活動回顧放在深藍底；文字顏色跟著外層。相片用 slot="media"。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
 import { shortDate } from '../lib/events';
 import type { HealthEvent } from '../data/site';
 interface Props { event: HealthEvent; past?: boolean; headingLevel?: 'h2' | 'h3' }
@@ -34,27 +34,22 @@ const [year] = event.date.split('-');
   });
 </script>
 <style>
-  .event-card { overflow-wrap: anywhere; }
-  .event-card + .event-card { margin-top: 2rem; padding-top: 2rem; border-top: 1px solid oklch(1 0 0 / 0.28); }
-  .event-date { margin: 0 0 1rem; font-size: var(--text-xs); display: flex; align-items: baseline; gap: 0.9rem; }
-  .event-day { font-family: var(--font-serif); font-size: clamp(var(--text-2xl), 6vw, 4.5rem); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
+  .event-card { overflow-wrap: anywhere; scroll-margin-top: 2rem; }
+  .event-card + .event-card { margin-top: 2.5rem; padding-top: 2.5rem; border-top: 1px solid currentColor; }
+  .event-date { margin: 0 0 1.5rem; font-size: var(--text-sm); font-weight: 700; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.5rem 1.25rem; }
+  .event-day { font-family: var(--font-serif); font-size: clamp(6rem, 15vw, 15rem); font-weight: 700; line-height: 0.85; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
   .event-status { display: none; }
-  .event-title { font-size: var(--text-lg); margin-bottom: 0.5rem; color: inherit; }
-  .event-summary { font-size: var(--text-sm); line-height: 1.8; }
-  .event-facts { margin: 0 0 0.75rem; display: grid; gap: 0.35rem; font-size: var(--text-xs); }
+  .event-title { font-size: clamp(var(--text-lg), 3.4vw, var(--text-2xl)); margin-bottom: 0.75rem; color: inherit; }
+  .event-summary { font-size: var(--text-sm); line-height: 1.8; max-width: 36rem; }
+  .event-facts { margin: 0 0 0.75rem; display: grid; gap: 0.35rem; font-size: var(--text-sm); }
   .event-facts div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; }
   .event-facts dt { font-weight: 700; }
   .event-facts dd { margin: 0; }
-  .event-program { margin: 0; list-style: disc; padding-left: 1.25rem; font-size: var(--text-xs); line-height: 1.75; }
-  .event-signup { font-size: var(--text-xs); margin: 0; }
+  .event-program { margin: 0; list-style: disc; padding-left: 1.25rem; font-size: var(--text-sm); line-height: 1.75; }
+  .event-signup { font-size: var(--text-sm); margin: 0; }
   .event-media:empty { display: none; }
 
-  .events-past-card { display: grid; grid-template-columns: 13rem minmax(0, 1fr); gap: 1rem 2.5rem; }
-  .events-past-card.event-card + .event-card { border-top-color: var(--line); }
-  .events-past-card .event-date { flex-direction: column; gap: 0.4rem; color: var(--navy); margin: 0; }
-  .events-past-card .event-title { color: var(--navy); }
-  .events-past-card .event-facts dt { color: var(--brand); }
-  .events-past-card .event-media { grid-column: 1 / -1; margin-top: 1rem; }
-  .event-card.is-past:not(.events-past-card) .event-status { display: inline-block; margin: 0 0 0.5rem; font-size: var(--text-xs); font-weight: 700; }
-  @media (max-width: 760px) { .events-past-card { grid-template-columns: minmax(0, 1fr); } .events-past-card .event-date { flex-direction: row; } }
+  .events-past-card .event-day { color: var(--gold-bright); }
+  .events-past-card .event-media { margin-top: 2.5rem; }
+  .event-card.is-past:not(.events-past-card) .event-status { display: block; margin: 0 0 0.5rem; font-size: var(--text-xs); font-weight: 700; }
 </style>

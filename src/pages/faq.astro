@@ -53,7 +53,7 @@ const schema = {
 ---
 <Base title="常見問題" description="購買、售後、商品、健康講座與聯絡方式的常見問題。" jsonLd={schema}>
   <section class="section"><div class="wrap faq-page">
-    <h1>常見問題</h1>
+    <h1 class="page-title">常見問題</h1>
     {groups.map((group, index) => (
       <section class="faq-group" aria-labelledby={`faq-group-${index}`}>
         <h2 id={`faq-group-${index}`}>{group.title}</h2>
@@ -74,7 +74,6 @@ const schema = {
 </Base>
 <style>
   .faq-page { overflow-wrap: anywhere; }
-  .faq-page h1 { font-size: clamp(var(--text-xl), 5vw, var(--text-3xl)); margin: 0; }
   .faq-group { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0 clamp(2rem, 4vw, 3.5rem); margin-top: 2.5rem; padding-top: 0.5rem; border-top: 2px solid var(--navy); }
   .faq-group h2 { font-size: var(--text-lg); margin: 1.25rem 0 0; }
   .faq-group dl { margin: 0; }

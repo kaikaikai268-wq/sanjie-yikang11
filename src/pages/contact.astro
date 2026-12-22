@@ -8,7 +8,7 @@ const external = (channel: { external?: boolean }) => (channel.external ? { targ
 ---
 <Base title="聯絡我們" description={`${COMPANY.name}的聯絡方式：官方 LINE、電話、Email 與社群。`}>
   <section class="section"><div class="wrap contact-page">
-    <h1>聯絡我們</h1>
+    <h1 class="page-title">聯絡我們</h1>
     <p class="contact-lead">商品、講座與合作的問題，請透過官方 LINE、電話或 Email 聯絡。</p>
     <dl class="contact-list">
       {CONTACT.map((channel) => <div><dt><Icon name={channel.icon} />{channel.label}</dt><dd><a href={channel.href} data-ga-contact={channel.ga} {...external(channel)}>{channel.value}{channel.external && ' ↗'}</a></dd></div>)}
@@ -21,7 +21,7 @@ const external = (channel: { external?: boolean }) => (channel.external ? { targ
 </Base>
 <style>
   .contact-page { min-height: 45vh; overflow-wrap: anywhere; }
-  .contact-page h1 { font-size: clamp(var(--text-xl), 5vw, var(--text-3xl)); margin-bottom: 1rem; }
+  .contact-page h1 { margin-bottom: 1.5rem; }
   .contact-lead { font-size: var(--text-sm); }
   .contact-list { margin: 2rem 0; border-top: 2px solid var(--navy); }
   .contact-list div { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 0.5rem clamp(2rem, 4vw, 3.5rem); padding-block: 1rem; border-bottom: 1px solid var(--line); font-size: var(--text-sm); }

@@ -1,12 +1,12 @@
 ---
-// 活動相片：第一張放大，其餘排成格。點相片在同頁放大，可以左右切換（ImageViewer）。
+// 活動相片：預設第一張放大、其餘排成格；collage 是首頁三張疊放。點相片在同頁放大，可以左右切換（ImageViewer）。
 import { getImage, Image } from 'astro:assets';
 import type { EventPhoto } from '../data/event-photos';
-interface Props { photos: EventPhoto[]; label: string }
-const { photos, label } = Astro.props;
+interface Props { photos: EventPhoto[]; label: string; collage?: boolean }
+const { photos, label, collage = false } = Astro.props;
 const items = await Promise.all(photos.map(async (photo) => ({ ...photo, full: (await getImage({ src: photo.image, width: 1800, format: 'webp', quality: 80 })).src })));
 ---
-<ul class="gallery" aria-label={label} data-viewer-group>
+<ul class:list={['gallery', collage && 'gallery-collage']} aria-label={label} data-viewer-group>
   {items.map((photo, index) => (
     <li><a href={photo.full} data-viewer>
       <Image src={photo.image} alt={photo.alt} widths={[480, 800, 1200]} sizes={index === 0 ? '(max-width: 760px) 100vw, 760px' : '(max-width: 760px) 50vw, 380px'} loading="lazy" />
@@ -20,6 +20,16 @@ const items = await Promise.all(photos.map(async (photo) => ({ ...photo, full: (
   .gallery a { display: block; height: 100%; overflow: hidden; background: var(--bg-sage); }
   .gallery img { width: 100%; height: 100%; aspect-ratio: 3 / 2; object-fit: cover; transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1); }
   .gallery a:hover img { transform: scale(1.03); }
+  .gallery li:first-child a { border-bottom-left-radius: calc(var(--hook) * 0.7); }
+  @media (min-width: 761px) {
+    .gallery-collage { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0; }
+    .gallery-collage li:first-child { grid-area: 1 / 1 / 2 / 9; margin-left: calc((100vw - min(100vw, var(--wrap))) / -2 - 1.25rem); }
+    .gallery-collage li:first-child a { border-radius: 0; }
+    .gallery-collage li:nth-child(2) { grid-area: 1 / 9 / 2 / 13; align-self: start; margin: 0 0 0 1.25rem; }
+    .gallery-collage li:nth-child(3) { grid-area: 1 / 8 / 2 / 13; align-self: end; margin-bottom: -4rem; border: 1.25rem solid var(--navy-deep); border-width: 1.25rem 0 0 1.25rem; z-index: 1; }
+    .gallery-collage li:nth-child(3) a { border-bottom-left-radius: calc(var(--hook) * 0.5); }
+    .gallery-collage li:not(:first-child) a { height: auto; }
+  }
   @media (max-width: 760px) {
     .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem; }
     .gallery li:first-child { grid-row: auto; }

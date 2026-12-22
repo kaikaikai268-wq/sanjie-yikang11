@@ -1,68 +1,130 @@
-/* 品牌首頁。主視覺左邊深藍放 3J 字組，右邊真實講座照片滿到視窗邊；左欄起點對齊 .wrap。 */
-.home-hero { display: grid; grid-template-columns: max(27rem, calc((100vw - var(--wrap)) / 2 + 30rem)) minmax(0, 1fr); background: var(--navy-deep); color: var(--on-brand); overflow-wrap: anywhere; }
-.home-hero-copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(2.5rem, 3.5vw, 4rem) clamp(1.5rem, 3.5vw, 4rem) clamp(2.5rem, 3.5vw, 4rem) max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); }
-.home-lead { color: var(--on-brand); font-size: var(--text-sm); line-height: 1.85; max-width: 26rem; margin: 1.75rem 0 0; }
-.home-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 1.75rem 0 0; }
-.home-hero-photo { position: relative; margin: 0; min-height: clamp(28rem, 40vw, 44rem); }
-.home-hero-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 85% center; }
-.home-hero-photo figcaption { position: absolute; right: 0; bottom: 0; padding: 0.35rem 0.9rem; background: var(--navy-deep); color: var(--on-brand); font-size: var(--text-xs); }
+/* 品牌首頁。造型規則：中文直排大字、左下角 J 勾弧（--hook）、整幅品牌色塊；每一區構圖不同。 */
 
-.home-next { background: var(--gold-tint); }
-.home-next a { display: grid; grid-template-columns: auto auto minmax(0, 1fr) auto; align-items: center; gap: 0.5rem 2.5rem; padding-block: 1.1rem; color: var(--navy); text-decoration: none; }
-.home-next-label { font-size: var(--text-xs); font-weight: 700; }
-.home-next-date, .home-next-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.9rem; font-family: var(--font-serif); font-weight: 700; font-size: var(--text-lg); line-height: 1.35; }
-.home-next small { font-family: var(--font-sans); font-size: var(--text-xs); font-weight: 400; color: var(--text-primary); }
-.home-next a:hover .home-next-title { text-decoration: underline; text-underline-offset: 0.2em; }
+/* 主視覺：左邊三個直排詞由高到低錯落，右邊講座照片出血到視窗邊。 */
+.hero { display: grid; grid-template-columns: max(45vw, calc((100vw - var(--wrap)) / 2 + 33rem)) minmax(0, 1fr); grid-template-rows: auto 1fr; }
+.hero-words { grid-area: 1 / 1; display: flex; gap: clamp(1rem, 2.6vw, 2.75rem); margin: 0; padding: clamp(1.5rem, 3.5vw, 3.5rem) 1rem 0 max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); line-height: 1; }
+.hero-word { display: flex; flex-direction: column; gap: 1rem; }
+.hero-word:nth-child(2) { margin-top: clamp(1.5rem, 4vw, 4rem); }
+.hero-word:nth-child(3) { margin-top: clamp(3rem, 8vw, 8rem); }
+.hero-zh { writing-mode: vertical-rl; font-size: clamp(4rem, 9.2vw, 9.5rem); font-weight: 700; }
+.hero-en { font-size: clamp(var(--text-xs), 1.9vw, var(--text-lg)); font-weight: 600; }
+.hero-en b { color: var(--gold); font-size: clamp(var(--text-lg), 3.4vw, 3.25rem); font-weight: 700; }
+.hero-copy { grid-area: 2 / 1; align-self: end; max-width: 27rem; margin-left: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); padding: 2rem 0 0; }
+.hero-copy p { font-size: var(--text-sm); line-height: 1.85; margin-bottom: 1.25rem; }
+.hero-photo { grid-area: 1 / 2 / span 2; margin: 0; display: flex; flex-direction: column; }
+.hero-photo img { flex: 1; width: 100%; min-height: clamp(30rem, 47vw, 46rem); height: 0; object-fit: cover; object-position: 92% center; border-bottom-left-radius: var(--hook); }
+.hero-photo figcaption { padding: 0.9rem 0 0 calc(var(--hook) * 0.4); font-size: var(--text-xs); line-height: 1.5; color: var(--text-secondary); min-height: 4.5rem; }
+.hero-next { grid-area: 2 / 2; align-self: end; justify-self: end; z-index: 1; display: flex; align-items: center; gap: 1.75rem; padding: 1.5rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) 1.5rem 2.5rem; background: var(--gold-bright); color: var(--navy-deep); text-decoration: none; border-bottom-left-radius: 3.5rem; }
+.hero-next:hover { color: var(--navy-deep); }
+.hero-next:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
+.hero-next-date { font-family: var(--font-serif); font-size: clamp(var(--text-2xl), 5vw, 5rem); font-weight: 700; line-height: 1; font-variant-numeric: lining-nums; }
+.hero-next-body { display: grid; line-height: 1.5; }
+.hero-next b { font-family: var(--font-serif); font-size: var(--text-lg); }
+.hero-next small { font-size: var(--text-xs); }
 
-.home-singles { margin-top: 3.5rem; }
-.home-singles h3 { font-size: var(--text-lg); margin-bottom: 1.25rem; }
-.home-singles ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem 1.5rem; }
-.home-singles a { display: grid; grid-template-columns: 5rem minmax(0, 1fr); gap: 0.75rem; align-items: center; color: var(--text-primary); text-decoration: none; }
-.home-singles img, .home-single-blank { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
-.home-singles a span:last-child { font-size: var(--text-xs); font-weight: 700; line-height: 1.45; }
-.home-singles a:hover span:last-child { color: var(--brand); text-decoration: underline; }
-.home-partners { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--line); }
-.home-partners p { flex: 1 1 20rem; margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
-.home-partners ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1.5rem; }
-.home-partners a { display: grid; place-items: center; height: 5rem; }
-.home-partners img { display: block; width: auto; height: 3.75rem; object-fit: contain; }
-.home-partners img.partner-logo-ymbiomed { height: 4.75rem; }
+/* 組合：直排標題在左，三張卡片像樓梯往下。 */
+.bundles { padding-block: clamp(3.5rem, 8vw, 7.5rem) clamp(3rem, 6vw, 5rem); }
+.bundles .wrap { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
+.bundles .arrow-link { grid-column: 2; justify-self: start; }
 
-.home-talk-copy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 0.5rem 3rem; margin-top: 1.75rem; }
-.home-talk-copy h3 { font-size: var(--text-lg); margin: 0; }
-.home-talk-copy p, .home-talk-copy ul { font-size: var(--text-sm); margin: 0; }
-.home-talk-copy ul { padding-left: 1.2em; margin-top: 0.5rem; }
-
-.home-story .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 1.5rem 3rem; padding-block: clamp(1rem, 3vw, 2.5rem); }
-.home-story-copy p { font-size: var(--text-sm); line-height: 1.95; max-width: 42rem; }
-.home-story-copy p:first-child { font-family: var(--font-serif); font-size: clamp(var(--text-base), 2.3vw, var(--text-lg)); line-height: 1.7; color: var(--navy); }
-
-.home-knowledge .wrap { position: relative; }
-.home-knowledge { padding-top: 0; }
-.home-articles { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 1.5rem; }
-.home-article-image { display: block; margin-bottom: 1rem; }
-.home-article-image img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.home-article-kicker { font-size: var(--text-xs); color: var(--gold); font-weight: 700; margin-bottom: 0.35rem; }
-.home-articles h3 { font-size: var(--text-base); line-height: 1.45; }
-.home-articles h3 a { color: var(--navy); text-decoration: none; }
-.home-articles h3 a:hover { color: var(--brand); text-decoration: underline; }
-.home-articles p:last-child { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.75; }
-
-.home-cta { background: var(--navy-deep); color: var(--on-brand); }
-.home-cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; flex-wrap: wrap; padding-block: clamp(2.5rem, 5vw, 4rem); overflow-wrap: anywhere; }
-.home-cta h2 { color: var(--on-brand); font-size: clamp(var(--text-lg), 3vw, var(--text-xl)); margin-bottom: 0.4rem; }
-.home-cta p { color: var(--on-brand); font-size: var(--text-sm); margin: 0; }
-.home-cta-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
-
-@media (max-width: 1100px) { .home-singles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (max-width: 900px) {
-  .home-hero { grid-template-columns: minmax(0, 1fr); }
-  .home-hero-photo { order: -1; min-height: 0; aspect-ratio: 4 / 3; }
-  .home-hero-copy { padding: 2.25rem 1.25rem 2.5rem; }
-  .home-lead { max-width: none; margin-top: 1.25rem; }
-  .home-next a { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
-  .home-next-label, .home-next-date, .home-next-title { grid-column: 1; }
-  .home-next .site-icon { grid-column: 2; grid-row: 1 / span 3; }
-  .home-story .wrap, .home-talk-copy, .home-articles { grid-template-columns: minmax(0, 1fr); }
+/* 單品：大字品名清單，指到哪個就在右邊換圖；觸控與小螢幕直接顯示小圖。 */
+.singles { background: var(--bg-sage); border-top-right-radius: var(--hook); padding-block: clamp(3rem, 7vw, 6.5rem); }
+.singles .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.singles .wrap > ul { list-style: none; padding: 0; margin: 0; position: relative; }
+.singles li a { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0 1.25rem; align-items: center; padding-block: 0.75rem; color: var(--navy); text-decoration: none; border-bottom: 1px solid var(--line); }
+.singles li img, .singles-blank { grid-row: 1 / span 2; width: 100%; aspect-ratio: 1; object-fit: cover; }
+.singles-name { align-self: end; font-family: var(--font-serif); font-size: clamp(var(--text-base), 2.4vw, var(--text-xl)); font-weight: 700; line-height: 1.4; }
+.singles-spec { align-self: start; font-size: var(--text-xs); color: var(--text-secondary); }
+@media (hover: hover) and (min-width: 901px) {
+  .singles .wrap > ul { min-height: 27rem; padding-right: 31rem; }
+  .singles li a { display: block; padding-block: 0.7rem; transition: padding-left 0.22s cubic-bezier(0.22, 1, 0.36, 1); }
+  .singles li a:is(:hover, :focus-visible) { padding-left: 1rem; color: var(--brand); }
+  .singles-spec { display: none; }
+  .singles li img, .singles-blank { position: absolute; top: 0; right: 0; width: 27rem; opacity: 0; border-bottom-left-radius: calc(var(--hook) * 0.6); transition: opacity 0.22s ease-out; pointer-events: none; }
+  .singles li:first-child img { opacity: 1; }
+  .singles ul:has(a:is(:hover, :focus-visible)) li:first-child img { opacity: 0; }
+  .singles ul li a:is(:hover, :focus-visible) img, .singles ul li:first-child a:is(:hover, :focus-visible) img { opacity: 1; }
 }
-@media (max-width: 560px) { .home-singles ul { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.5rem 1rem; } .home-singles a { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; } }
+.partners { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
+.partners p { flex: 1 1 18rem; margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
+.partners ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; }
+.partners a { display: grid; place-items: center; width: 6rem; height: 6rem; background: var(--bg-page); }
+.partners img { width: auto; height: 3.75rem; object-fit: contain; }
+.partners img.partner-logo-ymbiomed { height: 4.75rem; }
+
+/* 講座與品牌理念：深藍疊在綠色上，交界用 J 勾弧。 */
+.deep { background: var(--brand-strong); color: var(--on-brand); }
+.deep h2 { color: inherit; }
+.deep .arrow-link { color: var(--gold-bright); }
+.talk { background: var(--navy-deep); border-bottom-left-radius: var(--hook); padding-block: clamp(3rem, 7vw, 6.5rem) clamp(3.5rem, 8vw, 7.5rem); }
+.talk header { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: 1rem clamp(1.5rem, 5vw, 5rem); margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+.talk-date { margin: 0; font-family: var(--font-serif); font-size: clamp(6rem, 19vw, 18rem); font-weight: 700; line-height: 0.78; letter-spacing: -0.05em; color: var(--gold-bright); font-variant-numeric: lining-nums; }
+.talk h2 { font-size: clamp(var(--text-lg), 3.4vw, var(--text-2xl)); margin-bottom: 0.75rem; }
+.talk header p:not(.talk-date), .talk header ul { font-size: var(--text-sm); margin: 0; }
+.talk header ul { list-style: none; padding: 0; margin-top: 0.5rem; }
+.talk .arrow-link { margin-top: 1.5rem; }
+
+.story { position: relative; overflow: hidden; padding-block: clamp(3.5rem, 8vw, 8rem); }
+.story::before { content: '3J'; position: absolute; left: -0.04em; bottom: -0.3em; font-family: var(--font-serif); font-size: clamp(16rem, 46vw, 46rem); font-weight: 700; line-height: 1; letter-spacing: -0.06em; color: var(--brand); pointer-events: none; }
+.story .wrap { position: relative; }
+.story .wrap > * { margin-left: 42%; }
+.story h2 { font-size: var(--text-lg); margin-bottom: 1.5rem; color: var(--gold-bright); }
+.story p { font-size: var(--text-sm); line-height: 1.95; }
+.story h2 + p { font-family: var(--font-serif); font-size: clamp(var(--text-base), 3.1vw, 2.75rem); font-weight: 600; line-height: 1.55; margin-bottom: 1.75rem; }
+
+/* 健康知識：第一篇放大，其餘兩篇並列在右下。 */
+.reading { padding-block: clamp(3.5rem, 8vw, 7.5rem); }
+.reading .wrap { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2rem clamp(1.5rem, 4vw, 4rem); }
+.reading ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); grid-template-rows: auto 1fr; gap: 2.5rem clamp(1.5rem, 4vw, 3.5rem); }
+.reading li:first-child { grid-row: 1 / span 2; }
+.reading li:nth-child(2) { margin-top: clamp(0rem, 6vw, 6rem); }
+.reading-image { display: block; margin-bottom: 1.1rem; overflow: hidden; }
+.reading-image img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.reading li:first-child .reading-image { border-bottom-left-radius: var(--hook); }
+.reading li:first-child img { aspect-ratio: 1; }
+.reading h3 { font-size: var(--text-base); line-height: 1.45; }
+.reading li:first-child h3 { font-size: clamp(var(--text-base), 3vw, 2.5rem); }
+.reading h3 a { color: var(--navy); text-decoration: none; }
+.reading h3 a:hover { color: var(--brand); text-decoration: underline; }
+.reading li p { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.8; margin: 0; }
+.reading .arrow-link { grid-column: 2; justify-self: start; }
+
+.line-cta { background: var(--gold-bright); padding-block: clamp(3rem, 7vw, 6rem); }
+.line-cta .wrap { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: end; gap: 1.5rem 3rem; }
+.line-cta h2 { font-size: clamp(var(--text-xl), 5.6vw, 5rem); line-height: 1.2; margin: 0; color: var(--navy-deep); }
+.line-cta p { font-size: var(--text-sm); }
+.line-cta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.5rem; margin: 0; }
+.line-cta .arrow-link { color: var(--navy-deep); }
+
+@media (max-width: 900px) {
+  .hero { display: flex; flex-direction: column; }
+  .hero-words { justify-content: space-between; gap: 0.75rem; padding: 1.25rem 1.25rem 0; }
+  .hero-zh { font-size: clamp(4rem, 24vw, 11rem); }
+  .hero-photo { margin-top: 1.75rem; }
+  .hero-photo img { flex: none; height: auto; min-height: 0; aspect-ratio: 4 / 3; }
+  .hero-photo figcaption { min-height: 0; padding-left: calc(var(--hook) * 0.55); }
+  .hero-copy { max-width: none; margin: 0; padding: 1.5rem 1.25rem 2rem; order: 3; }
+  .hero-next { order: 4; align-self: stretch; padding: 1.5rem 1.25rem 1.5rem 2rem; gap: 1.25rem; }
+  .bundles .wrap, .singles .wrap, .reading .wrap, .reading ul, .line-cta .wrap, .talk header { grid-template-columns: minmax(0, 1fr); }
+  .bundles .arrow-link, .reading .arrow-link, .partners { grid-column: 1; }
+  .reading li:first-child { grid-row: auto; }
+  .reading li:not(:first-child) { display: grid; grid-template-columns: 8rem minmax(0, 1fr); gap: 1rem; align-items: start; margin: 0; }
+  .reading li:not(:first-child) p { display: none; }
+  .reading li:not(:first-child) .reading-image { margin: 0; }
+  .reading li:not(:first-child) img { aspect-ratio: 1; }
+  .story .wrap > * { margin-left: 0; }
+  .story { padding-bottom: 46vw; }
+  .talk-date { font-size: clamp(6rem, 42vw, 16rem); }
+}
+
+/* 進場：直排字由上往下揭開，照片輕微放大收回。 */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-zh { animation: hero-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  .hero-word:nth-child(2) .hero-zh { animation-delay: 0.12s; }
+  .hero-word:nth-child(3) .hero-zh { animation-delay: 0.24s; }
+  @keyframes hero-reveal { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+  @supports (animation-timeline: view()) {
+    .story::before { animation: story-drift linear both; animation-timeline: view(); }
+    @keyframes story-drift { from { transform: translateX(-6%); } to { transform: translateX(6%); } }
+  }
+}
