@@ -66,6 +66,8 @@ export interface HealthEvent {
   date: string;
   weekday: string;
   time: string;
+  /** 開始時間 HH:MM（24 小時制，台北時間），給 Google 活動標記用。 */
+  start: string;
   title: string;
   place: string;
   summary: string;
@@ -75,7 +77,7 @@ export interface HealthEvent {
 export const EVENTS: HealthEvent[] = [
   {
     id: '2026-12-05',
-    date: '2026-12-05', weekday: '六', time: '下午 2:00 開始（1:30 報到）',
+    date: '2026-12-05', weekday: '六', time: '下午 2:00 開始（1:30 報到）', start: '14:00',
     title: '走到老活到老，健康好犀利',
     place: '台北市中山區松江路206號12樓之4（惠群大廈）',
     summary: '三傑益康第一場健康講座，主題是營養與關節保養。',
@@ -84,7 +86,7 @@ export const EVENTS: HealthEvent[] = [
   },
   {
     id: '2026-12-29',
-    date: '2026-12-29', weekday: '二', time: '上午 10:00',
+    date: '2026-12-29', weekday: '二', time: '上午 10:00', start: '10:00',
     title: '景慶里健康講座',
     place: '台北市文山區木柵景慶里',
     summary: '與木柵景慶里合辦的里民健康講座，講題與報名方式將在官方 LINE 與 Facebook 公布。',

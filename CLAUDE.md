@@ -46,7 +46,7 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 | 選購頁、商品頁、商店網址與商品對應 | `src/data/shop.ts`、`src/pages/shop/`；商品頁內容用 `pnpm shop:import` 匯入（見 `docs/shop.md`） |
 | 樣式與品牌色 | `src/styles/site.css`（`tokens.css` 是上游副本，不要直接改） |
 
-頁面：`/`（品牌首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（產品）、`/shop/<id>/`（組合與單品商品頁）、`/products/`（商品資料）、`/products/<id>/`、`/about/`（品牌理念）、`/events/`（講座活動）、`/partners/`（品牌合作）、`/resources/`（場地活動）、`/contact/`、編輯／關係／隱私說明與 `/404`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
+頁面：`/`（品牌首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（產品）、`/shop/<id>/`（組合與單品商品頁）、`/about/`（品牌理念）、`/events/`（講座活動）、`/faq/`（常見問題）、`/contact/`、編輯／關係／隱私說明與 `/404`。初版的 `/products/`、`/partners/`、`/resources/` 已撤下，在 `astro.config.mjs` 轉到 `/shop/`、`/about/`、`/events/`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
 
 - 商品 `id` 就是網址，建立後不要改：改了會讓 GSC／GA 的歷史資料斷掉。真要改，在 `astro.config.mjs` 加 `redirects`（舊網址 → 新網址）再改。
 - 商品文案只寫原廠公開的成分與規格，**不寫功效宣稱**（食品廣告法規）；完整資訊導回原廠。

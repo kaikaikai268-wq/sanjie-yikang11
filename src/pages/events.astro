@@ -7,12 +7,30 @@ import EventCard from '../components/EventCard.astro';
 import Icon from '../components/Icon.astro';
 import { splitEvents } from '../lib/events';
 import { eventPhotos } from '../data/event-photos';
-import { CONTACT, SOCIAL } from '../data/site';
+import { u } from '../lib/url';
+import { CONTACT, SOCIAL, COMPANY, SITE } from '../data/site';
 const { upcoming, past } = splitEvents();
 const line = CONTACT.find((channel) => channel.ga === 'line');
 const facebook = SOCIAL.find((channel) => channel.ga === 'facebook');
+// Google 活動標記：每個場次一筆 Event。圖片只用真實活動照片，沒有照片的場次不放圖。
+const eventSchema = [...upcoming, ...past].map((event) => {
+  const photos = eventPhotos(event.id);
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Event',
+    name: event.title,
+    description: event.summary,
+    startDate: `${event.date}T${event.start}:00+08:00`,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: event.place, address: { '@type': 'PostalAddress', streetAddress: event.place, addressCountry: 'TW' } },
+    organizer: { '@type': 'Organization', name: SITE.name, alternateName: COMPANY.en, url: new URL(Astro.site ?? 'https://3jwellness.com').origin },
+    url: new URL(u('/events/'), Astro.site).href,
+    ...(photos.length > 0 ? { image: photos.slice(0, 3).map((photo) => new URL(photo.image.src, Astro.site).href) } : {}),
+  };
+});
 ---
-<Base title="講座活動" description="三傑益康的健康講座：場次、時間、地點與報名方式。">
+<Base title="講座活動" description="三傑益康的健康講座：場次、時間、地點與報名方式。" jsonLd={eventSchema}>
   <section class="events-hero">
     <Image class="events-hero-photo" src={BRAND_PHOTOS.events} alt="" widths={[768, 1280, 1600]} sizes="100vw" loading="eager" />
     <div class="wrap">

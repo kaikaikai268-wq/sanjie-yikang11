@@ -17,7 +17,13 @@ export default defineConfig({
   build: { format: 'directory' },
   // 下架商品的舊網址轉到產品總覽，避免搜尋結果點進來 404。
   // 目的地不會自動加 base，子路徑部署時要自己補。
-  redirects: Object.fromEntries(['lodes-night-30', 'bundle-a1', 'bundle-b4'].map((id) => [`/shop/${id}/`, `${BASE || ''}/shop/`])),
+  // 初版網站的「商品資訊」「合作資訊」「活動與資源」頁已撤下，舊網址轉到現在對應的頁面。
+  redirects: {
+    ...Object.fromEntries(['lodes-night-30', 'bundle-a1', 'bundle-b4'].map((id) => [`/shop/${id}/`, `${BASE || ''}/shop/`])),
+    '/products/': `${BASE || ''}/shop/`,
+    '/partners/': `${BASE || ''}/about/`,
+    '/resources/': `${BASE || ''}/events/`,
+  },
   markdown: { processor: unified({ rehypePlugins: [[rehypeContent, { base: BASE || '' }]] }) },
   integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/404') })],
 });

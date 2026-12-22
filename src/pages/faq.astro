@@ -1,0 +1,81 @@
+---
+// 常見問題：只寫網站上已經有的事實（購物由樂地滋商店承接、講座在 LINE／Facebook 公布、聯絡方式在 site.ts）。
+// 沒有業主確認的規定（退換貨天數、講座費用、受理講座邀請）不寫。
+import Base from '../layouts/Base.astro';
+import { u } from '../lib/url';
+import { CONTACT } from '../data/site';
+import { SHOP_SELLER } from '../data/shop';
+
+interface Faq { q: string; a: string; link?: { href: string; label: string; external?: boolean } }
+const contactText = CONTACT.map((channel) => (channel.ga === 'line' ? channel.label : `${channel.label} ${channel.value}`)).join('、');
+const groups: { title: string; items: Faq[] }[] = [
+  {
+    title: '購買與售後',
+    items: [
+      { q: '商品在哪裡買？', a: `在「產品」頁點商品的「點我購買」，會連到${SHOP_SELLER.name} 官方商店下單。`, link: { href: u('/shop/'), label: '看組合與單品' } },
+      { q: '付款、出貨和發票由誰處理？', a: `由${SHOP_SELLER.name} 官方商店處理。三傑益康不經手付款、配送和發票。` },
+      { q: '要退換貨找誰？', a: `依${SHOP_SELLER.name} 官方商店的退換貨規定辦理，請直接聯絡商店。`, link: { href: SHOP_SELLER.site, label: `前往${SHOP_SELLER.name} 官方商店`, external: true } },
+      { q: '價格和優惠在哪裡看？', a: `以${SHOP_SELLER.name} 商店頁面為準。本站不寫價格。` },
+    ],
+  },
+  {
+    title: '商品',
+    items: [
+      { q: '本站的商品是哪些品牌？', a: '陽明生醫和樂地滋。三傑益康和這兩家公司有商業合作。', link: { href: u('/disclosure/'), label: '合作關係與購物說明' } },
+      { q: '成分和用法看哪裡？', a: '商品頁有品項和份量，成分與用法以包裝標示為準。' },
+      { q: '正在吃藥，可以一起吃保健食品嗎？', a: '保健食品不是藥品，不能取代醫療。正在服藥、懷孕或哺乳時，使用前先問醫師或藥師。', link: { href: u('/articles/supplements-medicine-consultation-list/'), label: '諮詢前可以準備的清單' } },
+    ],
+  },
+  {
+    title: '健康講座',
+    items: [
+      { q: '講座消息在哪裡公布？', a: '講題、時間、地點和報名方式會放在講座活動頁，也會發在官方 LINE 和 Facebook。', link: { href: u('/events/'), label: '看講座活動' } },
+      { q: '以前的講座可以看嗎？', a: '講座活動頁的「活動回顧」有過去場次的介紹和照片。' },
+    ],
+  },
+  {
+    title: '文章與聯絡',
+    items: [
+      { q: '健康知識文章的資料從哪裡來？', a: '每篇文章最後列出參考資料。發現錯誤可以透過聯絡頁告訴我們。', link: { href: u('/editorial-policy/'), label: '資料來源與更正' } },
+      { q: '怎麼聯絡三傑益康？', a: `${contactText}。`, link: { href: u('/contact/'), label: '聯絡我們' } },
+    ],
+  },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: groups.flatMap((group) => group.items).map((item) => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: item.a } })),
+};
+---
+<Base title="常見問題" description="購買、售後、商品、健康講座與聯絡方式的常見問題。" jsonLd={schema}>
+  <section class="section"><div class="wrap faq-page">
+    <h1 class="section-title">常見問題</h1>
+    {groups.map((group, index) => (
+      <section class="faq-group" aria-labelledby={`faq-group-${index}`}>
+        <h2 id={`faq-group-${index}`}>{group.title}</h2>
+        <dl>
+          {group.items.map((item) => (
+            <div>
+              <dt>{item.q}</dt>
+              <dd>
+                <p>{item.a}</p>
+                {item.link && <a href={item.link.href} {...(item.link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{item.link.label}{item.link.external && ' ↗'}</a>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    ))}
+  </div></section>
+</Base>
+<style>
+  .faq-page { max-width: 49rem; overflow-wrap: anywhere; }
+  .faq-group { margin-top: 2.5rem; }
+  .faq-group h2 { font-size: var(--text-lg); padding-bottom: 0.75rem; border-bottom: 2px solid var(--navy); margin-bottom: 0; }
+  .faq-group dl { margin: 0; }
+  .faq-group dl > div { padding-block: 1.25rem; border-bottom: 1px solid var(--line); }
+  .faq-group dt { font-size: var(--text-base); font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+  .faq-group dd { margin: 0; }
+  .faq-group dd p { font-size: var(--text-sm); line-height: 1.8; margin: 0; }
+  .faq-group dd a { display: inline-block; font-size: var(--text-xs); margin-top: 0.5rem; }
+</style>

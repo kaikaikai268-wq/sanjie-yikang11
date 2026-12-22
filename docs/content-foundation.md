@@ -53,5 +53,5 @@ GitHub Actions 沿用 main push／PR 檢查，另在每小時第 17 分鐘排程
 - 本日有據：`docs/architecture.md` 的文章／專題／搜尋／閱讀互動架構，`src/utils/schema-org.ts` 的穩定實體 ID 與可見內容一致原則，`ReadingEngagement.svelte` 的有效閱讀與讀完判準。
 - APPI：`src/utils/visibility.mjs` 的單一公開判斷模式（參考 blob `fa2eb52ab9f5cf44531207a09eb5b43dfedcab27`），`src/content.config.ts` 的文章／作者／專題模型，`scripts/precheck.mjs` 與 `scripts/lib/publish-pipeline.mjs` 的寫入端先預檢，及成長分析以實數與證據為基礎的原則。
 - 不搬其他站的識別碼、憑證、署名、審閱宣稱或全域寫作設定。Writer 僅完成三傑站端契約與匯入，Writer 服務端連線、親民文風設定及自動推稿另外串接。
-- 首頁與主導覽以文章、專題與搜尋為主要入口；分類依公開文章動態產生，尚未鎖定最終編輯分類。場地與活動資源維持原有方案資料，集中在 `/resources/`。
+- 首頁與主導覽以文章、專題與搜尋為主要入口；分類依公開文章動態產生，尚未鎖定最終編輯分類。場地與活動資源頁已撤下，`/resources/` 轉到 `/events/`。
 - 不啟用前台管理後台、會員、LINE 個人化推薦或自動改稿產線；編輯工作可先由 Writer 接稿及本機 CLI 完成。視覺美術與最終內容分類另依回饋調整。

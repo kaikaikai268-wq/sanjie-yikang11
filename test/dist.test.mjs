@@ -66,9 +66,12 @@ test('公開頁面不再帶出示範場地、場地報價與商品頁', async ()
     const html = await readFile(file, 'utf8');
     for (const value of retired) assert.ok(!html.includes(value), `${path.relative(DIST, file)} 洩出示範資訊：${value}`);
   }
-  for (const route of ['products', 'partners', 'resources']) {
+  // 初版的空頁已撤下，舊網址只剩轉址頁。
+  for (const [route, target] of [['products', 'shop'], ['partners', 'about'], ['resources', 'events']]) {
     const html = await readFile(path.join(DIST, route, 'index.html'), 'utf8');
-    assert.match(html, /noindex/, `${route} 未完成正式資料前不收錄`);
+    assert.match(html, /http-equiv="refresh"/, `${route} 要轉址`);
+    assert.ok(html.includes(`/${target}/`), `${route} 要轉到 /${target}/`);
+    assert.doesNotMatch(html, /暫未公開/, `${route} 不再顯示空頁`);
   }
   assert.equal(await exists(path.join(DIST, 'products/probiotic/index.html')), false);
   assert.doesNotMatch(await readFile(path.join(DIST, 'contact/index.html'), 'utf8'), /noindex/, '聯絡資料已正式，聯絡頁要收錄');
