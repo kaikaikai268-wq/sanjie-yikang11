@@ -44,6 +44,11 @@ export const SHOP_SINGLES: ShopItem[] = [
   { id: 'yangming-vision-30', name: '視倍修', contents: ['30 包'], brand: '陽明生醫', url: store('J7aZjcYt7UFUV7n19SPKWzm3') },
   { id: 'yangming-d3-20ml', name: '陽明生醫維生素 D3 噴劑', contents: ['20 mL'], brand: '陽明生醫', url: store('XcGwsXzQzsHU1WV9F6Ntcw3g') },
   { id: 'yangming-toothpaste-120g', name: '益口樂超益菌牙膏', contents: ['120 g'], brand: '陽明生醫', url: store('pvvpWqsqHG9ZnXvhgxhcsuND') },
+  { id: 'yangming-probiotic-ex-30', name: '一家人益生菌EX', contents: ['30 包'], brand: '陽明生醫', url: store('i7qhMdq2RQkGjMqs3wCmfPio') },
+  { id: 'yangming-kids-probiotic-30', name: '一家人兒童益生菌', contents: ['30 包'], brand: '陽明生醫', url: store('6MAkUSti96SQJ4JTaZZwKbuq') },
+  { id: 'yangming-night-30', name: '夜光孅子', contents: ['30 粒'], brand: '陽明生醫', url: store('tS2QEUtdgnDiWYCuo9bnyTaT') },
+  { id: 'yangming-beauty-drink-10', name: '一家人玩美姬', contents: ['20 mL × 10 包'], brand: '陽明生醫', url: store('7TsfcjeLLkZp9UmK7V1Fs5mS') },
+  { id: 'yangming-collagen-jelly-14', name: '極耀膠原凍', contents: ['14 包'], brand: '陽明生醫', url: store('HJYdsQkkPsN814MNxmKVyyUC') },
   // 樂地滋自家商品頁是舊版圖文（品名「護循環」等），商店改版前本站不轉載。
   // 明日益生菌－夜間好眠、還原 E 已下架（2026-12-07），含這兩款的 A1、B4 組合也一併下架；舊網址在 astro.config.mjs 轉到 /shop/。
   { id: 'lodes-fish-oil-60', name: '極醇魚油', contents: ['60 粒'], brand: '樂地滋', url: store('FishOil'), detail: 'cover' },
