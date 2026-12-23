@@ -19,7 +19,7 @@ export default defineConfig({
   // 目的地不會自動加 base，子路徑部署時要自己補。
   // 初版網站的「商品資訊」「合作資訊」「活動與資源」頁已撤下，舊網址轉到現在對應的頁面。
   redirects: {
-    ...Object.fromEntries(['lodes-night-30', 'bundle-a1', 'bundle-b4'].map((id) => [`/shop/${id}/`, `${BASE || ''}/shop/`])),
+    ...Object.fromEntries(['lodes-night-30', 'bundle-a1', 'bundle-b4', 'yangming-probiotic-ex-30', 'yangming-kids-probiotic-30', 'yangming-night-30', 'yangming-beauty-drink-10', 'yangming-collagen-jelly-14'].map((id) => [`/shop/${id}/`, `${BASE || ''}/shop/`])),
     '/products/': `${BASE || ''}/shop/`,
     '/partners/': `${BASE || ''}/about/`,
     '/resources/': `${BASE || ''}/events/`,
