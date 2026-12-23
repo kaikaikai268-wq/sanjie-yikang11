@@ -24,7 +24,7 @@
 
 ## 講座照片
 
-首頁主視覺、品牌理念頁與講座活動頁都用真實講座照片（`src/assets/published-site/events/<活動 id>/`，說明文字在 `src/data/event-photos.ts`）。照片只做裁切、亮度與色偏調整，不修改畫面內容；存檔前移除 EXIF。挑來賓背影或側面為主的構圖，圖說只寫日期、活動與地點，不寫人名。第一張會放大當主圖。
+首頁、品牌理念頁與講座活動頁的活動照片都是真實講座照片（`src/assets/published-site/events/<活動 id>/`，說明文字在 `src/data/event-photos.ts`）。照片只做裁切、亮度與色偏調整，不修改畫面內容；存檔前移除 EXIF。挑來賓背影或側面為主的構圖，圖說只寫日期、活動與地點，不寫人名。第一張會放大當主圖。
 
 `src/assets/published-site/photos/` 是生成的情境照，已從版面撤下，不要再用來代表團隊或活動。
 
@@ -34,4 +34,4 @@
 
 封面填 `coverImage`、`coverAlt`、`coverCredit`；先執行 `pnpm content:check` 及 `pnpm media:prepare`。渲染一律使用 `ContentImage.astro`，支援子路徑與響應式圖片。圖解 PNG 使用 `data-editorial-graphic` 區分，保持完整構圖；一般攝影縮圖可裁切，但不能改變文章原意。沒有合適圖片時可以使用純文字列表，不強迫每則內容都放裝飾圖片。
 
-首頁主圖用 `src/assets/published-site/home/poster.jpg`（12/5 活動照片）。選圖原則：講者正面、來賓背對鏡頭、畫面沒有商品，不用色塊遮人。首頁講座區的三張也以來賓背影為主；來賓正臉清楚的照片只放講座活動頁。
+首頁第一個畫面用商品照，講座照放在「社區健康講座」與「品牌理念 3J」兩區，清單與做法見 `docs/home-photos.md`。首頁選圖原則：看得到講者正面，不出現紅衣來賓與會場桌上的產品（業主 2026-12-22 要求），不用色塊遮人；多位來賓正臉清楚的照片只放講座活動頁。
