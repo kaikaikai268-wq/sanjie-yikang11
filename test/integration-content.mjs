@@ -7,7 +7,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import sharp from 'sharp';
 import { serializeDocument } from '../scripts/lib/content-files.mjs';
-import { SHOP_BUNDLES, SHOP_SINGLES } from '../src/data/shop.ts';
+import { SHOP_BUNDLES, SHOP_SINGLES, STORE_LINKS } from '../src/data/shop.ts';
 
 const root = process.cwd();
 const created = [];
@@ -61,14 +61,15 @@ try {
     const headerNav = /<nav class="nav"[\s\S]*?<\/nav>/.exec(home)?.[0] ?? '';
     assert.ok(['/about/', '/shop/', '/articles/', '/search/'].every((href) => headerNav.includes(`href="${base}${href}"`)), '主選單：品牌理念、產品、健康知識、搜尋');
     assert.ok(!['/authors/', '/editorial-policy/', '/topics/', '/products/'].some((href) => headerNav.includes(`${base}${href}`)), '主選單不放編輯站入口');
-    assert.ok(home.includes('data-shop-placement="header"') && home.includes('data-shop-placement="footer"'), '頁首與頁尾直連購物站');
+    if (STORE_LINKS) assert.ok(home.includes('data-shop-placement="header"') && home.includes('data-shop-placement="footer"'), '頁首與頁尾直連購物站');
     const shopPage = await readFile(path.join(dist, 'shop/index.html'), 'utf8');
-    assert.ok(shopPage.includes('shop.example') && shopPage.includes('data-shop-placement="shop-bundle"'), '選購頁的結帳連結使用設定的購物網址');
+    if (STORE_LINKS) assert.ok(shopPage.includes('shop.example') && shopPage.includes('data-shop-placement="shop-bundle"'), '選購頁的結帳連結使用設定的購物網址');
+    if (!STORE_LINKS) assert.ok(!/shop\.example|lodes\.com\.tw|data-ga-shop=/.test(home + shopPage), '商店連結關閉時，首頁與選購頁沒有商店連結');
     const deepLinks = [...shopPage.matchAll(/href="(https:\/\/lodes\.com\.tw\/products\/[^"]+)"[^>]*data-ga-shop="([^"]+)"/g)];
-    assert.ok(deepLinks.length >= [...SHOP_BUNDLES, ...SHOP_SINGLES].filter((item) => item.url).length && deepLinks.every(([, href]) => href.includes('share=') && href.includes('utm_source=3jwellness')), '每個組合與單品直連商店商品頁，保留分享碼與來源標記');
+    if (STORE_LINKS) assert.ok(deepLinks.length >= [...SHOP_BUNDLES, ...SHOP_SINGLES].filter((item) => item.url).length && deepLinks.every(([, href]) => href.includes('share=') && href.includes('utm_source=3jwellness')), '每個組合與單品直連商店商品頁，保留分享碼與來源標記');
     assert.ok(shopPage.includes(`href="${base}/shop/bundle-c1/"`) && shopPage.includes(`src="${base}/media/shop/bundle-c1/cover.webp"`), '選購頁的商品卡有主圖並連到站內商品頁');
     const detail = await readFile(path.join(dist, 'shop/bundle-c1/index.html'), 'utf8');
-    assert.ok(detail.includes('data-shop-placement="shop-detail"') && /href="https:\/\/lodes\.com\.tw\/products\/[^"]*share=[^"]*"/.test(detail), '商品頁的購買按鈕直連商店結帳並保留分享碼');
+    if (STORE_LINKS) assert.ok(detail.includes('data-shop-placement="shop-detail"') && /href="https:\/\/lodes\.com\.tw\/products\/[^"]*share=[^"]*"/.test(detail), '商品頁的購買按鈕直連商店結帳並保留分享碼');
     assert.ok(detail.includes(`media="(max-width: 767px)" srcset="${base}/media/shop/bundle-c1/`), '商品頁圖片在手機換成商店的手機版圖');
     assert.ok(!existsSync(path.join(dist, 'products/probiotic/index.html')), '示範商品不再產生可公開的詳情頁');
     for (const [route, target] of [['products', 'shop'], ['partners', 'about'], ['resources', 'events']]) {

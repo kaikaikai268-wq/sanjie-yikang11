@@ -1,5 +1,7 @@
 // 品牌、聯絡、講座資料（業主 2026-12-04 提供或確認；來源：業主口述、3J南陽 LINE 群組、初版網站）。
 // 統一編號尚未核發，取得前不寫；公司設立登記完成前只寫品牌名「三傑益康生技」，不寫「股份有限公司」。
+import { STORE_LINKS } from './shop';
+
 export const SITE = {
   name: '三傑益康',
   description: '三傑益康 3J（專業・陪伴・享受）。介紹與陽明生醫、樂地滋合作的保健商品，舉辦社區健康講座，刊登附參考資料的健康知識文章。',
@@ -35,10 +37,10 @@ export const ADVISOR = {
 };
 
 // 合作夥伴：Logo 使用經業主 2026-12-04 確認。
-export interface Partner { name: string; en: string; href: string; logo: 'ymbiomed' | 'lodes'; summary: string }
+export interface Partner { name: string; en: string; href?: string; logo: 'ymbiomed' | 'lodes'; summary: string }
 export const PARTNERS: Partner[] = [
   { name: '陽明生醫', en: 'YM Biomed', href: 'https://www.ymbiomed.com/', logo: 'ymbiomed', summary: '一家人系列益生菌與營養補給品。' },
-  { name: '樂地滋', en: 'Lodes', href: 'https://lodes.com.tw/', logo: 'lodes', summary: '魚油、益生菌與營養補給品。本站的組合與單品由樂地滋官方商店販售與出貨。' },
+  { name: '樂地滋', en: 'Lodes', href: STORE_LINKS ? 'https://lodes.com.tw/' : undefined, logo: 'lodes', summary: '魚油、益生菌與營養補給品。本站的組合與單品由樂地滋官方商店販售與出貨。' },
 ];
 
 export const COMPANY = {

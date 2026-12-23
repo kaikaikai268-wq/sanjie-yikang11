@@ -4,7 +4,7 @@ import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import ShopBlocks from '../../components/ShopBlocks.astro';
 import { u } from '../../lib/url';
-import { SHOP_URL } from '../../lib/env';
+import { storeUrl } from '../../lib/env';
 import { shoppingLink } from '../../lib/commerce.mjs';
 import { SHOP_SELLER } from '../../data/shop';
 import { SHOP_ENTRIES, type ShopEntry } from '../../lib/shop-pages';
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 }
 const { entry } = Astro.props as { entry: ShopEntry };
 const { item, kind, page } = entry;
-const buyHref = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
+const buyHref = shoppingLink(storeUrl(item.url), `shop-${item.id}`);
 const label = kind === 'bundle' ? '組合' : '單品';
 const summary = [item.brand, ...item.contents].filter(Boolean).join('・');
 const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。在${SHOP_SELLER.name} 官方商店結帳。`;
@@ -39,7 +39,7 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
 
   {blocks.length > 0
     ? <section class="shop-detail-body" aria-label="商品介紹"><div class="wrap"><ShopBlocks blocks={blocks} /></div></section>
-    : <section class="section"><div class="wrap"><p class="shop-detail-more">完整成分與營養標示，請見<a href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-more" target="_blank" rel="noopener noreferrer">{SHOP_SELLER.name}商店頁面 ↗</a>。</p></div></section>}
+    : <section class="section"><div class="wrap"><p class="shop-detail-more">{buyHref ? <>完整成分與營養標示，請見<a href={buyHref} data-ga-shop={item.id} data-shop-placement="shop-detail-more" target="_blank" rel="noopener noreferrer">{SHOP_SELLER.name}商店頁面 ↗</a>。</> : '完整成分與營養標示，請見商品包裝。'}</p></div></section>}
 
   <section class="section section-sage shop-detail-buy"><div class="wrap">
     <h2>{item.name}</h2>

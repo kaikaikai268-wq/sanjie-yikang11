@@ -78,7 +78,9 @@ const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: `${
         ))}
       </ul>
       <div class="partners">
-        <ul>{PARTNERS.map((partner) => <li><a href={partner.href} target="_blank" rel="noopener noreferrer"><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></a></li>)}</ul>
+        <ul>{PARTNERS.map((partner) => <li>{partner.href
+          ? <a href={partner.href} target="_blank" rel="noopener noreferrer"><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></a>
+          : <span><Image class={`partner-logo-${partner.logo}`} src={logos[partner.logo]} alt={partner.name} width={120} loading="lazy" /></span>}</li>)}</ul>
         <p>商品品牌是陽明生醫與樂地滋。付款、出貨與售後由{SHOP_SELLER.name} 官方商店處理。</p>
       </div>
     </div></section>

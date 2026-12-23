@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { STORE_LINKS } from '../src/data/shop.ts';
 
 const DIST = path.resolve(fileURLToPath(import.meta.url), '..', '..', 'dist');
 const PRODUCTION = process.env.PUBLIC_SITE_STAGE === 'production';
@@ -13,6 +14,12 @@ async function* walk(dir) {
   for (const e of await readdir(dir, { withFileTypes: true })) {
     const p = path.join(dir, e.name);
     if (e.isDirectory()) yield* walk(p); else if (e.name.endsWith('.html')) yield p;
+  }
+}
+async function* walkAll(dir) {
+  for (const e of await readdir(dir, { withFileTypes: true })) {
+    const p = path.join(dir, e.name);
+    if (e.isDirectory()) yield* walkAll(p); else if (/\.(html|xml|txt|json|js)$/.test(e.name)) yield p;
   }
 }
 const pages = async () => { const out = []; for await (const f of walk(DIST)) out.push(f); return out; };
@@ -84,4 +91,10 @@ test('公開頁面不再帶出示範場地、場地報價與商品頁', async ()
   }
   assert.equal(await exists(path.join(DIST, 'products/probiotic/index.html')), false);
   assert.doesNotMatch(await readFile(path.join(DIST, 'contact/index.html'), 'utf8'), /noindex/, '聯絡資料已正式，聯絡頁要收錄');
+});
+
+test('商店連結關閉時（STORE_LINKS = false），產物沒有任何連往樂地滋的網址', { skip: STORE_LINKS && '商店連結目前開啟' }, async () => {
+  const bad = [];
+  for await (const e of walkAll(DIST)) if (/lodes\.com\.tw|data-ga-shop=/i.test(await readFile(e, 'utf-8'))) bad.push(path.relative(DIST, e));
+  assert.deepEqual(bad, []);
 });

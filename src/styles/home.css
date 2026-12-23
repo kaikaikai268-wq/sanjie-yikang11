@@ -51,7 +51,7 @@
 .partners { grid-column: 2; display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 2rem; }
 .partners p { flex: 1 1 18rem; margin: 0; font-size: var(--text-xs); color: var(--text-secondary); }
 .partners ul { list-style: none; padding: 0; margin: 0; display: flex; gap: 1rem; }
-.partners a { display: grid; place-items: center; width: 6rem; height: 6rem; background: var(--bg-page); }
+.partners li > * { display: grid; place-items: center; width: 6rem; height: 6rem; background: var(--bg-page); }
 .partners img { width: auto; height: 3.75rem; object-fit: contain; }
 .partners img.partner-logo-ymbiomed { height: 4.75rem; }
 

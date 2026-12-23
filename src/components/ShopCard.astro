@@ -2,14 +2,14 @@
 // 組合或單品的卡片：主圖連到站內商品頁，另有直連商店結帳的按鈕。選購頁與首頁共用。
 import Phrases from './Phrases.astro';
 import { u } from '../lib/url';
-import { SHOP_URL } from '../lib/env';
+import { storeUrl } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
 import type { ShopEntry } from '../lib/shop-pages';
 
 interface Props { entry: ShopEntry; placement: string }
 const { entry, placement } = Astro.props;
 const { item, page } = entry;
-const href = shoppingLink(item.url || SHOP_URL, `shop-${item.id}`);
+const href = shoppingLink(storeUrl(item.url), `shop-${item.id}`);
 ---
 <li class:list={['shop-card', `shop-card-${entry.kind}`]}>
   <a class="shop-card-link" href={u(`/shop/${item.id}/`)}>

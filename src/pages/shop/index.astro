@@ -17,7 +17,7 @@ const groups = [
   <section class="section"><div class="wrap shop-page">
     <header class="shop-heading">
       <h1 class="page-title">組合與單品</h1>
-      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的商品。點商品看介紹，按「點我購買」到{SHOP_SELLER.name} 官方商店下單。</p>
+      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的商品。{zoneHref ? `點商品看介紹，按「點我購買」到${SHOP_SELLER.name} 官方商店下單。` : '點商品看介紹。'}</p>
       {zoneHref && <a class="btn btn-primary shop-cta" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">點我到三傑益康專區 ↗</a>}
     </header>
 

@@ -5,7 +5,7 @@ import Base from '../layouts/Base.astro';
 import { u } from '../lib/url';
 import { getPublishedArticles, articleSlug } from '../lib/content';
 import { CONTACT } from '../data/site';
-import { SHOP_SELLER } from '../data/shop';
+import { SHOP_SELLER, STORE_LINKS } from '../data/shop';
 
 interface Faq { q: string; a: string; link?: { href: string; label: string; external?: boolean } }
 // 文章有公開才放連結，撤下或排程中的文章不會留下死連結。
@@ -16,9 +16,9 @@ const groups: { title: string; items: Faq[] }[] = [
   {
     title: '購買與售後',
     items: [
-      { q: '商品在哪裡買？', a: `在「產品」頁點商品的「點我購買」，會連到${SHOP_SELLER.name} 官方商店下單。`, link: { href: u('/shop/'), label: '看組合與單品' } },
+      { q: '商品在哪裡買？', a: STORE_LINKS ? `在「產品」頁點商品的「點我購買」，會連到${SHOP_SELLER.name} 官方商店下單。` : `由${SHOP_SELLER.name} 官方商店販售。`, link: { href: u('/shop/'), label: '看組合與單品' } },
       { q: '付款、出貨和發票由誰處理？', a: `由${SHOP_SELLER.name} 官方商店處理。三傑益康不經手付款、配送和發票。` },
-      { q: '要退換貨找誰？', a: `依${SHOP_SELLER.name} 官方商店的退換貨規定辦理，請直接聯絡商店。`, link: { href: SHOP_SELLER.site, label: `前往${SHOP_SELLER.name} 官方商店`, external: true } },
+      { q: '要退換貨找誰？', a: `依${SHOP_SELLER.name} 官方商店的退換貨規定辦理，請直接聯絡商店。`, link: STORE_LINKS ? { href: SHOP_SELLER.site, label: `前往${SHOP_SELLER.name} 官方商店`, external: true } : undefined },
       { q: '價格和優惠在哪裡看？', a: `以${SHOP_SELLER.name} 商店頁面為準。本站不寫價格。` },
     ],
   },

@@ -13,6 +13,10 @@
 | 商品頁內容（文字、桌機圖、手機圖） | 跑 `pnpm shop:import` 從商店重新匯入，產生 `src/data/shop-pages.json` 與 `public/media/shop/<id>/`；不要手改 |
 | 導覽列、頁首「線上購物」按鈕、頁尾結帳連結 | `src/layouts/Base.astro` |
 
+## 商店連結開關
+
+`src/data/shop.ts` 的 `STORE_LINKS`：`false` 時全站不放連往樂地滋的連結（購買按鈕、頁首與頁尾「線上購物」、專區入口、常見問題與合作夥伴的商店連結），文字仍寫明由樂地滋官方商店販售。`test/dist.test.mjs` 會檢查產物沒有漏掉的連結。要恢復改成 `true`。
+
 ## 商品頁內容從商店匯入
 
 商店改了銷售頁（換圖、改文字、加段落）後：
