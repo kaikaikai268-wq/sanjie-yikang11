@@ -8,7 +8,7 @@
 |---|---|
 | 三傑益康專區網址、分享碼 | `src/data/shop.ts` 的 `SHOP_DEFAULT_URL`、`SHOP_SHARE_CODE`；repository variable `PUBLIC_SHOP_URL` 有值時以它為準 |
 | 組合與單品（品名、內容、贈品、商店商品代碼） | `src/data/shop.ts` 的 `SHOP_BUNDLES`、`SHOP_SINGLES` |
-| 產品頁（組合與單品總覽） | `src/pages/shop/index.astro`；商品卡是 `src/components/ShopCard.astro`，首頁共用 |
+| 商品列表 | `src/pages/shop/index.astro`；商品卡是 `src/components/ShopCard.astro`，圖用去背包裝，見 `docs/home-photos.md` |
 | 商品頁版面 | `src/pages/shop/[id].astro`、`src/components/ShopBlocks.astro` |
 | 商品頁內容（文字、桌機圖、手機圖） | 跑 `pnpm shop:import` 從商店重新匯入，產生 `src/data/shop-pages.json` 與 `public/media/shop/<id>/`；不要手改 |
 | 導覽列、頁首「線上購物」按鈕、頁尾結帳連結 | `src/layouts/Base.astro` |

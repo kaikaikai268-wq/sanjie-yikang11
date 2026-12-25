@@ -40,7 +40,7 @@ export const ADVISOR = {
 export interface Partner { name: string; en: string; href?: string; logo: 'ymbiomed' | 'lodes'; summary: string }
 export const PARTNERS: Partner[] = [
   { name: '陽明生醫', en: 'YM Biomed', href: 'https://www.ymbiomed.com/', logo: 'ymbiomed', summary: '一家人系列益生菌與營養補給品。' },
-  { name: '樂地滋', en: 'Lodes', href: STORE_LINKS ? 'https://lodes.com.tw/' : undefined, logo: 'lodes', summary: '魚油、益生菌與營養補給品。本站的組合與單品由樂地滋官方商店販售與出貨。' },
+  { name: '樂地滋', en: 'Lodes', href: STORE_LINKS ? 'https://lodes.com.tw/' : undefined, logo: 'lodes', summary: '魚油、益生菌與營養補給品。' },
 ];
 
 export const COMPANY = {
@@ -72,18 +72,16 @@ export interface HealthEvent {
   title: string;
   place: string;
   summary: string;
-  program?: string[];
-  signup: string;
+  /** 報名方式；只在活動前顯示。 */
+  signup?: string;
 }
 export const EVENTS: HealthEvent[] = [
   {
     id: '2026-12-05',
-    date: '2026-12-05', weekday: '六', time: '下午 2:00 開始（1:30 報到）', start: '14:00',
+    date: '2026-12-05', weekday: '六', time: '下午 2:00', start: '14:00',
     title: '走到老活到老，健康好犀利',
-    place: '台北市中山區松江路206號12樓之4（惠群大廈）',
-    summary: '三傑益康第一場健康講座，主題是營養與關節保養。',
-    program: ['營養健康知識分享（特約健康顧問 羅揚）', '關節保養分享（物理治療師）', '問答與交流'],
-    signup: '本場名額已滿，網路報名已截止。下一場講座的消息會在官方 LINE 與 Facebook 公布。',
+    place: '台北市中山區',
+    summary: '三傑益康健康講座。',
   },
   {
     id: '2026-12-29',

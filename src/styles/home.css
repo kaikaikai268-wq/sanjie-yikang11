@@ -1,166 +1,278 @@
-/* 品牌首頁。顏色只用白、深藍、同色系淺藍，金色只做小點綴；每一區構圖不同。
- * --set-*：和商品照同色的底，讓照片邊緣接到頁面上看不出接縫（照片做法見 docs/home-photos.md）。 */
-:root {
-  --set-wall:  oklch(0.8644 0.0211 248.1);
-  --set-floor: oklch(0.9585 0.0076 241.7);
-  --set-navy:  oklch(0.3331 0.0687 250);
-  --set-table: oklch(0.4136 0.0784 249.2);
-  --on-navy-soft: oklch(0.9 0.02 245);
+/* 首頁（body.home）。顏色 token 在 site.css；圖片與改法見 docs/home-photos.md。 */
+
+.home {
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', sans-serif;
+  --font-serif: var(--font-sans);
+  --bar: 76px;
+  --x: max(clamp(1.25rem, 5vw, 5rem), calc((100vw - 105rem) / 2));
+  --cut: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  color: var(--ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  line-height: 1.75;
+  overflow-x: clip;
 }
-@supports not (color: oklch(0 0 0)) {
-  :root { --set-wall: #c8d4e0; --set-floor: #edf2f6; --set-navy: #173858; --set-table: #264e74; --on-navy-soft: #d6e0ea; }
+.home h1, .home h2, .home h3 { color: inherit; font-weight: 900; letter-spacing: -0.02em; margin: 0; }
+.home h2 { font-size: clamp(var(--text-2xl), 5.4vw, 5.6rem); line-height: 1.12; }
+.home p, .home ul { margin: 0; padding: 0; }
+.home ul { list-style: none; }
+.home main a { color: inherit; }
+.home :focus-visible { outline-color: currentColor; }
+.home [hidden] { display: none; }
+.home .go { display: inline-block; font-weight: 700; text-decoration: none; border-bottom: 3px solid currentColor; line-height: 1.5; }
+.home .go::after { content: ' →'; }
+.home a.go:hover, .home a:hover .go { border-color: var(--leaf); }
+
+/* ── 頁首：固定在上方（窄螢幕的漢堡選單在 site.css） ── */
+.home .site-header { position: sticky; top: 0; z-index: 20; border: 0; }
+.home .header-inner { max-width: none; min-height: var(--bar); height: var(--bar); padding: 0 var(--x); flex-wrap: nowrap; }
+.home .brand { color: var(--ink); gap: 0.75rem; font-weight: 900; }
+.home .site-header .brand-title { font-size: var(--text-base); letter-spacing: 0; }
+.home .site-header .brand-subtitle { display: none; }
+.home .nav { border: 0; gap: 0 clamp(1rem, 2.2vw, 2.1rem); flex-wrap: nowrap; }
+.home .nav a { color: var(--ink); font-size: var(--text-xs); border-bottom-width: 4px; white-space: nowrap; }
+.home .nav a:hover { color: var(--ink); border-bottom-color: var(--leaf); }
+
+/* ── 開頭：3 和 J 裡面放照片 ── */
+.top { height: calc(100svh - var(--bar)); min-height: 600px; max-height: 1000px; display: grid; grid-template-columns: auto 1fr; align-items: end; gap: clamp(1.25rem, 1.6vw, 2rem); padding: 0 var(--x) 4vh; }
+.top svg { display: block; height: min(100svh - 120px, 50vw, 960px); width: auto; }
+.top-nodes { fill: var(--leaf); stroke: var(--leaf); stroke-width: 13; }
+.top-nodes path { fill: none; }
+.top-nodes circle { stroke: none; }
+.top > div { padding-bottom: 9vh; }
+.home .top h1 { font-size: clamp(2.5rem, 4.9vw, 5.5rem); line-height: 1.18; white-space: nowrap; }
+.top h1 span { display: block; }
+
+/* ── 商品旋轉台：一個商品一個底色（--tint 在 site.css 的 [data-tint]） ── */
+.stage { --word: var(--on-brand); position: relative; height: calc(100svh - var(--bar)); min-height: 720px; max-height: 1000px; overflow: hidden; background: var(--tint); transition: background 0.45s; }
+.stage[data-tint='yangming-d3-20ml'] { --word: var(--stage-amber); }
+.stage::after { content: ''; position: absolute; z-index: 1; left: -12%; right: -12%; height: 900px; bottom: -640px; border-radius: 50%; background: var(--bg-page); }
+.home .stage h2 { position: absolute; z-index: 6; left: var(--x); top: 28px; font-size: clamp(var(--text-lg), 2.8vw, 2.6rem); }
+.stage button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.stage .stage-pause { position: absolute; z-index: 6; right: calc(var(--x) - 0.75rem); top: 22px; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; }
+.stage-pause span { width: 1rem; height: 1.15rem; border: solid currentColor; border-width: 0 0.3rem; }
+.stage-pause[data-state='paused'] span { width: 1.05rem; height: 1.25rem; border: 0; background: currentColor; clip-path: polygon(0 0, 100% 50%, 0 100%); }
+.stage-word { position: absolute; inset: 0 0 218px; display: grid; place-items: center; color: var(--word); font-weight: 900; font-size: clamp(6rem, min(28.6vw, 62vh), 34rem); line-height: 0.9; letter-spacing: -0.05em; white-space: nowrap; pointer-events: none; }
+.stage-word[data-len='4'] { font-size: clamp(6rem, min(21.5vw, 62vh), 28rem); }
+.stage-word[data-len='2'] { font-size: clamp(6rem, min(60vw, 62vh), 40rem); }
+.stage-ring { position: absolute; inset: 0; z-index: 3; touch-action: pan-y; }
+.stage-ring a { --to: 0vw; --size: 1; position: absolute; left: 50%; bottom: 210px; height: min(54vh, 520px); aspect-ratio: 0.9; transform: translateX(calc(-50% + var(--to))) scale(var(--size)); transform-origin: 50% 100%; transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1), opacity 0.4s; }
+.stage-ring img { position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); height: 100%; width: auto; max-width: none; filter: drop-shadow(0 22px 14px oklch(0.269 0.076 254 / 0.25)); user-select: none; -webkit-user-drag: none; }
+.stage-ring [data-pos='0'] { z-index: 9; }
+.stage-ring [data-pos='1'], .stage-ring [data-pos='-1'] { --to: 29vw; --size: 0.54; z-index: 8; }
+.stage-ring [data-pos='2'], .stage-ring [data-pos='-2'] { --to: 46vw; --size: 0.36; z-index: 7; }
+.stage-ring [data-pos='-1'] { --to: -29vw; }
+.stage-ring [data-pos='-2'] { --to: -46vw; }
+.stage-ring [data-pos^='off'] { --to: 62vw; --size: 0.2; opacity: 0; pointer-events: none; }
+.stage-ring [data-pos='off-left'] { --to: -62vw; }
+.stage-caption { position: absolute; z-index: 10; left: 0; right: 0; bottom: 100px; text-align: center; }
+.stage-caption a { display: inline-block; font-size: clamp(var(--text-lg), 2.6vw, 2.5rem); font-weight: 900; line-height: 1.4; text-decoration: none; }
+.stage-caption a::after { content: ' →'; color: var(--leaf); }
+.stage-pick { position: absolute; z-index: 10; left: var(--x); right: var(--x); bottom: 26px; display: flex; justify-content: center; gap: clamp(0.2rem, 0.6vw, 0.7rem); }
+.stage .stage-pick button { white-space: nowrap; font-weight: 700; font-size: clamp(var(--text-xs), 1.35vw, 1.3rem); line-height: 1.4; padding: 10px clamp(0.4rem, 0.9vw, 1rem); }
+.stage-pick button:hover { background: var(--bg-sage); }
+.stage-pick button[aria-pressed='true'] { background: var(--ink); color: var(--on-brand); clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)); }
+
+/* ── 多件商品：包裝站在色塊上，整塊都可以點 ── */
+.sets { display: grid; grid-template-columns: 1fr 1fr; }
+.set { --ground: 84px; position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(2.2rem, 4vw, 4rem) var(--x) var(--ground); min-height: 560px; background: linear-gradient(var(--tint) calc(100% - var(--ground) - 34px), var(--floor) 0); }
+.set:first-child { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1.75fr; align-items: end; min-height: 560px; }
+.set:first-child h3 { align-self: start; }
+@media (min-width: 821px) { .set:nth-child(2) { padding-right: clamp(1.25rem, 3vw, 3rem); } .set:nth-child(3) { padding-left: clamp(1.25rem, 3vw, 3rem); } }
+.home .set h3 { font-size: clamp(2.1rem, 3.9vw, 4rem); line-height: 1.18; }
+.set h3 .phrase { display: block; }
+.set h3 a { text-decoration: none; }
+.set h3 a::after { content: ''; position: absolute; inset: 0; z-index: 2; }
+.set ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(0.4rem, 1.4vw, 1.6rem); align-items: end; margin-top: 1.8rem; }
+.pack { --tall: clamp(190px, 17.2vw, 310px); position: relative; }
+.pack img { margin-inline: auto; height: var(--tall); width: auto; max-width: none; filter: drop-shadow(0 12px 7px oklch(0.269 0.076 254 / 0.27)); transition: transform 0.25s; }
+.set:hover .pack img { transform: translateY(-5px); }
+.pack-yangming-probiotic-30 { --tall: clamp(180px, 15.4vw, 280px); }
+.pack-yangming-d3-20ml { --tall: clamp(180px, 15.6vw, 285px); }
+.set:first-child .pack { --tall: clamp(270px, 24.6vw, 430px); }
+.set:first-child .pack-yangming-calcium-probiotic-30 { --tall: clamp(263px, 24vw, 420px); }
+.home .pack p { position: absolute; left: 50%; top: calc(100% + 1.2rem); transform: translateX(-50%); padding: 0.1rem 0.9rem; background: var(--bg-page); font-size: var(--text-xs); font-weight: 700; white-space: nowrap; }
+.sets-all { grid-column: 1 / -1; padding: clamp(1.6rem, 2.6vw, 2.6rem) var(--x); text-align: center; font-size: clamp(var(--text-base), 2.2vw, 2.1rem); font-weight: 900; line-height: 1.4; text-decoration: none; }
+.sets-all::after { content: ' →'; color: var(--leaf); }
+.sets-all:hover { background: var(--leaf-tint); }
+
+/* ── 下一場講座：12/5 現場照片鋪滿，日期放大 ── */
+.next { position: relative; height: calc(100svh - var(--bar)); min-height: 660px; max-height: 1050px; overflow: hidden; background: var(--ink); color: var(--on-brand); }
+.next img { width: 100%; height: 100%; object-fit: cover; object-position: 60% 0; }
+.next::after { content: ''; position: absolute; inset: 38% 0 0; background: linear-gradient(oklch(0.299 0.085 256 / 0), oklch(0.299 0.085 256 / 0.85) 52%, var(--ink-deep)); }
+.next-body { position: absolute; z-index: 2; left: var(--x); right: var(--x); bottom: 44px; }
+.home .next h2 { font-size: clamp(var(--text-lg), 2.7vw, 2.6rem); }
+.next-event { display: grid; grid-template-columns: auto 1fr; column-gap: clamp(1.8rem, 4vw, 4.5rem); align-items: end; text-decoration: none; }
+.next-label { grid-column: 1 / -1; font-weight: 700; font-size: clamp(var(--text-sm), 1.7vw, 1.6rem); }
+.next-day { font-weight: 900; font-size: clamp(6.8rem, 16.5vw, 17rem); line-height: 0.92; letter-spacing: -0.06em; }
+.next-facts { font-weight: 700; font-size: clamp(1.35rem, 2vw, 1.95rem); line-height: 1.5; padding-bottom: 0.35em; }
+.next-facts > span { display: block; }
+.next-facts b { display: block; font-weight: 900; font-size: clamp(2.2rem, 4.3vw, 4.4rem); line-height: 1.2; letter-spacing: -0.02em; }
+.next-event:hover .next-facts b { text-decoration: underline; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+.home .next-none { font-weight: 900; font-size: clamp(var(--text-xl), 4.3vw, 4.4rem); line-height: 1.3; margin-top: 0.4em; max-width: 14em; }
+
+.recap { display: grid; grid-template-columns: 1.32fr 1fr 1fr; }
+.recap img { width: 100%; height: 100%; object-fit: cover; max-height: 600px; min-height: 440px; }
+.recap img:first-child { object-position: 70% 50%; }
+.recap-second { object-position: 30% 50%; }
+.recap > div { padding: clamp(1.8rem, 3.2vw, 3.4rem); align-self: center; }
+.home .recap h2 { font-size: clamp(var(--text-xl), 3.2vw, 3.2rem); line-height: 1.25; margin: 0 0 0.8rem; }
+.recap h2 a { text-decoration: none; }
+.recap h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
+.recap p { font-weight: 700; font-size: clamp(var(--text-sm), 1.7vw, 1.6rem); }
+
+/* ── 品牌理念：三個 J，字放在 J 的空位 ── */
+.values { background: var(--leaf-tint); padding: clamp(4.4rem, 8vw, 8rem) var(--x); }
+.values-letters { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.25rem, 4.4vw, 5rem); }
+.home .values-letters { margin-top: clamp(1.25rem, 3vw, 2.9rem); }
+.values-letters li { position: relative; }
+.values-letters svg { display: block; width: 100%; height: auto; }
+.values-letters p { position: absolute; left: 0; top: 0; font-weight: 700; font-size: clamp(var(--text-sm), 2vw, 1.95rem); line-height: 1.1; }
+.values-letters b { display: block; font-weight: 900; font-size: clamp(var(--text-2xl), 7.2vw, 7.4rem); line-height: 1; letter-spacing: -0.05em; margin-bottom: 0.9rem; }
+.values-letters p span { display: block; }
+.values-story { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(1.9rem, 6vw, 7rem); margin-top: clamp(3rem, 6vw, 6rem); }
+.home .values-lead { font-weight: 900; font-size: clamp(var(--text-lg), 2.55vw, 2.75rem); line-height: 1.5; text-wrap: balance; }
+.values-story div > p { margin-bottom: 1.1rem; }
+.values-partners { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.8rem; margin-top: 2.6rem; }
+.home .values-partners h3 { width: 100%; font-size: var(--text-sm); letter-spacing: 0; }
+.values-partners img { width: auto; height: 138px; }
+.values-partners img[alt='樂地滋'] { height: 108px; }
+
+/* ── 健康知識：照片大小錯開 ── */
+.reading { padding: clamp(5.6rem, 11vw, 11rem) var(--x); display: grid; grid-template-columns: repeat(24, 1fr); row-gap: clamp(3.8rem, 6vw, 6.2rem); }
+.reading-head { grid-column: 1 / 12; grid-row: 1; }
+.reading-head .go { margin-top: 1.4rem; }
+.reading article a { display: block; text-decoration: none; }
+.reading-image { display: block; overflow: hidden; aspect-ratio: 1; }
+.reading-image img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; }
+.reading a:hover .reading-image img { transform: scale(1.04); }
+.reading a:hover h3 { text-decoration: underline; text-underline-offset: 6px; }
+.home .reading h3 { font-weight: 700; font-size: clamp(1.45rem, 1.9vw, 1.85rem); line-height: 1.5; letter-spacing: 0; margin-top: 1.1rem; }
+.reading article:nth-of-type(1) { grid-column: 12 / 25; grid-row: 1; }
+.reading article:nth-of-type(2) { grid-column: 1 / 9; grid-row: 1; margin-top: clamp(14rem, 23vw, 24rem); }
+.reading article:nth-of-type(3) { grid-column: 3 / 10; }
+.reading article:nth-of-type(4) { grid-column: 13 / 22; margin-top: 7vw; }
+.reading article:nth-of-type(5) { grid-column: 1 / 13; }
+.reading article:nth-of-type(6) { grid-column: 16 / 25; margin-top: 9vw; }
+.reading article:nth-of-type(1) .reading-image, .reading article:nth-of-type(5) .reading-image { aspect-ratio: 3 / 2; }
+.reading article:nth-of-type(3) .reading-image { aspect-ratio: 4 / 5; }
+.reading article:nth-of-type(4) .reading-image { aspect-ratio: 4 / 3; }
+
+/* ── 官方 LINE 與頁尾連成一塊深藍 ── */
+.line-cta { background: var(--ink); color: var(--on-brand); padding: clamp(3.8rem, 7vw, 7.5rem) var(--x) clamp(3rem, 4vw, 4.5rem); display: grid; grid-template-columns: auto 1fr; gap: clamp(1.8rem, 5vw, 5.6rem); align-items: end; }
+.line-cta > img { width: clamp(210px, 21vw, 320px); }
+.home .line-cta h2 { font-size: clamp(var(--text-2xl), 6.6vw, 6.8rem); line-height: 1.08; }
+.home .line-button { margin-top: 1.6rem; padding: 0.7rem 2.6rem 0.7rem 0.7rem; color: var(--ink); font-size: clamp(var(--text-base), 2vw, 1.9rem); }
+.home .site-footer { background: var(--ink); color: var(--on-brand); border: 0; padding-top: 0; margin-top: -1px; }
+.home .site-footer a { color: var(--on-brand); text-decoration-color: oklch(1 0 0 / 0.4); }
+.home .site-footer a:hover { text-decoration-color: currentColor; }
+.home .site-footer .wrap { max-width: none; padding-inline: var(--x); }
+.home .footer-inner { position: relative; padding-top: 2.5rem; }
+.home .footer-inner::before { content: ''; position: absolute; top: 0; inset-inline: var(--x); border-top: 1px solid oklch(1 0 0 / 0.3); }
+.home .footer-inner > div:first-child { display: none; }
+.home .footer-cols { width: 100%; justify-content: space-between; gap: 2rem 3rem; }
+.home .site-footer .footer-nav-title { font-size: var(--text-sm); color: var(--on-brand); }
+.home .footer-legal::before { inset-inline: var(--x); border-color: oklch(1 0 0 / 0.3); }
+
+/* ── 平板橫向 ── */
+@media (min-width: 821px) and (max-width: 1100px) {
+  .set:first-child { grid-template-columns: 1fr; min-height: 0; }
+  .recap { grid-template-columns: 1fr 1fr; column-gap: 8px; }
+  .recap > div { grid-column: 1 / -1; order: 3; padding-inline: var(--x); }
+  .home .nav-search > span:not(.site-icon) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
-main h2 { font-size: clamp(var(--text-xl), 4.4vw, var(--text-3xl)); line-height: 1.2; margin: 0; }
-
-/* 文字連結與按鈕：左下角弧線取自 3J 的 J 字勾，全站只在按鈕出現。 */
-.go { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; padding-bottom: 0.15rem; font-size: var(--text-xs); font-weight: 700; color: var(--navy); text-decoration: none; background: linear-gradient(var(--gold-bright), var(--gold-bright)) 0 100% / 2.5rem 3px no-repeat; transition: background-size 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-.go:hover { color: var(--navy); background-size: 100% 3px; }
-.line-btn { display: inline-flex; align-items: center; justify-content: space-between; gap: 2.5rem; min-height: 3.75rem; padding: 0.5rem 1.25rem 0.5rem 2rem; background: var(--bg-page); color: var(--navy-deep); border-bottom-left-radius: 1.9rem; font-size: var(--text-sm); font-weight: 700; text-decoration: none; transition: background-color 0.2s; }
-.line-btn:hover { background: var(--gold-bright); color: var(--navy-deep); }
-
-/* 一、做什麼＋單品層架：層架橫貫整個畫面，八款單品直接點進商品頁。 */
-.shelf { container-type: inline-size; background: linear-gradient(var(--set-wall) 0 70%, var(--bg-page) 70%); }
-.shelf-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 1.25rem 3rem; padding-block: clamp(1.75rem, 3.4vw, 3.25rem) 0; }
-.shelf h1 { grid-column: 1 / -1; margin: 0; font-size: clamp(3.25rem, 8.2vw, 6.05rem); font-weight: 700; line-height: 1.12; letter-spacing: 0; color: var(--navy-deep); text-wrap: initial; }
-.shelf-intro { max-width: 27em; margin: 0; font-size: var(--text-sm); color: var(--navy-deep); }
-.shelf-next { display: grid; padding-left: 1.25rem; border-left: 3px solid var(--gold); font-size: var(--text-xs); line-height: 1.5; color: var(--navy-deep); text-decoration: none; }
-.shelf-next b { font-family: var(--font-serif); font-size: var(--text-base); }
-.shelf-next:hover b { text-decoration: underline; text-underline-offset: 0.2em; }
-.shelf-row { list-style: none; margin: 0; padding: 0; display: flex; }
-.shelf-item { flex: var(--ratio, 0.75) 1 0; min-width: 0; }
-.shelf-yangming-probiotic-30 { --ratio: 0.8056; }
-.shelf-yangming-calcium-probiotic-30 { --ratio: 0.8111; }
-.shelf-yangming-joint-30 { --ratio: 0.7778; }
-.shelf-yangming-enzyme-60 { --ratio: 0.6722; }
-.shelf-yangming-vision-30 { --ratio: 0.7889; }
-.shelf-yangming-d3-20ml { --ratio: 0.6667; }
-.shelf-yangming-toothpaste-120g { --ratio: 0.6; }
-.shelf-lodes-fish-oil-60 { --ratio: 0.6389; }
-.shelf-item a { display: block; height: 100%; background: var(--bg-page); color: var(--navy-deep); text-decoration: none; }
-/* 高度統一算好（100 ÷ 八張寬高比總和），層架邊緣才不會差 1px。 */
-.shelf-item img { width: 100%; height: 17.357cqw; object-fit: fill; background: var(--set-wall); }
-/* 層架前緣 */
-.shelf-label { display: block; padding: 1rem 0.5rem 0 1.1rem; border-top: 0.6rem solid var(--navy); font-size: var(--text-xs); line-height: 1.45; }
-.shelf-label b { display: block; font-family: var(--font-serif); font-size: var(--text-xs); word-break: keep-all; overflow-wrap: anywhere; }
-.shelf-label span { display: inline-block; color: var(--text-secondary); }
-.shelf-item a:hover b { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
-
-/* 二、組合：深藍桌面橫向相連，三組並排。 */
-.sets { margin-top: clamp(2.5rem, 4vw, 4rem); overflow: clip; background: linear-gradient(var(--set-navy) 0 40%, var(--set-table) 40%); color: var(--on-brand); }
-.sets-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.5rem 2rem; padding-top: clamp(2.5rem, 5vw, 4.5rem); }
-.sets h2 { color: inherit; }
-.sets-all { display: inline-flex; align-items: center; gap: 0.6rem; min-height: 3rem; font-size: var(--text-xs); font-weight: 700; color: var(--on-brand); text-underline-offset: 0.35em; }
-.sets-all:hover { color: var(--gold-bright); }
-.sets-stage { container-type: inline-size; padding: 0; width: min(100% - 2.5rem, var(--wrap) - 2.5rem); max-width: none; }
-.sets-row { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
-/* 桌面線延伸到視窗兩側 */
-.sets-row::before { content: ""; position: absolute; top: 0; left: calc(50% - 50vw); width: 100vw; height: 25cqw; background: url("../assets/published-site/home/sets-strip.png") 0 0 / auto 100% repeat-x; }
-.sets-row a { position: relative; display: block; height: 100%; background: linear-gradient(var(--set-navy) 0 25%, var(--set-table) 25%); color: inherit; text-decoration: none; }
-.sets-row img { width: 100%; height: 25cqw; object-fit: fill; }
-.sets-text { display: grid; gap: 0.6rem; padding: 0.5rem 1.25rem clamp(2.5rem, 4.5vw, 4rem) 0; font-size: var(--text-xs); line-height: 1.6; color: var(--on-navy-soft); }
-.sets-text b { font-family: var(--font-serif); font-size: clamp(var(--text-base), 2vw, var(--text-lg)); line-height: 1.4; color: var(--on-brand); }
-.sets-line { display: block; }
-@media (min-width: 761px) { .sets-text b .phrase { display: block; } } /* 三組都兩行，下面的內容才對齊 */
-.sets-gift { color: var(--gold-bright); font-weight: 700; }
-.sets-row a:hover b { text-decoration: underline; text-decoration-color: var(--gold-bright); text-decoration-thickness: 3px; text-underline-offset: 0.3em; }
-
-/* 三、講座：大照片往左出血到視窗邊，標題與下一場在右。 */
-.talks { --gutter: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); padding-bottom: clamp(3.5rem, 7vw, 6.5rem); overflow: clip; }
-.talks-top { display: grid; grid-template-columns: minmax(0, 1.62fr) minmax(0, 1fr); }
-.talks-main { width: 100%; height: 100%; aspect-ratio: 1.48; object-fit: cover; object-position: 100% 50%; }
-.talks-head { display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding: clamp(2rem, 5vw, 4.5rem) var(--gutter) 0 clamp(1.5rem, 3.4vw, 3.25rem); }
-.talks-head h2 { font-size: clamp(var(--text-xl), 5vw, 4.5rem); line-height: 1.18; }
-.talks-head dl { margin: 0; font-size: var(--text-xs); line-height: 1.6; padding-top: 1rem; border-top: 3px solid var(--gold); }
-.talks-head dt { color: var(--gold); font-weight: 700; }
-.talks-head dd { margin: 0; display: grid; }
-.talks-head dd b { font-family: var(--font-serif); font-size: var(--text-lg); line-height: 1.5; color: var(--navy-deep); }
-.talks-recap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.8fr) minmax(0, 1fr); gap: clamp(1.25rem, 2.6vw, 2.25rem); padding-top: clamp(1.25rem, 2.6vw, 2.25rem); }
-.talks-recap img { width: 100%; height: clamp(14rem, 23vw, 20rem); object-fit: cover; }
-.talks-recap h3 { font-size: var(--text-lg); line-height: 1.4; margin-bottom: 0.6rem; }
-.talks-recap p, .talks-recap ul { font-size: var(--text-xs); line-height: 1.7; margin: 0 0 0.75rem; }
-.talks-recap ul { padding-left: 1.1em; }
-
-/* 四、品牌理念 3J：直排三個詞，配講座工作照。 */
-.brand3j { background: var(--bg-sage); padding-block: clamp(3.5rem, 7vw, 6.5rem); }
-.brand3j .wrap { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(2rem, 3.5vw, 3rem) clamp(2rem, 6vw, 5.5rem); }
-.brand3j-words { display: flex; flex-direction: column; justify-content: space-between; }
-.brand3j-words h2 { font-size: var(--text-lg); margin-bottom: 1.75rem; }
-.brand3j-words ul { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: 1rem; }
-.brand3j-words li { display: grid; justify-items: start; gap: 1rem; }
-.brand3j-zh { writing-mode: vertical-rl; font-family: var(--font-serif); font-size: clamp(4.25rem, 10.6vw, 8.4rem); font-weight: 700; line-height: 1; color: var(--navy); }
-.brand3j-en { font-family: var(--font-serif); font-size: clamp(var(--text-xs), 2vw, var(--text-lg)); font-weight: 600; line-height: 1; color: var(--navy); }
-.brand3j-en b { font-size: clamp(var(--text-lg), 3.2vw, 2.8rem); color: var(--gold); }
-.brand3j-photo { width: 100%; height: 100%; max-height: 34rem; object-fit: cover; object-position: 50% 40%; }
-.brand3j-story p { font-size: var(--text-sm); line-height: 1.85; }
-.brand3j-story p:first-child { font-family: var(--font-serif); font-size: var(--text-base); font-weight: 600; line-height: 1.7; color: var(--navy-deep); }
-.brand3j-partners h3 { font-family: var(--font-sans); font-size: var(--text-xs); margin-bottom: 0.9rem; }
-.brand3j-partners ul { list-style: none; margin: 0 0 1rem; padding: 0; display: flex; gap: 1rem; }
-.brand3j-partners li { flex: 1 1 0; display: grid; place-items: center; height: 9rem; background: var(--bg-page); }
-.brand3j-partners img { width: auto; height: 5.5rem; object-fit: contain; }
-.brand3j-partners img.partner-logo-ymbiomed { height: 7rem; }
-.brand3j-partners p { font-size: var(--text-xs); }
-
-/* 五、健康知識：第一篇照片往右出血，另外兩篇橫排。 */
-.reading { --gutter: max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); padding-block: clamp(3.5rem, 7vw, 6.5rem); overflow: clip; }
-.reading-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 0.75rem 2rem; margin-bottom: clamp(1.75rem, 3vw, 2.75rem); }
-.reading > ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 4vw, 3.5rem); }
-.reading li { display: grid; grid-template-columns: minmax(0, 1fr) clamp(8rem, 15vw, 13rem); gap: 1.5rem; align-items: start; }
-.reading li:first-child { grid-column: 1 / -1; grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-left: var(--gutter); }
-.reading li:nth-child(2) { padding-left: var(--gutter); }
-.reading li:nth-child(3) { padding-right: var(--gutter); }
-.reading-image { display: block; overflow: hidden; }
-.reading-image img { width: 100%; aspect-ratio: 1; object-fit: cover; transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-.reading li:first-child img { aspect-ratio: 2 / 1; }
-.reading li:hover .reading-image img { transform: scale(1.02); }
-.reading h3 { font-size: var(--text-base); line-height: 1.5; }
-.reading li:first-child h3 { font-size: clamp(var(--text-lg), 3vw, 2.5rem); line-height: 1.4; }
-.reading h3 a { color: var(--navy); text-decoration: none; }
-.reading h3 a:hover { text-decoration: underline; text-decoration-color: var(--gold); text-decoration-thickness: 3px; }
-.reading li p { font-size: var(--text-xs); color: var(--text-secondary); line-height: 1.8; margin: 0; }
-
-/* 六、官方 LINE：電腦掃 QR 碼，手機直接按。 */
-.line-cta { background: var(--navy-deep); color: var(--on-brand); padding-block: clamp(2.75rem, 5vw, 4.5rem); }
-.line-cta .wrap { display: flex; align-items: center; justify-content: space-between; gap: 2rem 4rem; }
-.line-cta h2 { color: inherit; margin-bottom: 0.75rem; }
-.line-cta p { font-size: var(--text-sm); margin-bottom: 1.75rem; }
-.line-cta .go { margin-left: 2rem; color: inherit; }
-.line-cta figure { margin: 0; flex: none; text-align: center; font-size: var(--text-xs); }
-.line-cta figure img { width: 11rem; margin-bottom: 0.6rem; image-rendering: pixelated; }
-
-/* 平板與手機：層架改成可以左右滑。 */
-@media (max-width: 1000px) {
-  .shelf { container-type: inline-size; background: var(--set-wall); }
-  .shelf-row { overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: var(--navy) transparent; background: var(--bg-page); }
-  .shelf-item { flex: none; width: calc(var(--shelf-h) * var(--ratio, 0.75)); scroll-snap-align: start; }
-  .shelf-row { --shelf-h: 20rem; }
-  .shelf-item img { height: var(--shelf-h); }
-  .shelf-label { padding-bottom: 1rem; }
-  .sets { margin-top: 0; }
+/* ── 平板直向 ── */
+@media (min-width: 821px) and (max-aspect-ratio: 1 / 1) {
+  .top { height: auto; max-height: none; grid-template-columns: 1fr; padding-top: 1.5rem; padding-bottom: 3.75rem; }
+  .top svg { width: 100%; height: auto; }
+  .top > div { padding-bottom: 0; }
+  .home .top h1 { font-size: clamp(2.5rem, 9vw, 8rem); }
+  .stage, .next { height: 78svh; }
+  .stage-word, .stage-word[data-len] { inset: 84px 0 auto; height: 25vw; font-size: clamp(6rem, 21vw, 14rem); }
+  .stage-word[data-len='3'] { font-size: clamp(6rem, 27vw, 18rem); }
+  .stage-ring a { height: 37svh; bottom: 224px; }
+  .stage::after { bottom: -622px; }
+  .stage-caption { bottom: 124px; }
+  .stage-pick { flex-wrap: wrap; bottom: 18px; }
 }
-@media (max-width: 760px) {
-  .shelf-head { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; padding-top: 1.5rem; }
-  .shelf h1 { font-size: clamp(2.75rem, 14.6vw, 5.5rem); }
-  .shelf-row { --shelf-h: 17rem; }
-  .sets-stage { width: 100%; }
-  .sets-row { grid-template-columns: minmax(0, 1fr); }
-  .sets-row::before { display: none; }
-  .sets-row a { background: var(--set-table); }
-  .sets-row img { height: 75cqw; }
-  .sets-text { padding: 0.25rem 1.25rem 2.75rem; }
-  .talks-top, .brand3j .wrap { grid-template-columns: minmax(0, 1fr); }
-  .talks-head { padding: 1.75rem 1.25rem 0.75rem; gap: 1.25rem; }
-  .talks-main { height: auto; aspect-ratio: 4 / 3; }
-  .talks-recap { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
-  .talks-recap > div { grid-column: 1 / -1; order: 3; padding-top: 0.75rem; }
-  .talks-recap img { height: 44vw; }
-  .brand3j-photo { width: 100vw; max-width: none; margin-left: -1.25rem; height: auto; aspect-ratio: 1.1; }
-  .brand3j-zh { font-size: clamp(4.25rem, 21vw, 8rem); }
-  .reading > ul { grid-template-columns: minmax(0, 1fr); }
-  .reading li:nth-child(n + 2) { padding-inline: 1.25rem; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 1rem; }
-  .reading li:nth-child(n + 2) p { display: none; }
-  .reading li:first-child { grid-template-columns: minmax(0, 1fr); padding: 0; gap: 1.25rem; }
-  .reading li:first-child > div { padding-inline: 1.25rem; order: 2; }
-  .reading li:first-child img { aspect-ratio: 3 / 2; }
-  .line-cta figure { display: none; }
-  .line-btn { width: 100%; }
+
+/* ── 手機與小平板：自己的排法 ── */
+@media (max-width: 820px) {
+  .home { --bar: 64px; }
+  .home .brand img { width: 46px; }
+  .top { display: block; height: auto; min-height: 0; max-height: none; padding: 0 0 2.75rem; }
+  .top svg { width: calc(100% - 20px); height: auto; margin: 0 8px 0 12px; }
+  .top > div { padding: 0 var(--x); }
+  .home .top h1 { font-size: clamp(2.25rem, 12.6vw, 6.5rem); margin-top: 1rem; }
+
+  .stage { min-height: 706px; max-height: 860px; }
+  .home .stage h2 { top: 16px; }
+  .stage .stage-pause { top: 10px; }
+  .stage-word, .stage-word[data-len] { inset: 62px 0 auto; height: 34vw; font-size: clamp(4.5rem, 24vw, 12rem); }
+  .stage-word[data-len='3'] { font-size: clamp(6rem, 32vw, 15rem); }
+  .stage-word[data-len='2'] { font-size: clamp(7rem, 48vw, 18rem); }
+  .stage::after { left: -60%; right: -60%; bottom: -578px; }
+  .stage-ring a { height: min(40svh, 340px); bottom: 304px; }
+  .stage-ring [data-pos='1'] { --to: 58vw; --size: 0.44; }
+  .stage-ring [data-pos='-1'] { --to: -58vw; --size: 0.44; }
+  .stage-ring [data-pos='2'] { --to: 100vw; opacity: 0; }
+  .stage-ring [data-pos='-2'] { --to: -100vw; opacity: 0; }
+  .stage-caption { bottom: 226px; }
+  .stage-pick { left: 14px; right: 14px; bottom: 16px; display: grid; grid-template-columns: 1.35fr 1fr; gap: 0 6px; }
+  .stage .stage-pick button { text-align: left; padding: 11px 10px; }
+
+  .sets { display: block; }
+  .set, .set:first-child { --ground: 74px; display: block; min-height: 0; padding: 2.4rem max(14px, calc(var(--x) - 6px)) var(--ground); }
+  .home .set h3 { padding: 0 6px; }
+  .set:first-child h3 .phrase { display: inline-block; }
+  .set ul { gap: 6px; margin-top: 1.4rem; }
+  .pack, .set:first-child .pack { --tall: min(41vw, 300px); }
+  .set:first-child .pack-yangming-calcium-probiotic-30, .pack-yangming-probiotic-30 { --tall: min(39.5vw, 290px); }
+  .pack-lodes-fish-oil-60 { --tall: min(42vw, 305px); }
+  .pack-yangming-probiotic-30 { --tall: min(35vw, 270px); }
+  .home .pack p { top: calc(100% + 0.9rem); }
+  .sets-all { display: block; }
+
+  .next { min-height: 700px; }
+  .next img { height: 76%; object-position: 50% 0; }
+  .next::after { inset: 32% 0 0; background: linear-gradient(oklch(0.299 0.085 256 / 0), var(--ink-deep) 58%); }
+  .next-body { bottom: 28px; }
+  .next-event { display: block; }
+  .next-label, .next-day { display: block; }
+  .next-day { font-size: clamp(6rem, 35.5vw, 18rem); margin: 2px 0 24px -4px; }
+  .next-facts { display: block; padding: 0; }
+
+  .recap { grid-template-columns: 1fr; }
+  .recap img { min-height: 0; max-height: none; aspect-ratio: 4 / 3; }
+  .recap-second { aspect-ratio: 5 / 4; object-position: 20% 20%; }
+  .recap > div { padding: 2.1rem var(--x) 2.5rem; }
+
+  .values-letters { display: block; position: relative; height: 153vw; }
+  .values-letters li { position: absolute; width: 44vw; }
+  .values-letters li:nth-child(2) { right: 0; top: 42vw; }
+  .values-letters li:nth-child(3) { top: 84vw; }
+  .values-letters b { font-size: clamp(2.6rem, 13.4vw, 7rem); margin-bottom: 0.5rem; }
+  .values-story { grid-template-columns: 1fr; }
+  .home .values-lead { font-size: clamp(1.35rem, 6.6vw, 2.4rem); }
+
+  .reading { display: block; padding: 5rem 0 3.5rem; }
+  .reading-head { padding: 0 var(--x); margin-bottom: 2.3rem; }
+  .reading article { margin-bottom: 3.1rem; }
+  .reading article:nth-of-type(n) { margin-top: 0; }
+  .reading article:nth-of-type(1) { padding-left: 14vw; }
+  .reading article:nth-of-type(2) { width: 66%; }
+  .reading article:nth-of-type(3) { width: 62%; margin-left: 38%; }
+  .reading article:nth-of-type(4) { width: 86%; }
+  .reading article:nth-of-type(5) { width: 72%; margin-left: 28%; }
+  .reading article:nth-of-type(6) { width: 64%; }
+  .reading article:nth-of-type(odd) h3 { padding-right: var(--x); }
+  .reading article:nth-of-type(even) h3 { padding-left: var(--x); }
+
+  .line-cta { grid-template-columns: 1fr; }
+  .line-cta > div { order: -1; }
+  .line-cta > img { width: 200px; }
+  .home .footer-cols { flex-direction: column; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage, .stage-ring a, .reading-image img { transition: none; }
 }

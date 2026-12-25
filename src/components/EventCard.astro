@@ -1,5 +1,5 @@
 ---
-// 講座場次卡：近期場次放在金色底，活動回顧放在深藍底；文字顏色跟著外層。相片用 slot="media"。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
+// 講座場次卡：近期場次放在金色底，活動回顧放在深藍底；文字顏色跟著外層。相片用 slot="media"。辦過的場次只放日期時間、名稱與照片（業主 2026-12-25 要求）。data-event-date 讓瀏覽器在活動日過後把標籤改成「已舉辦」。
 import { shortDate } from '../lib/events';
 import type { HealthEvent } from '../data/site';
 interface Props { event: HealthEvent; past?: boolean; headingLevel?: 'h2' | 'h3' }
@@ -8,29 +8,24 @@ const Heading = headingLevel;
 const [year] = event.date.split('-');
 ---
 <li class:list={['event-card', past && 'is-past events-past-card']} id={`event-${event.id}`} data-event-date={event.date}>
-  <p class="event-date"><span class="event-day">{shortDate(event.date)}</span><span>{year}・週{event.weekday}</span></p>
+  <p class="event-date"><span class="event-day">{shortDate(event.date)}</span><span>{year} 星期{event.weekday} {event.time}</span></p>
   <div class="event-body">
     <p class="event-status" data-event-status>{past ? '已舉辦' : '即將舉辦'}</p>
     <Heading class="event-title">{event.title}</Heading>
-    <p class="event-summary">{event.summary}</p>
-    <dl class="event-facts">
-      <div><dt>時間</dt><dd>{event.time}</dd></div>
-      <div><dt>地點</dt><dd>{event.place}</dd></div>
-    </dl>
-    {event.program && <ul class="event-program">{event.program.map((item) => <li>{item}</li>)}</ul>}
-    {!past && <p class="event-signup" data-event-signup>{event.signup}</p>}
+    {!past && <p class="event-place" data-event-before>{event.place}</p>}
+    {!past && event.signup && <p class="event-place" data-event-before>{event.signup}</p>}
   </div>
   <div class="event-media"><slot name="media" /></div>
 </li>
 <script>
-  // 活動日過後（台北時間），未重新建置前也把標籤改成「已舉辦」並拿掉報名說明。
+  // 活動日過後（台北時間），未重新建置前也把標籤改成「已舉辦」並拿掉地點與報名說明。
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
   document.querySelectorAll<HTMLElement>('[data-event-date]').forEach((card) => {
     if ((card.dataset.eventDate ?? '') >= today) return;
     card.classList.add('is-past');
     const status = card.querySelector('[data-event-status]');
     if (status) status.textContent = '已舉辦';
-    card.querySelector('[data-event-signup]')?.remove();
+    card.querySelectorAll('[data-event-before]').forEach((line) => line.remove());
   });
 </script>
 <style>
@@ -40,13 +35,7 @@ const [year] = event.date.split('-');
   .event-day { font-family: var(--font-serif); font-size: clamp(6rem, 15vw, 15rem); font-weight: 700; line-height: 0.85; padding-bottom: 0.16em; letter-spacing: -0.05em; font-variant-numeric: lining-nums; }
   .event-status { display: none; }
   .event-title { font-size: clamp(var(--text-lg), 3.4vw, var(--text-2xl)); margin-bottom: 0.75rem; color: inherit; }
-  .event-summary { font-size: var(--text-sm); line-height: 1.8; max-width: 36rem; }
-  .event-facts { margin: 0 0 0.75rem; display: grid; gap: 0.35rem; font-size: var(--text-sm); }
-  .event-facts div { display: grid; grid-template-columns: 3rem minmax(0, 1fr); gap: 0.75rem; }
-  .event-facts dt { font-weight: 700; }
-  .event-facts dd { margin: 0; }
-  .event-program { word-break: keep-all; margin: 0; list-style: disc; padding-left: 1.25rem; font-size: var(--text-sm); line-height: 1.75; }
-  .event-signup { font-size: var(--text-sm); margin: 0; }
+  .event-place { font-size: var(--text-sm); margin: 0; }
   .event-media:empty { display: none; }
 
   .events-past-card .event-day { color: var(--gold-bright); }

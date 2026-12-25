@@ -67,7 +67,7 @@ try {
     if (!STORE_LINKS) assert.ok(!/shop\.example|lodes\.com\.tw|data-ga-shop=/.test(home + shopPage), '商店連結關閉時，首頁與選購頁沒有商店連結');
     const deepLinks = [...shopPage.matchAll(/href="(https:\/\/lodes\.com\.tw\/products\/[^"]+)"[^>]*data-ga-shop="([^"]+)"/g)];
     if (STORE_LINKS) assert.ok(deepLinks.length >= [...SHOP_BUNDLES, ...SHOP_SINGLES].filter((item) => item.url).length && deepLinks.every(([, href]) => href.includes('share=') && href.includes('utm_source=3jwellness')), '每個組合與單品直連商店商品頁，保留分享碼與來源標記');
-    assert.ok(shopPage.includes(`href="${base}/shop/bundle-c1/"`) && shopPage.includes(`src="${base}/media/shop/bundle-c1/cover.webp"`), '選購頁的商品卡有主圖並連到站內商品頁');
+    assert.ok(shopPage.includes(`href="${base}/shop/bundle-c1/"`) && shopPage.includes('data-tint="bundle-c1"'), '選購頁的商品卡有去背包裝並連到站內商品頁');
     const detail = await readFile(path.join(dist, 'shop/bundle-c1/index.html'), 'utf8');
     if (STORE_LINKS) assert.ok(detail.includes('data-shop-placement="shop-detail"') && /href="https:\/\/lodes\.com\.tw\/products\/[^"]*share=[^"]*"/.test(detail), '商品頁的購買按鈕直連商店結帳並保留分享碼');
     assert.ok(detail.includes(`media="(max-width: 767px)" srcset="${base}/media/shop/bundle-c1/`), '商品頁圖片在手機換成商店的手機版圖');

@@ -3,6 +3,7 @@
 import Base from '../layouts/Base.astro';
 import EventCard from '../components/EventCard.astro';
 import EventGallery from '../components/EventGallery.astro';
+import LineButton from '../components/LineButton.astro';
 import Icon from '../components/Icon.astro';
 import { splitEvents } from '../lib/events';
 import { eventPhotos } from '../data/event-photos';
@@ -33,7 +34,6 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   <section class="events-top"><div class="wrap">
     <header>
       <h1 class="events-title">講座<br />活動</h1>
-      <p>三傑益康與社區、里辦公室合辦健康講座，主題是營養與日常保養，講座最後開放提問。</p>
     </header>
     {upcoming.length > 0 && (
       <section class="events-upcoming" aria-labelledby="events-upcoming">
@@ -55,9 +55,9 @@ const eventSchema = [...upcoming, ...past].map((event) => {
 
   {(line || facebook) && (
     <section class="section"><div class="wrap events-follow">
-      <div><h2>講座消息</h2><p>新場次的消息會在官方 LINE 與 Facebook 公布。</p></div>
+      <div><h2>講座消息</h2></div>
       <p class="events-follow-actions">
-        {line && <a class="btn btn-primary" href={line.href} data-ga-contact={line.ga} target="_blank" rel="noopener noreferrer"><Icon name="line" />加入官方 LINE ↗</a>}
+        {line && <LineButton />}
         {facebook && <a class="btn btn-outline" href={facebook.href} data-ga-contact={facebook.ga} target="_blank" rel="noopener noreferrer"><Icon name="facebook" />追蹤 Facebook ↗</a>}
       </p>
     </div></section>
@@ -68,7 +68,6 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   .events-top .wrap { max-width: none; padding: 0; display: grid; grid-template-columns: max(38vw, calc((100vw - var(--wrap)) / 2 + 27rem)) minmax(0, 1fr); }
   .events-top header { padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 4vw, 4rem) 3rem max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)); display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
   .events-title { font-size: clamp(5rem, 11.5vw, 12rem); line-height: 1.08; margin: 0; }
-  .events-top header p { font-size: var(--text-sm); line-height: 1.85; margin: 0; max-width: 24rem; }
   .events-upcoming { background: var(--gold-bright); color: var(--navy-deep); border-bottom-left-radius: var(--hook); padding: clamp(2rem, 4vw, 4rem) max(1.25rem, calc((100vw - var(--wrap)) / 2 + 1.25rem)) clamp(3rem, 5vw, 5rem) clamp(1.5rem, 7vw, 8rem); }
   .events-upcoming h2 { font-size: var(--text-lg); color: inherit; margin: 0 0 1.5rem; }
   .events-top ul, .events-past { list-style: none; padding: 0; margin: 0; }
@@ -79,7 +78,8 @@ const eventSchema = [...upcoming, ...past].map((event) => {
   .events-follow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem 2rem; overflow-wrap: anywhere; }
   .events-follow h2 { font-size: var(--text-lg); }
   .events-follow p { font-size: var(--text-sm); margin: 0; }
-  .events-follow-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .events-follow-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.75rem 1.5rem; }
+  .events-follow-actions .btn { min-height: 4rem; padding-inline: 1.8rem; border-radius: 3rem; }
   @media (max-width: 900px) {
     .events-top .wrap, .events-recap .wrap { grid-template-columns: minmax(0, 1fr); }
     .events-top header { padding: 1.5rem 1.25rem 2rem; gap: 1.25rem; }

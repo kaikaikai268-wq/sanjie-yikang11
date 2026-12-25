@@ -1,6 +1,6 @@
 # 三傑益康品牌網站
 
-三傑益康的品牌官網，品牌理念 3J＝專業、陪伴、享受（文案與英文字在 `src/data/site.ts` 的 `BRAND_VALUES`）。首頁依序是單品層架（做什麼＋下一場講座）、組合、社區健康講座、品牌理念 3J、健康知識、官方 LINE，照片做法見 `docs/home-photos.md`；主選單放產品、品牌理念、講座活動、健康知識、聯絡我們、搜尋與「線上購物」。品牌故事、團隊、特約健康顧問、合作夥伴、講座場次與聯絡管道都在 `src/data/site.ts`。文章、專題與搜尋保留為「健康知識」。品牌故事、團隊、講座、聯絡與社群等資料由業主補交，沒有資料的區塊不顯示，不先寫假內容。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構。選購由樂地滋 Lodes 官方商店承接，本站有選購總覽 `/shop/` 與照商店銷售頁製作的商品頁 `/shop/<id>/`，購買按鈕導向商店結帳，見 `docs/shop.md`。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
+三傑益康的品牌官網，品牌理念 3J＝專業、陪伴、享受（文案與英文字在 `src/data/site.ts` 的 `BRAND_VALUES`）。首頁依序是 3J 字母開頭、商品旋轉台、多件商品、下一場社區健康講座與回顧、品牌理念 3J、健康知識、官方 LINE，圖片與設定見 `docs/home-photos.md`；主選單放商品、品牌理念、講座活動、健康知識、聯絡我們、搜尋與「線上購物」，900px 以下收成漢堡選單。品牌故事、團隊、特約健康顧問、合作夥伴、講座場次與聯絡管道都在 `src/data/site.ts`。文章、專題與搜尋保留為「健康知識」。品牌故事、團隊、講座、聯絡與社群等資料由業主補交，沒有資料的區塊不顯示，不先寫假內容。舊商品、人物、聯絡資料、合作品牌及場地報價為示範或非本輪內容，不能直接恢復為正式資料；正式品牌與聯絡資訊由業主補交。場地服務退出主架構。選購由樂地滋 Lodes 官方商店承接，本站有選購總覽 `/shop/` 與照商店銷售頁製作的商品頁 `/shop/<id>/`，購買按鈕導向商店結帳，見 `docs/shop.md`。資料需求與設計計畫見 `docs/design-intake-and-plan.md`。Writer 接線及既有文章改寫由業主負責。
 原始雛形（單檔 HTML，圖片 base64 內嵌）保留在 `docs/prototype/`，只當參考，不再修改。
 
 Astro 7 純靜態輸出。部署在 GitHub Pages，正式網域 `https://3jwellness.com`，見「環境與上線」。無後端、無 UI 框架，互動是頁面內 `<script>`。
@@ -46,7 +46,7 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 | 選購頁、商品頁、商店網址與商品對應 | `src/data/shop.ts`、`src/pages/shop/`；商品頁內容用 `pnpm shop:import` 匯入（見 `docs/shop.md`） |
 | 樣式與品牌色 | `src/styles/site.css`（`tokens.css` 是上游副本，不要直接改） |
 
-頁面：`/`（品牌首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（產品）、`/shop/<id>/`（組合與單品商品頁）、`/about/`（品牌理念）、`/events/`（講座活動）、`/faq/`（常見問題）、`/contact/`、編輯／關係／隱私說明與 `/404`。初版的 `/products/`、`/partners/`、`/resources/` 已撤下，在 `astro.config.mjs` 轉到 `/shop/`、`/about/`、`/events/`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
+頁面：`/`（品牌首頁）、`/articles/`（分類與分頁）、`/topics/`、`/authors/`、`/search/`、`/shop/`（商品）、`/shop/<id>/`（商品頁）、`/about/`（品牌理念）、`/events/`（講座活動）、`/faq/`（常見問題）、`/contact/`、編輯／關係／隱私說明與 `/404`。初版的 `/products/`、`/partners/`、`/resources/` 已撤下，在 `astro.config.mjs` 轉到 `/shop/`、`/about/`、`/events/`。公開輸出另有 RSS、LLM 純文字與 reader-index，維護方式見內容文件。
 
 - 商品 `id` 就是網址，建立後不要改：改了會讓 GSC／GA 的歷史資料斷掉。真要改，在 `astro.config.mjs` 加 `redirects`（舊網址 → 新網址）再改。
 - 商品文案只寫原廠公開的成分與規格，**不寫功效宣稱**（食品廣告法規）；完整資訊導回原廠。
@@ -58,7 +58,7 @@ pnpm verify      # astro check → build → 測試（字級、配色、inline s
 - 品牌：森林綠 `--brand`（hue 160）為主色、金 `--gold`（hue 80）點綴、深藍 `--navy`（hue 260，來自 3J 標誌）；底色暖白 `--bg-page`、鼠尾草綠 `--bg-sage`
 - 文字色 L 0.20–0.60（`--text-primary`／`--text-secondary` 或品牌色）
 - 字級只用 `--text-xs`(18px) ～ `--text-3xl`(56px)，或 `clamp()` 下限用 token；**最小 18px 無例外**；正文 `--text-base` 24px、行高 1.6
-- 標題字體 Noto Serif TC（Google Fonts），內文系統字體
+- 標題字體 Noto Serif TC（Google Fonts），內文系統字體；首頁（`Base` 的 `look="home"`）全頁用 Noto Sans TC
 - 不寫 inline `style=`
 
 ## 環境與上線

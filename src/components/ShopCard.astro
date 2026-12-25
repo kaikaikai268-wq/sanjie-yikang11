@@ -1,43 +1,42 @@
 ---
-// 組合或單品的卡片：主圖連到站內商品頁，另有直連商店結帳的按鈕。選購頁與首頁共用。
+// 商品卡：去背包裝放在商品自己的底色上，圖片與品名都連到站內商品頁。商店連結開啟時另有購買按鈕。
+import { Image } from 'astro:assets';
 import Phrases from './Phrases.astro';
 import { u } from '../lib/url';
 import { storeUrl } from '../lib/env';
 import { shoppingLink } from '../lib/commerce.mjs';
+import { packsOf, shortName } from '../lib/packs';
 import type { ShopEntry } from '../lib/shop-pages';
 
 interface Props { entry: ShopEntry; placement: string }
 const { entry, placement } = Astro.props;
-const { item, page } = entry;
+const { item } = entry;
+const packs = packsOf(item);
 const href = shoppingLink(storeUrl(item.url), `shop-${item.id}`);
 ---
-<li class:list={['shop-card', `shop-card-${entry.kind}`]}>
-  <a class="shop-card-link" href={u(`/shop/${item.id}/`)}>
-    {page?.cover
-      ? <img src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="lazy" decoding="async" />
-      : <span class="shop-card-placeholder" aria-hidden="true">{item.name}</span>}
-    <span class="shop-card-name"><Phrases text={item.name} /></span>
+<li class="shop-card">
+  <a href={u(`/shop/${item.id}/`)}>
+    <span class="shop-card-stage" data-tint={item.id} data-packs={packs.length}>
+      {packs.map((pack) => (
+        <span class={`shop-card-pack shop-card-pack-${pack.id}`}>
+          <Image src={pack.image} alt={packs.length > 1 ? pack.label : ''} width={Math.min(560, pack.image.width)} loading="lazy" />
+          {pack.gift && <em>贈品</em>}
+        </span>
+      ))}
+    </span>
+    <span class="shop-card-name"><Phrases text={shortName(item)} /></span>
   </a>
-  <p class="shop-card-meta">{[item.brand, ...item.contents].filter(Boolean).join('・')}</p>
-  {item.gift && <p class="shop-card-gift">贈品：{item.gift}</p>}
-  <p class="shop-card-actions">
-    {href && <a class:list={['btn', entry.kind === 'bundle' ? 'btn-primary' : 'btn-outline']} href={href} data-ga-shop={item.id} data-shop-placement={placement} target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
-    <a href={u(`/shop/${item.id}/`)} aria-label={`${item.name}商品介紹`}>商品介紹</a>
-  </p>
+  {href && <a class="btn btn-outline" href={href} data-ga-shop={item.id} data-shop-placement={placement} target="_blank" rel="noopener noreferrer">點我購買 ↗</a>}
 </li>
 <style>
-  .shop-card { display: flex; flex-direction: column; align-items: flex-start; text-align: start; }
-  .shop-card-link { display: block; width: 100%; color: inherit; text-decoration: none; }
-  .shop-card-link img { transition: opacity 0.2s; }
-  /* 弧線只用在組合圖；單品圖左下角印有規格文字，不可裁切。 */
-  .shop-card-bundle .shop-card-link img { border-bottom-left-radius: calc(var(--hook) * 0.35); }
-  .shop-card-link:hover img { opacity: 0.92; }
-  .shop-card-link img, .shop-card-placeholder { display: block; width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
-  .shop-card-placeholder { display: grid; place-items: center; padding: 1.5rem; font-family: var(--font-serif); font-size: var(--text-base); color: var(--brand-strong); text-align: center; }
-  .shop-card-name { display: block; margin-top: 0.75rem; font-family: var(--font-serif); font-size: var(--text-base); font-weight: 700; line-height: 1.45; color: var(--navy); text-wrap: wrap; word-break: keep-all; overflow-wrap: anywhere; }
-  .shop-card-link:hover .shop-card-name { color: var(--brand); text-decoration: underline; }
-  .shop-card-meta { font-size: var(--text-xs); color: var(--text-secondary); margin: 0.25rem 0 0; }
-  .shop-card-gift { font-size: var(--text-xs); color: var(--gold); margin: 0.25rem 0 0; }
-  .shop-card-actions { margin-top: auto; padding-top: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; font-size: var(--text-xs); }
-  .shop-card-actions a:not(.btn) { min-height: 2.75rem; display: inline-flex; align-items: center; }
+  .shop-card > a:first-child { display: block; color: inherit; text-decoration: none; }
+  .shop-card-stage { display: flex; justify-content: center; align-items: end; aspect-ratio: 1; padding: 5% 5% 7%; background: linear-gradient(var(--tint) 74%, var(--floor, var(--tint)) 0); }
+  .shop-card-stage[data-packs='3'] { aspect-ratio: 3 / 2; gap: 2%; padding: 6% 3% 15%; }
+  .shop-card-pack { position: relative; display: flex; justify-content: center; align-items: end; flex: 1 1 0; min-width: 0; height: 100%; }
+  .shop-card-pack :global(img) { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 12px 8px oklch(0.269 0.076 254 / 0.25)); transition: transform 0.25s; }
+  .shop-card a:hover .shop-card-pack :global(img) { transform: translateY(-4px); }
+  .shop-card-pack em { position: absolute; top: calc(100% + 0.5rem); font-style: normal; font-size: var(--text-xs); font-weight: 700; line-height: 1.4; padding: 0 0.6rem; background: var(--bg-page); color: var(--ink); white-space: nowrap; }
+  .shop-card-name { display: block; margin-top: 0.75rem; font-size: clamp(var(--text-sm), 2vw, var(--text-base)); font-weight: 700; line-height: 1.4; color: var(--ink); }
+  .shop-card a:hover .shop-card-name { text-decoration: underline; text-underline-offset: 0.2em; }
+  .shop-card .btn { margin-top: 0.75rem; }
 </style>

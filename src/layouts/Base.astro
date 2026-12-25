@@ -22,8 +22,10 @@ interface Props {
   ogType?: 'website' | 'article';
   publishedTime?: Date | string;
   modifiedTime?: Date | string;
+  /** 首頁有自己的固定頁首、字體與深藍頁尾（樣式在 src/styles/home.css）；其他頁不填。 */
+  look?: 'home';
 }
-const { title, description = SITE.description, ogImage, jsonLd, noindex = false, ogType = 'website', publishedTime, modifiedTime } = Astro.props;
+const { title, description = SITE.description, ogImage, jsonLd, noindex = false, ogType = 'website', publishedTime, modifiedTime, look } = Astro.props;
 const fullTitle = title ? `${title}｜${SITE.name}` : `${SITE.name} 3J｜${SITE.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const og = typeof ogImage === 'string' ? null : ogImage ? await getImage({ src: ogImage, width: 1200, format: 'jpg' }) : null;
@@ -70,7 +72,9 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
     <link rel="alternate" type="application/rss+xml" title={`${SITE.name}最新文章`} href={u('/rss.xml')} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />
+    {look === 'home'
+      ? <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+      : <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet" />}
     <script type="application/ld+json" set:html={jsonScript({ '@context': 'https://schema.org', '@graph': nodes })} />
     {IS_PRODUCTION && GA_ID && Astro.url.pathname !== u('/search/') && (
       <>
@@ -90,7 +94,7 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
       </>
     )}
   </head>
-  <body>
+  <body class={look}>
     <a class="skip" href="#main">跳到主要內容</a>
     <header class="site-header" data-pagefind-ignore>
       <div class="wrap header-inner">
@@ -99,7 +103,7 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
           <span class="brand-title">三傑益康<span class="brand-subtitle">{SITE.tagline}</span></span>
         </a>
         <nav class="nav" aria-label="主選單">
-          <a href={u('/shop/')} aria-current={current('/shop/')}>產品</a>
+          <a href={u('/shop/')} aria-current={current('/shop/')}>商品</a>
           <a href={u('/about/')} aria-current={current('/about/')}>品牌理念</a>
           <a href={u('/events/')} aria-current={current('/events/')}>講座活動</a>
           <a href={u('/articles/')} aria-current={knowledge ? 'page' : undefined}>健康知識</a>
@@ -107,6 +111,17 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
           <a class="nav-search" href={u('/search/')} aria-current={current('/search/')}><Icon name="search" /><span>搜尋</span></a>
         </nav>
         {shopHref && <a class="btn btn-primary header-shop" href={shopHref} data-ga-shop="" data-shop-placement="header" target="_blank" rel="noopener noreferrer">線上購物 ↗</a>}
+        <details class="menu">
+          <summary aria-label="選單"><span class="menu-bars"></span></summary>
+          <nav aria-label="手機選單">
+            <a href={u('/shop/')} aria-current={current('/shop/')}>商品</a>
+            <a href={u('/about/')} aria-current={current('/about/')}>品牌理念</a>
+            <a href={u('/events/')} aria-current={current('/events/')}>講座活動</a>
+            <a href={u('/articles/')} aria-current={knowledge ? 'page' : undefined}>健康知識</a>
+            {CONTACT.length > 0 && <a href={u('/contact/')} aria-current={current('/contact/')}>聯絡我們</a>}
+            <a href={u('/search/')} aria-current={current('/search/')}>搜尋</a>
+          </nav>
+        </details>
       </div>
     </header>
 
@@ -121,10 +136,9 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
           <a class="brand footer-brand" href={u('/')} aria-label={`${SITE.name} 首頁`}><Image src={brandMark} alt="" width={80} height={69} loading="lazy" /><span class="brand-title">三傑益康<span class="brand-subtitle">{SITE.tagline}</span></span></a>
         </div>
         <div class="footer-cols">
-          <nav aria-label="產品">
-            <h2 class="footer-nav-title">產品</h2>
-            <a href={u('/shop/#shop-bundles')}>組合</a>
-            <a href={u('/shop/#shop-singles')}>單品</a>
+          <nav aria-label="商品">
+            <h2 class="footer-nav-title">商品</h2>
+            <a href={u('/shop/')}>所有商品</a>
             {shopHref && <a href={shopHref} data-ga-shop="" data-shop-placement="footer" target="_blank" rel="noopener noreferrer">線上購物 ↗</a>}
           </nav>
           <nav aria-label="關於三傑益康">
@@ -154,6 +168,11 @@ const knowledge = ['/articles/', '/topics/', '/authors/'].some((href) => path.st
     </footer>
 
     <script>
+      // 手機選單：點選單外面或按 Esc 就收起來。
+      const menu = document.querySelector<HTMLDetailsElement>('.menu');
+      document.addEventListener('click', (event) => { if (menu?.open && !menu.contains(event.target as Node)) menu.open = false; });
+      document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && menu?.open) { menu.open = false; menu.querySelector('summary')?.focus(); } });
+
       // GA4 事件：聯絡管道點擊（contact_click）、原廠連結點擊（official_click）。
       // 沒載入 GA（本機、預覽）時什麼都不做。事件名與參數改了會讓報表前後不連續。
       document.addEventListener('click', (e) => {

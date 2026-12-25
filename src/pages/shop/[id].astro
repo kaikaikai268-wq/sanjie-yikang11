@@ -3,6 +3,7 @@
 import Icon from '../../components/Icon.astro';
 import Base from '../../layouts/Base.astro';
 import ShopBlocks from '../../components/ShopBlocks.astro';
+import ShopCard from '../../components/ShopCard.astro';
 import { u } from '../../lib/url';
 import { storeUrl } from '../../lib/env';
 import { shoppingLink } from '../../lib/commerce.mjs';
@@ -15,7 +16,6 @@ export function getStaticPaths() {
 const { entry } = Astro.props as { entry: ShopEntry };
 const { item, kind, page } = entry;
 const buyHref = shoppingLink(storeUrl(item.url), `shop-${item.id}`);
-const label = kind === 'bundle' ? '組合' : '單品';
 const summary = [item.brand, ...item.contents].filter(Boolean).join('・');
 const description = `${item.name}（${summary}${item.gift ? `，贈${item.gift}` : ''}）。${buyHref ? `在${SHOP_SELLER.name} 官方商店結帳。` : ''}`;
 const blocks = page?.blocks ?? [];
@@ -23,11 +23,11 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
 ---
 <Base title={item.name} description={description} ogImage={page?.cover?.src}>
   <section class="section shop-detail-top"><div class="wrap">
-    <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>產品</a> / {item.name}</nav>
+    <nav class="breadcrumb" aria-label="麵包屑"><a href={u('/')}>首頁</a> / <a href={u('/shop/')}>商品</a> / {item.name}</nav>
     <div class="shop-detail-head">
       {page?.cover && <img class:list={['shop-detail-cover', `shop-detail-cover-${kind}`]} src={u(page.cover.src)} width={page.cover.width} height={page.cover.height} alt={page.cover.alt} loading="eager" decoding="async" />}
       <div class="shop-detail-copy">
-        <p class="tag">{label}{item.brand ? `・${item.brand}` : ''}</p>
+        {item.brand && <p class="tag">{item.brand}</p>}
         <h1>{item.name}</h1>
         <ul class="shop-detail-contents">{item.contents.map((line) => <li>{line}</li>)}</ul>
         {item.gift && <p class="shop-detail-gift">贈品：{item.gift}</p>}
@@ -53,16 +53,9 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
 
   {others.length > 0 && (
     <section class="section"><div class="wrap">
-      <h2 class="shop-others-title">其他{label}</h2>
-      <ul class="shop-others">
-        {others.map(({ item: other, page: otherPage }) => (
-          <li><a href={u(`/shop/${other.id}/`)}>
-            {otherPage?.cover && <img src={u(otherPage.cover.src)} width={otherPage.cover.width} height={otherPage.cover.height} alt="" loading="lazy" decoding="async" />}
-            <span>{other.name}</span>
-          </a></li>
-        ))}
-      </ul>
-      <p><a class="arrow-link" href={u('/shop/')}>看全部組合與單品<Icon name="arrow" /></a></p>
+      <h2 class="shop-others-title">其他商品</h2>
+      <ul class={`shop-grid shop-grid-${kind}`}>{others.map((other) => <ShopCard entry={other} placement="shop-detail-others" />)}</ul>
+      <p class="shop-others-more"><a class="arrow-link" href={u('/shop/')}>查看所有商品<Icon name="arrow" /></a></p>
     </div></section>
   )}
 
@@ -89,11 +82,6 @@ const others = SHOP_ENTRIES.filter((x) => x.kind === kind && x.item.id !== item.
   .shop-detail-buy > .wrap > p { font-size: var(--text-sm); color: var(--text-secondary); }
   .shop-detail-notes { margin-top: 1.5rem; padding-left: 1.2rem; font-size: var(--text-xs); line-height: 1.8; color: var(--text-secondary); }
   .shop-others-title { font-size: var(--text-lg); }
-  .shop-others { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem 1.25rem; }
-  @media (max-width: 767px) { .shop-others { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-  .shop-others a { display: block; color: inherit; text-decoration: none; }
-  .shop-others img { width: 100%; height: auto; display: block; aspect-ratio: 1; object-fit: cover; background: var(--bg-sage); }
-  .shop-others span { display: block; margin-top: 0.5rem; font-size: var(--text-sm); font-weight: 700; }
-  .shop-others a:hover span { color: var(--brand); text-decoration: underline; }
+  .shop-others-more { margin: 2rem 0 0; }
   @media (max-width: 767px) { .shop-detail-head { grid-template-columns: minmax(0, 1fr); } }
 </style>

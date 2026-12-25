@@ -8,38 +8,23 @@ import { SHOP_ENTRIES } from '../../lib/shop-pages';
 import ShopCard from '../../components/ShopCard.astro';
 
 const zoneHref = shoppingLink(SHOP_URL, 'shop-page');
-const groups = [
-  { kind: 'bundle', id: 'shop-bundles', title: '組合', placement: 'shop-bundle' },
-  { kind: 'single', id: 'shop-singles', title: '單品', placement: 'shop-single' },
-] as const;
+const kinds = ['bundle', 'single'] as const;
 ---
-<Base title="產品" description="三傑益康的組合與單品，含商品圖、內容物與規格。在樂地滋 Lodes 官方商店結帳。">
+<Base title="商品" description="三傑益康的保健商品，含商品圖、內容物與規格。">
   <section class="section"><div class="wrap shop-page">
-    <header class="shop-heading">
-      <h1 class="page-title">組合與單品</h1>
-      <p class="shop-deck">三傑益康與陽明生醫、樂地滋合作的商品。{zoneHref ? `點商品看介紹，按「點我購買」到${SHOP_SELLER.name} 官方商店下單。` : '點商品看介紹。'}</p>
-      {zoneHref && <a class="btn btn-primary shop-cta" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">點我到三傑益康專區 ↗</a>}
-    </header>
-
-    {groups.map((group) => (
-      <section class="shop-group" aria-labelledby={group.id}>
-        <h2 id={group.id} class="v-title">{group.title}</h2>
-        <ul class={`shop-grid shop-grid-${group.kind}`}>
-          {SHOP_ENTRIES.filter((entry) => entry.kind === group.kind).map((entry) => <ShopCard entry={entry} placement={group.placement} />)}
-        </ul>
-      </section>
+    <h1 class="page-title">商品</h1>
+    {zoneHref && <a class="btn btn-primary" href={zoneHref} data-ga-shop="" data-shop-placement="shop-hero" target="_blank" rel="noopener noreferrer">點我到三傑益康專區 ↗</a>}
+    {kinds.map((kind) => (
+      <ul class={`shop-grid shop-grid-${kind}`}>
+        {SHOP_ENTRIES.filter((entry) => entry.kind === kind).map((entry) => <ShopCard entry={entry} placement={`shop-${kind}`} />)}
+      </ul>
     ))}
-
-    <p class="shop-footnote">價格、庫存與優惠以{SHOP_SELLER.name} 商店頁面為準；付款、出貨、發票與售後由{SHOP_SELLER.name} 處理。<a href={u('/disclosure/')}>合作關係與購物說明</a></p>
+    {zoneHref && <p class="shop-footnote">價格、庫存與優惠以{SHOP_SELLER.name} 商店頁面為準；付款、出貨、發票與售後由{SHOP_SELLER.name} 處理。<a href={u('/disclosure/')}>合作關係與購物說明</a></p>}
   </div></section>
 </Base>
 <style>
-  .shop-page { overflow-wrap: anywhere; }
-  .shop-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 0.5rem 2rem; }
-  .shop-heading h1 { grid-column: 1 / -1; margin-bottom: 1rem; }
-  .shop-deck { font-size: var(--text-sm); color: var(--text-secondary); line-height: 1.8; max-width: 44rem; margin: 0; }
-  .shop-group { margin-top: clamp(3.5rem, 7vw, 6rem); display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.5rem clamp(1.5rem, 4vw, 4rem); }
-  .shop-footnote { font-size: var(--text-xs); color: var(--text-secondary); margin: 3rem 0 0; border-top: 1px solid var(--line); padding-top: 1.25rem; }
-  .shop-footnote a { margin-left: 0.5rem; }
-  @media (max-width: 900px) { .shop-heading { grid-template-columns: minmax(0, 1fr); } .shop-cta { justify-self: start; margin-top: 0.75rem; } .shop-group { margin-top: 3rem; grid-template-columns: minmax(0, 1fr); } }
+  .shop-page h1 { margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .shop-page .btn { margin-bottom: 2rem; }
+  .shop-grid + .shop-grid { margin-top: clamp(2rem, 4vw, 3.5rem); }
+  .shop-footnote { font-size: var(--text-xs); color: var(--text-secondary); margin: 3rem 0 0; }
 </style>
