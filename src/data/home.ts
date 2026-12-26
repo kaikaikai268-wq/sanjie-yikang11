@@ -21,5 +21,7 @@ export const STAGE_PRODUCTS: StageProduct[] = STAGE.map(({ id, word }) => {
   if (!item) throw new Error(`首頁旋轉台的商品不在 shop.ts：${id}`);
   return { id, name: shortName(item), word, pack: packOf(id) };
 });
-const missing = SHOP_SINGLES.filter((single) => !STAGE.some(({ id }) => id === single.id));
-if (missing.length) throw new Error(`首頁旋轉台少了商品：${missing.map(({ id }) => id).join('、')}（加到 src/data/home.ts 的 STAGE）`);
+/** 只放在商品列表、不上首頁旋轉台的單品。 */
+const LIST_ONLY = ['yangming-probiotic-ex-30', 'yangming-kids-probiotic-30', 'yangming-night-30', 'yangming-beauty-drink-10', 'yangming-collagen-jelly-14'];
+const missing = SHOP_SINGLES.filter((single) => !LIST_ONLY.includes(single.id) && !STAGE.some(({ id }) => id === single.id));
+if (missing.length) throw new Error(`首頁旋轉台少了商品：${missing.map(({ id }) => id).join('、')}（加到 src/data/home.ts 的 STAGE，或只放列表的 LIST_ONLY）`);

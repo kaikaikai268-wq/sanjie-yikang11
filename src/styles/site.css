@@ -40,6 +40,11 @@
   --stage-amber:     oklch(0.731 0.167 63);
   --stage-mint:      oklch(0.713 0.138 165);
   --stage-gold:      oklch(0.747 0.122 82);
+  --stage-citron:    oklch(0.880 0.150 112);
+  --stage-aqua:      oklch(0.800 0.105 205);
+  --stage-lavender:  oklch(0.790 0.095 288);
+  --stage-rose:      oklch(0.700 0.160 355);
+  --stage-lilac:     oklch(0.740 0.120 318);
   --set-blue:        oklch(0.796 0.094 251);
   --set-blue-floor:  oklch(0.690 0.124 252);
   --set-yellow:      oklch(0.894 0.152 93);
@@ -84,6 +89,11 @@
     --stage-amber:     #f08c00;
     --stage-mint:      #30bd8c;
     --stage-gold:      #d3a548;
+    --stage-citron:    #dae162;
+    --stage-aqua:      #5ed1de;
+    --stage-lavender:  #b7b1f5;
+    --stage-rose:      #e96fa3;
+    --stage-lilac:     #ca92dc;
     --set-blue:        #8fc1f7;
     --set-blue-floor:  #5f9fe6;
     --set-yellow:      #ffd955;
@@ -151,6 +161,11 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 [data-tint='yangming-vision-30'] { --tint: var(--stage-orange); }
 [data-tint='yangming-d3-20ml'] { --tint: var(--stage-yellow); }
 [data-tint='yangming-toothpaste-120g'] { --tint: var(--stage-mint); }
+[data-tint='yangming-probiotic-ex-30'] { --tint: var(--stage-citron); }
+[data-tint='yangming-kids-probiotic-30'] { --tint: var(--stage-aqua); }
+[data-tint='yangming-night-30'] { --tint: var(--stage-lavender); }
+[data-tint='yangming-beauty-drink-10'] { --tint: var(--stage-rose); }
+[data-tint='yangming-collagen-jelly-14'] { --tint: var(--stage-lilac); }
 [data-tint='lodes-fish-oil-60'] { --tint: var(--stage-gold); }
 [data-tint='bundle-c1'] { --tint: var(--set-blue); --floor: var(--set-blue-floor); }
 [data-tint='bundle-b2'] { --tint: var(--set-yellow); --floor: var(--set-yellow-floor); }
