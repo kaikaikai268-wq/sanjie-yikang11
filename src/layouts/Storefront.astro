@@ -1,0 +1,103 @@
+---
+import { u } from '../lib/url';
+import { getImage } from 'astro:assets';
+import { SITE } from '../data/site';
+import { IS_PRODUCTION, GA_ID, GSC_TOKEN } from '../lib/env';
+import { absolute, jsonScript, siteGraph } from '../lib/seo';
+import media from '../data/content-images.json';
+import shareImages from '../data/share-images.json';
+
+interface Props {
+  title?: string;           // 不含站名；首頁留空
+  description?: string;
+  ogImage?: ImageMetadata | string;
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  noindex?: boolean;
+  ogType?: 'website' | 'article';
+  publishedTime?: Date | string;
+  modifiedTime?: Date | string;
+  slug: string;
+}
+const { title, description = SITE.description, ogImage, jsonLd, noindex = false, ogType = 'website', publishedTime, modifiedTime, slug } = Astro.props;
+const fullTitle = title ? `${title}｜${SITE.name}` : `${SITE.name} 3J｜${SITE.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const og = typeof ogImage === 'string' ? null : ogImage ? await getImage({ src: ogImage, width: 1200, format: 'jpg' }) : null;
+// 分享圖優先用 prepare-media 另存的 JPG（LINE 等 App 不一定支援 WebP 預覽）。
+const optimizedOg = typeof ogImage === 'string' ? (shareImages as Record<string, string>)[ogImage] ?? (media as Record<string, {src: string}>)[ogImage]?.src ?? ogImage : undefined;
+const ogPath = optimizedOg ? (optimizedOg.startsWith('/') ? u(optimizedOg) : optimizedOg) : og?.src ?? `${u('/og/default.png')}?v=20261205`;
+const ogUrl = absolute(ogPath, Astro.site);
+const nodes = [...siteGraph(Astro.site), ...(!jsonLd ? [] : Array.isArray(jsonLd) ? jsonLd : [jsonLd])];
+const isoDate = (value: Date | string | undefined) => value ? new Date(value).toISOString() : undefined;
+// 僅載入專案內的商品稿，套用部署根路徑。
+const pages = import.meta.glob<string>('../data/storefront/*.html', { eager: true, query: '?raw', import: 'default' });
+const page = pages['../data/storefront/' + slug + '.html'];
+if (!page) throw new Error('缺少商品頁 ' + slug);
+const markup = page.replace(/(href|src|srcset)="(\/[^"]*)"/g, (_, attr, path) => attr + '="' + u(path) + '"');
+---
+<!doctype html>
+<html lang="zh-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {(!IS_PRODUCTION || noindex) && <meta name="robots" content={IS_PRODUCTION ? 'noindex,follow' : 'noindex,nofollow'} />}
+    {GSC_TOKEN && <meta name="google-site-verification" content={GSC_TOKEN} />}
+    <link rel="icon" type="image/png" href={u('/favicon.png')} />
+    <link rel="apple-touch-icon" href={u('/apple-touch-icon.png')} />
+    <link rel="manifest" href={u('/site.webmanifest')} />
+    <meta name="theme-color" content="oklch(0.34 0.08 245)" />
+    <link rel="sitemap" href={u('/sitemap-index.xml')} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:locale" content="zh_TW" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogUrl} />
+    <meta property="og:image:alt" content={title ?? SITE.name} />
+    {publishedTime && <meta property="article:published_time" content={isoDate(publishedTime)} />}
+    {modifiedTime && <meta property="article:modified_time" content={isoDate(modifiedTime)} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.name}最新文章`} href={u('/rss.xml')} />
+    <link rel="stylesheet" href={u('/media/shop/' + slug + '/approved/page.css')} />
+    <script type="application/ld+json" set:html={jsonScript({ '@context': 'https://schema.org', '@graph': nodes })} />
+    {IS_PRODUCTION && GA_ID && Astro.url.pathname !== u('/search/') && (
+      <>
+        <script async is:inline src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}></script>
+        <script is:inline define:vars={{ GA_ID }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag() { dataLayer.push(arguments); }
+          window.gtag = gtag;
+          gtag('js', new Date());
+          let cleanReferrer = '';
+          try {
+            const referrer = new URL(document.referrer);
+            if (['http:', 'https:'].includes(referrer.protocol)) cleanReferrer = referrer.origin + referrer.pathname;
+          } catch { /* Direct visits have no referrer. */ }
+          gtag('config', GA_ID, { page_location: location.origin + location.pathname, page_path: location.pathname, page_referrer: cleanReferrer });
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <Fragment set:html={markup} />
+    <script>
+      const toggle = document.querySelector('button[aria-controls="nav"]');
+      const nav = document.getElementById('nav');
+      if (toggle && nav) toggle.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', String(nav.classList.toggle('open')));
+      });
+      const full = document.querySelector<HTMLDetailsElement>('details#full');
+      if (full) {
+        const expand = () => { full.open = true; };
+        if (location.hash === '#full') expand();
+        document.querySelectorAll('a[href="#full"]').forEach(link => link.addEventListener('click', expand));
+      }
+    </script>
+  </body>
+</html>
